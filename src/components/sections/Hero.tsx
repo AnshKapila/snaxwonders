@@ -152,67 +152,68 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Roasted Pouch Editorial Stage (Clean — no Lineup / Jowar Roasted / 01-03 text) */}
+        {/* Right Roasted Pouch Editorial Stage (Open canvas — outer container removed) */}
         <div className="lg:col-span-6">
           <div
             ref={stageRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="relative w-full h-[430px] sm:h-[520px] lg:h-[552px] rounded-[36px] bg-[#FFD2AF]/80 backdrop-blur-[2px] border border-[#1E1210]/15 overflow-hidden select-none shadow-xl"
+            className="relative w-full h-[430px] sm:h-[520px] lg:h-[552px] overflow-visible select-none"
           >
-            {/* Concentric Sun Disc & Orbits */}
-            <div className="parallax-back absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-[340px] sm:w-[458px] h-[340px] sm:h-[458px] rounded-full bg-[#FFBE88]/90" />
-              <div className="absolute w-[385px] sm:w-[503px] h-[385px] sm:h-[503px] rounded-full border border-[#DA8A57]/55" />
-              <div className="absolute w-[425px] sm:w-[543px] h-[425px] sm:h-[543px] rounded-full border border-[#DA8A57]/40" />
+            {/* Subtle Ambient Sun Glow */}
+            <div className="parallax-back absolute inset-0 flex items-center justify-center pointer-events-none opacity-45">
+              <div className="w-[340px] sm:w-[440px] h-[340px] sm:h-[440px] rounded-full bg-[#FFBE88]/60 blur-2xl" />
             </div>
 
             {/* Ground Soft Shadow */}
             <div
-              className="absolute bottom-[74px] left-1/2 -translate-x-1/2 w-[72%] h-7 rounded-full bg-[#5A301D]/25 pointer-events-none"
-              style={{ filter: "blur(10px)" }}
+              className="absolute bottom-[54px] left-1/2 -translate-x-1/2 w-[72%] h-7 rounded-full bg-[#5A301D]/25 pointer-events-none"
+              style={{ filter: "blur(12px)" }}
             />
 
-            {/* 3 Fanned Actual Pouches */}
-            <div className="parallax-mid absolute inset-0 flex items-center justify-center animate-snax-float lg:animate-none">
+            {/* 3 Fanned Actual Pouches (Open-Air Floating Fan) */}
+            <div
+              className="parallax-mid absolute inset-0 flex items-center justify-center animate-snax-float lg:animate-none"
+              style={{ filter: "drop-shadow(0 28px 34px rgba(30, 18, 16, 0.24))" }}
+            >
               <div
-                className="hero-pouch relative w-[145px] sm:w-[195px] h-[205px] sm:h-[278px] -mr-12 sm:-mr-14 mt-4 rounded-xl overflow-hidden shadow-xl"
-                style={{ transform: "rotate(-15deg)" }}
+                className="hero-pouch relative w-[160px] sm:w-[210px] h-[225px] sm:h-[296px] rounded-2xl overflow-hidden transition-transform duration-300"
+                style={{ transform: "rotate(-14deg) translateX(24px)" }}
               >
                 <Image
                   src="/images/products/tomato-oregano.jpg"
                   alt="Snaxwonders Tomato & Oregano Jowar Puff"
                   fill
                   priority
-                  sizes="(max-width: 640px) 150px, 200px"
+                  sizes="(max-width: 640px) 160px, 210px"
                   className="object-cover"
                 />
               </div>
 
               <div
-                className="hero-pouch relative z-20 w-[180px] sm:w-[244px] h-[255px] sm:h-[346px] rounded-xl overflow-hidden shadow-2xl"
-                style={{ transform: "rotate(-2deg)" }}
+                className="hero-pouch relative z-20 w-[195px] sm:w-[260px] h-[275px] sm:h-[368px] rounded-2xl overflow-hidden transition-transform duration-300"
+                style={{ transform: "rotate(-2deg) scale(1.06)" }}
               >
                 <Image
                   src="/images/products/cream-onion.jpg"
                   alt="Snaxwonders Cream & Onion Jowar Puff"
                   fill
                   priority
-                  sizes="(max-width: 640px) 190px, 250px"
+                  sizes="(max-width: 640px) 195px, 260px"
                   className="object-cover"
                 />
               </div>
 
               <div
-                className="hero-pouch relative w-[145px] sm:w-[195px] h-[205px] sm:h-[278px] -ml-12 sm:-ml-14 mt-5 rounded-xl overflow-hidden shadow-xl"
-                style={{ transform: "rotate(16deg)" }}
+                className="hero-pouch relative w-[160px] sm:w-[210px] h-[225px] sm:h-[296px] rounded-2xl overflow-hidden transition-transform duration-300"
+                style={{ transform: "rotate(15deg) translateX(-24px)" }}
               >
                 <Image
                   src="/images/products/cheese-herbs.jpg"
                   alt="Snaxwonders Cheese & Herbs Jowar Puff"
                   fill
                   priority
-                  sizes="(max-width: 640px) 150px, 200px"
+                  sizes="(max-width: 640px) 160px, 210px"
                   className="object-cover"
                 />
               </div>
