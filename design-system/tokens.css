@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Snaxwonders Design System v2.0 — Swell Soda × Fizz Edition
+   Strict 2-Font System: Space Grotesk (Primary) + Poppins (Secondary)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces & Ink */
+  --color-canvas: #ffe8d6;
+  --color-surface-light: #fff6ee;
+  --color-surface-gallery: #f6f6f6;
+  --color-surface-card: #ffffff;
+  --color-ink: #1e1210;
+  --color-ink-muted: #5c4b44;
+  --color-border-strong: #1e1210;
+  --color-border-subtle: rgba(30, 18, 16, 0.14);
+
+  /* Brand Anchor Accents */
+  --color-brand-green: #147a3b;
+  --color-brand-gold: #f5a623;
+  --color-brand-crimson: #d91e2a;
+
+  /* SKU 01: Jowar — Cream & Onion (Zesty Herb Lime — distinct from Brand Green) */
+  --sku-cream-onion-bg: #82d943;
+  --sku-cream-onion-deep: #4ba31b;
+  --sku-cream-onion-tint: #dcf7c8;
+  --sku-cream-onion-ink: #142e0a;
+
+  /* SKU 02: Jowar — Tomato & Oregano (Swell Crimson) */
+  --sku-tomato-oregano-bg: #d91e2a;
+  --sku-tomato-oregano-deep: #960e18;
+  --sku-tomato-oregano-tint: #ffd6d8;
+  --sku-tomato-oregano-ink: #fff6ee;
+
+  /* SKU 03: Jowar — Cheese & Herbs (Vibrant Cheddar Tangerine) */
+  --sku-cheese-herbs-bg: #ff7a21;
+  --sku-cheese-herbs-deep: #c94f08;
+  --sku-cheese-herbs-tint: #ffe1c9;
+  --sku-cheese-herbs-ink: #1e1210;
+
+  /* SKU 04: Oats — Chocolate & Strawberry (Rich Berry-Cocoa) */
+  --sku-choco-strawberry-bg: #7e2257;
+  --sku-choco-strawberry-deep: #4a0f32;
+  --sku-choco-strawberry-tint: #f4d6e6;
+  --sku-choco-strawberry-ink: #fff6ee;
+
+  /* Radial Spotlight Gradients */
+  --gradient-crimson-spotlight: radial-gradient(60% 60% at 50% 40%, #e82c38 0%, #990f19 100%);
+  --gradient-lime-spotlight: radial-gradient(60% 60% at 50% 40%, #94e854 0%, #58b322 100%);
+  --gradient-cheddar-spotlight: radial-gradient(60% 60% at 50% 40%, #ff9140 0%, #d45a0c 100%);
+  --gradient-berry-spotlight: radial-gradient(60% 60% at 50% 40%, #992e6b 0%, #4d1033 100%);
+
+  /* Strict 2-Font System */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-stage: 28px;
+  --radius-card: 18px;
+  --radius-media: 12px;
+
+  /* Shadows */
+  --shadow-nav: 0 12px 32px rgba(30, 18, 16, 0.14);
+  --shadow-card: 0 18px 36px -20px rgba(30, 18, 16, 0.22);
+  --shadow-lift: 0 26px 48px -20px rgba(30, 18, 16, 0.30);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-burst: cubic-bezier(0.2, 0.7, 0, 1);
+}

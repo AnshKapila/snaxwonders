@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #ffe8d6;
+  --color-surface-light: #fff6ee;
+  --color-surface-gallery: #f6f6f6;
+  --color-surface-card: #ffffff;
+  --color-ink: #1e1210;
+  --color-ink-muted: #5c4b44;
+  --color-brand-green: #147a3b;
+  --color-brand-gold: #f5a623;
+  --color-brand-crimson: #d91e2a;
+  --color-flavour-lime: #82d943;
+  --color-flavour-tomato: #d91e2a;
+  --color-flavour-cheese: #ff7a21;
+  --color-flavour-oats: #7e2257;
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-poppins), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-burst: cubic-bezier(0.2, 0.7, 0, 1);
+}
+
+html {
+  background-color: #ffe8d6;
+  color: #1e1210;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #ffe8d6;
+  color: #1e1210;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #82d943;
+  color: #1e1210;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-body {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+/* Marquee continuous loop */
+@keyframes snax-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-snax-marquee {
+  display: flex;
+  width: max-content;
+  animation: snax-marquee 24s linear infinite;
+}
+
+.animate-snax-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle idle float for mobile & ambient puffs */
+@keyframes snax-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-snax-float {
+  animation: snax-float 4.8s ease-in-out infinite;
+}
+
+/* Product card hover physics (Fizz 1px card + BlendBar lift/burst) */
+.snax-card {
+  transition: transform 0.45s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial);
+}
+
+.snax-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 44px -20px rgba(30, 18, 16, 0.26);
+}
+
+.snax-card .snax-card-pouch {
+  transition: transform 0.7s var(--ease-burst);
+}
+
+.snax-card:hover .snax-card-pouch {
+  transform: translateY(-10px) scale(1.06) rotate(-3.5deg);
+}
+
+.snax-card .snax-card-arrow {
+  transition: transform 0.3s var(--ease-editorial), background-color 0.25s ease;
+}
+
+.snax-card:hover .snax-card-arrow {
+  background-color: #d91e2a;
+}
+
+.snax-card:hover .snax-card-arrow svg {
+  transform: translate(2px, -2px);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-snax-marquee,
+  .animate-snax-float {
+    animation: none !important;
+  }
+  .snax-card,
+  .snax-card .snax-card-pouch,
+  .snax-card .snax-card-arrow {
+    transition: none !important;
+  }
+}
