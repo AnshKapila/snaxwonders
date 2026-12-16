@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Poppins } from "next/font/google";
+import { Bricolage_Grotesque, Poppins } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CartProvider } from "@/components/CartContext";
 
-const spaceGrotesk = Space_Grotesk({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -36,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${poppins.variable}`}>
-      <body className="bg-[#FFE8D6] text-[#1E1210] font-body antialiased">
+    <html lang="en" className={`${bricolageGrotesque.variable} ${poppins.variable}`}>
+      <body className="bg-[#FFF4EA] text-[#1E1210] font-body antialiased">
         <SmoothScrollProvider>
           <CartProvider>{children}</CartProvider>
         </SmoothScrollProvider>

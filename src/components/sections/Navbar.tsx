@@ -39,8 +39,8 @@ export function Navbar() {
       <header className="sticky top-0 z-40 px-4 sm:px-8 lg:px-16 py-3.5 pointer-events-none">
         <nav
           aria-label="Primary Navigation"
-          className={`pointer-events-auto max-w-[1312px] mx-auto bg-[#FFF6EE]/95 backdrop-blur-md border border-[#1E1210] rounded-full flex items-center justify-between gap-4 transition-all duration-300 ${
-            scrolled ? "px-4 sm:px-6 py-2 shadow-lg" : "px-5 sm:px-8 py-3"
+          className={`pointer-events-auto max-w-[1312px] mx-auto snax-glass rounded-full flex items-center justify-between gap-4 transition-all duration-300 ${
+            scrolled ? "px-4 sm:px-6 py-2 shadow-xl" : "px-5 sm:px-8 py-3"
           }`}
         >
           {/* Leftmost: Brand Logo */}
@@ -49,7 +49,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="lg:hidden w-9 h-9 rounded-full border border-[#1E1210] flex items-center justify-center text-[#1E1210] cursor-pointer active:scale-95 transition-transform"
+              className="lg:hidden w-9 h-9 rounded-full bg-white/70 border border-white/90 shadow-sm flex items-center justify-center text-[#1E1210] cursor-pointer active:scale-95 transition-transform"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -78,14 +78,14 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Rightmost: CART Pill with Lime Count Badge */}
+          {/* Rightmost: Glossy CART Pill with Glowing Lime Count Badge */}
           <button
             type="button"
             onClick={openCart}
-            className="snax-btn inline-flex items-center gap-3 bg-[#1E1210] text-[#FFF6EE] pl-5 pr-2 py-2 rounded-full font-body font-semibold text-sm hover:bg-[#D91E2A] cursor-pointer"
+            className="snax-btn inline-flex items-center gap-3 bg-gradient-to-br from-[#2B1A17] to-[#160C0A] text-[#FFF8F2] pl-5 pr-2 py-2 rounded-full font-body font-semibold text-sm shadow-lg cursor-pointer"
           >
             <span>CART</span>
-            <span className="w-7 h-7 rounded-full bg-[#82D943] text-[#1E1210] font-display font-bold text-[13px] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#9CF05B] to-[#6EC732] text-[#1E1210] font-display font-bold text-[13px] flex items-center justify-center shadow-[0_0_12px_rgba(130,217,67,0.65)]">
               {totalCount}
             </span>
           </button>
@@ -93,7 +93,7 @@ export function Navbar() {
 
         {/* Mobile Dropdown */}
         {mobileOpen && (
-          <div className="pointer-events-auto lg:hidden max-w-[1312px] mx-auto mt-2 bg-[#FFF6EE] border border-[#1E1210] rounded-3xl p-5 flex flex-col gap-3 shadow-xl">
+          <div className="pointer-events-auto lg:hidden max-w-[1312px] mx-auto mt-2 snax-glass rounded-3xl p-5 flex flex-col gap-3 shadow-2xl">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}

@@ -13,13 +13,16 @@ export function SubscribeSection() {
   return (
     <section
       id="subscribe-home"
-      className="w-full bg-[#FFF6EE] py-20 lg:py-28 px-4 sm:px-8 lg:px-16 border-t border-[#1E1210]/15"
+      className="w-full py-20 lg:py-28 px-4 sm:px-8 lg:px-16"
+      style={{
+        background: "linear-gradient(180deg, #FFF9F4 0%, #FFF1E3 100%)",
+      }}
     >
       <div className="max-w-[1312px] mx-auto space-y-12">
-        {/* Header + Frequency Switch */}
+        {/* Header + Frosted Frequency Switch */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-display font-bold text-[44px] sm:text-[60px] lg:text-[68px] leading-[0.96] tracking-[-0.04em] text-[#1E1210]">
+            <h2 className="font-display font-extrabold text-[44px] sm:text-[60px] lg:text-[68px] leading-[0.96] tracking-[-0.04em] text-[#1E1210]">
               A pantry that refills itself.
             </h2>
             <p className="font-body text-base text-[#5C4B44] max-w-xl leading-relaxed">
@@ -27,14 +30,14 @@ export function SubscribeSection() {
             </p>
           </div>
 
-          <div className="inline-flex items-center p-1 rounded-full bg-[#FFE8D6] border border-[#1E1210] self-start">
+          <div className="inline-flex items-center p-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white shadow-[0_12px_28px_-12px_rgba(90,48,29,0.18)] self-start">
             <button
               type="button"
               onClick={() => setFrequency("monthly")}
               className={`px-5 py-2.5 rounded-full font-body font-semibold text-xs transition-all cursor-pointer ${
                 frequency === "monthly"
-                  ? "bg-[#1E1210] text-[#FFF6EE]"
-                  : "text-[#1E1210] hover:bg-white/60"
+                  ? "bg-gradient-to-br from-[#2B1A17] to-[#150B09] text-[#FFF8F2] shadow-md"
+                  : "text-[#5C4B44] hover:text-[#1E1210]"
               }`}
             >
               Monthly Delivery
@@ -44,8 +47,8 @@ export function SubscribeSection() {
               onClick={() => setFrequency("biweekly")}
               className={`px-5 py-2.5 rounded-full font-body font-semibold text-xs transition-all cursor-pointer ${
                 frequency === "biweekly"
-                  ? "bg-[#1E1210] text-[#FFF6EE]"
-                  : "text-[#1E1210] hover:bg-white/60"
+                  ? "bg-gradient-to-br from-[#2B1A17] to-[#150B09] text-[#FFF8F2] shadow-md"
+                  : "text-[#5C4B44] hover:text-[#1E1210]"
               }`}
             >
               Every 2 Weeks
@@ -53,33 +56,40 @@ export function SubscribeSection() {
           </div>
         </div>
 
-        {/* 3 BlendBar-Inspired Plan Cards with Visual Box Grids */}
+        {/* 3 Dimensional Gradient-Tinted Plan Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {SUBSCRIPTION_PLANS.map((plan) => (
             <article
               key={plan.id}
-              className={`rounded-[26px] border border-[#1E1210] p-7 flex flex-col justify-between gap-6 transition-transform duration-300 hover:-translate-y-1.5 ${
-                plan.highlight ? "shadow-2xl" : ""
+              className={`rounded-[30px] p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-2 border ${
+                plan.highlight
+                  ? "border-white/70 shadow-[0_32px_64px_-18px_rgba(110,199,50,0.48)] scale-[1.01]"
+                  : "border-white/90 shadow-[0_20px_46px_-18px_rgba(90,48,29,0.16)]"
               }`}
-              style={{ backgroundColor: plan.accent }}
+              style={{
+                background: plan.highlight
+                  ? "radial-gradient(circle at 80% 15%, #D5FBAD 0%, #82D943 60%, #5CB523 100%)"
+                  : "linear-gradient(155deg, #FFFFFF 0%, #FFF4EA 100%)",
+              }}
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display font-bold text-2xl text-[#1E1210]">{plan.name}</h3>
-                  <span className="px-3 py-1 rounded-full bg-[#1E1210] text-[#FFF6EE] font-body font-semibold text-[10px] uppercase tracking-wider">
+                  <h3 className="font-display font-extrabold text-2xl text-[#1E1210]">{plan.name}</h3>
+                  <span className="px-3.5 py-1 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wider shadow-sm">
                     {plan.savings}
                   </span>
                 </div>
 
-                {/* Visual Box-Count Diagram */}
-                <div className="rounded-2xl bg-white/75 border border-[#1E1210]/20 p-4">
+                {/* Frosted Visual Box-Count Diagram */}
+                <div className="rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 p-4 shadow-sm">
                   <div className="flex flex-wrap gap-2">
                     {Array.from({ length: plan.boxes }).map((_, i) => (
                       <span
                         key={i}
-                        className="w-8 h-10 rounded-md border border-[#1E1210] flex items-center justify-center font-display font-bold text-[10px]"
+                        className="w-8 h-10 rounded-lg flex items-center justify-center font-display font-bold text-[10px] shadow-sm border border-white/60"
                         style={{
-                          backgroundColor: PRODUCTS[i % PRODUCTS.length].theme.tint,
+                          background: PRODUCTS[i % PRODUCTS.length].theme.cardGradient,
+                          color: PRODUCTS[i % PRODUCTS.length].theme.ink,
                         }}
                       >
                         B{i + 1}
@@ -93,7 +103,7 @@ export function SubscribeSection() {
 
                 <div>
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-display font-bold text-4xl text-[#1E1210]">
+                    <span className="font-display font-extrabold text-4xl text-[#1E1210]">
                       ₹{plan.monthlyPrice}
                     </span>
                     <span className="font-body text-sm text-[#5C4B44] line-through">
@@ -105,7 +115,7 @@ export function SubscribeSection() {
                   </div>
                 </div>
 
-                <ul className="space-y-2.5 pt-2 border-t border-[#1E1210]/15">
+                <ul className="space-y-2.5 pt-2 border-t border-[#1E1210]/10">
                   {plan.perks.map((perk) => (
                     <li key={perk} className="flex items-center gap-2.5 font-body text-sm text-[#1E1210]">
                       <Check className="w-4 h-4 text-[#147A3B] shrink-0" strokeWidth={2.5} />
@@ -129,7 +139,7 @@ export function SubscribeSection() {
                     subtitle: `${plan.boxes} boxes · ${frequency === "monthly" ? "Monthly" : "Every 2 weeks"}`,
                   })
                 }
-                className="snax-btn w-full h-[52px] rounded-full bg-[#1E1210] text-[#FFF6EE] font-body font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#D91E2A] cursor-pointer"
+                className="snax-btn w-full h-[54px] rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
               >
                 <span>Choose {plan.name}</span>
                 <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />

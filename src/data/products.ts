@@ -18,6 +18,8 @@ export interface ProductSku {
     bg: string;
     deep: string;
     tint: string;
+    cardGradient: string;
+    glow: string;
     ink: string;
     overlayBg: string;
   };
@@ -56,6 +58,8 @@ export const PRODUCTS: ProductSku[] = [
       bg: "#82D943",
       deep: "#4BA31B",
       tint: "#DCF7C8",
+      cardGradient: "radial-gradient(circle at 50% 38%, #D7FBB4 0%, #8CE04E 62%, #52AD1C 100%)",
+      glow: "rgba(130, 217, 67, 0.42)",
       ink: "#1E1210",
       overlayBg: "rgba(130, 217, 67, 0.80)",
     },
@@ -95,6 +99,8 @@ export const PRODUCTS: ProductSku[] = [
       bg: "#D91E2A",
       deep: "#960E18",
       tint: "#FFD6D8",
+      cardGradient: "radial-gradient(circle at 50% 38%, #FF9696 0%, #E02B37 62%, #9B0D16 100%)",
+      glow: "rgba(217, 30, 42, 0.38)",
       ink: "#FFF6EE",
       overlayBg: "rgba(217, 30, 42, 0.80)",
     },
@@ -134,6 +140,8 @@ export const PRODUCTS: ProductSku[] = [
       bg: "#FF7A21",
       deep: "#C94F08",
       tint: "#FFE1C9",
+      cardGradient: "radial-gradient(circle at 50% 38%, #FFE599 0%, #FF9436 62%, #C84D09 100%)",
+      glow: "rgba(255, 138, 43, 0.42)",
       ink: "#1E1210",
       overlayBg: "rgba(255, 122, 33, 0.80)",
     },
@@ -173,6 +181,8 @@ export const PRODUCTS: ProductSku[] = [
       bg: "#7E2257",
       deep: "#4A0F32",
       tint: "#F4D6E6",
+      cardGradient: "radial-gradient(circle at 50% 38%, #D96AA7 0%, #8A2660 62%, #4A0D31 100%)",
+      glow: "rgba(126, 34, 87, 0.42)",
       ink: "#FFF6EE",
       overlayBg: "rgba(126, 34, 87, 0.82)",
     },
@@ -244,31 +254,35 @@ export const SUBSCRIPTION_PLANS = [
 export const CRAFT_STEPS = [
   {
     num: "01",
-    title: "Roast",
-    desc: "Whole Indian jowar and oats hot-air roasted in small batches—never deep-fried in palm oil.",
-    tag: "Small-Batch Heat",
+    title: "Air-roasted crunch, never deep-fried.",
+    desc: "Whole Indian jowar and rolled oats are tumbled in our small-batch Delhi hot-air roasters until light, airy, and crisp—zero palm oil, zero greasy aftertaste.",
+    tag: "Hot-Air Roasting",
     accent: "#82D943",
+    image: "/images/editorial/craft-roast.jpg",
   },
   {
     num: "02",
-    title: "Season",
-    desc: "Real onion, herbs, sun-ripened tomato, cheddar, and cocoa-berry tumble evenly over warm puffs.",
-    tag: "Real Ingredients",
+    title: "Real herbs & spices, tumbled warm.",
+    desc: "While puffs are still warm from the roaster, we coat them in garden herbs, sun-ripened tomato, cheddar spices, or real cocoa & strawberry to lock in flavour.",
+    tag: "Warm Seasoning",
     accent: "#FFD2AF",
+    image: "/images/editorial/founders-kitchen.jpg",
   },
   {
     num: "03",
-    title: "Pack",
-    desc: "Airtight single-flavour pouches and boxes lock in crispness from our Delhi kitchen.",
-    tag: "Crunch Sealed",
+    title: "Nitrogen-flushed to lock the snap.",
+    desc: "Every pouch is sealed in high-barrier packaging right inside our FSSAI-certified Delhi kitchen so the very last puff crunches just as loud as the first.",
+    tag: "Freshness Seal",
     accent: "#DCF7C8",
+    image: "/images/editorial/people-sharing.jpg",
   },
   {
     num: "04",
-    title: "Dispatch",
-    desc: "Fast Shiprocket dispatch with live tracking, UPI/cards, and Cash on Delivery across India.",
-    tag: "Doorstep Fresh",
+    title: "Packed fresh, dispatched daily.",
+    desc: "Whether it is a tasting pouch, a Mix & Match bundle, or a recurring subscription, whole single-flavour boxes leave Delhi fresh every day across India.",
+    tag: "Daily Dispatch",
     accent: "#FFE1C9",
+    image: "/images/editorial/wholesale-cafe.jpg",
   },
 ];
 

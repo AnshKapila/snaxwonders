@@ -1,89 +1,145 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import Image from "next/image";
-import { Flame, Sparkles, PackageCheck, Truck } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { CRAFT_STEPS } from "@/data/products";
 
-const STEP_ICONS = [Flame, Sparkles, PackageCheck, Truck];
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function CraftBento() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const track = trackRef.current;
+        if (!track || !sectionRef.current) return;
+
+        const getScrollDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 128);
+
+        gsap.to(track, {
+          x: () => -getScrollDistance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: () => `+=${Math.max(1200, getScrollDistance() * 1.15)}`,
+            pin: true,
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${Math.max(0.15, self.progress)})`;
+              }
+            },
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="craft"
-      className="w-full bg-[#FFF6EE] py-20 lg:py-28 px-4 sm:px-8 lg:px-16 border-t border-[#1E1210]/15"
+      className="relative w-full min-h-[680px] lg:h-screen bg-[#190F0D] text-[#FFF8F2] overflow-hidden flex flex-col justify-between py-14 lg:py-16"
     >
-      <div className="max-w-[1312px] mx-auto space-y-10">
-        {/* Clean Header (No section number) */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div className="max-w-2xl">
-            <h2 className="font-display font-bold text-[44px] sm:text-[60px] lg:text-[68px] leading-[0.96] tracking-[-0.04em] text-[#1E1210]">
-              From grain to great crunch.
-            </h2>
-          </div>
-          <p className="font-body text-base text-[#5C4B44] max-w-md leading-relaxed">
-            Small-batch hot-air roasting in Delhi—turning whole Indian jowar and oats into light, honest puffs without a drop of deep-frying oil.
-          </p>
+      {/* Subtle Ambient Warm Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/3 w-[560px] h-[560px] rounded-full opacity-25 blur-3xl"
+        style={{
+          background: "radial-gradient(circle, #FF9436 0%, transparent 70%)",
+        }}
+      />
+
+      {/* Top Editorial Header */}
+      <div className="relative z-10 max-w-[1312px] w-full mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <h2 className="font-display font-extrabold text-[40px] sm:text-[54px] lg:text-[64px] leading-[0.96] tracking-[-0.04em] text-[#FFF8F2]">
+            From grain to great crunch.
+          </h2>
         </div>
+        <p className="font-body text-sm sm:text-base text-[#FFF8F2]/75 max-w-md leading-relaxed">
+          Small-batch hot-air roasting in Delhi—scroll to glide through how whole Indian jowar and oats become light, honest puffs.
+        </p>
+      </div>
 
-        {/* Asymmetric Editorial Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Left Hero Craft Photo Tile (Spans 5 cols, 2 rows) */}
-          <div className="lg:col-span-5 lg:row-span-2 relative min-h-[360px] lg:min-h-[520px] rounded-[24px] overflow-hidden border border-[#1E1210] group">
-            <Image
-              src="/images/editorial/craft-roast.jpg"
-              alt="Golden whole jowar grains and roasted puffs tumbling in a small-batch roaster"
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(30,18,16,0.05) 35%, rgba(30,18,16,0.82) 100%)",
-              }}
-            />
-            <div className="absolute bottom-6 left-6 right-6 text-[#FFF6EE] space-y-2">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#82D943] text-[#1E1210] font-body font-semibold text-[11px] uppercase tracking-wider">
-                Delhi Roasting Kitchen
-              </span>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight">
-                Air-roasted crunch, never deep-fried.
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-[#FFF6EE]/85 leading-relaxed">
-                Every batch is roasted to a light crisp, seasoned warm, and nitrogen-sealed for freshness.
-              </p>
-            </div>
-          </div>
+      {/* Horizontal Image-Led Track (Vertical Scroll Moves Rightwards on Desktop; Swipeable on Mobile) */}
+      <div className="relative z-10 w-full my-auto py-8 overflow-x-auto lg:overflow-visible no-scrollbar">
+        <div
+          ref={trackRef}
+          className="flex gap-6 px-4 sm:px-8 lg:px-16 w-max items-stretch will-change-transform"
+        >
+          {CRAFT_STEPS.map((step) => (
+            <article
+              key={step.tag}
+              className="group relative w-[86vw] sm:w-[560px] lg:w-[760px] h-[390px] sm:h-[430px] lg:h-[460px] rounded-[34px] overflow-hidden shrink-0 flex flex-col sm:flex-row items-center justify-between gap-6 p-7 sm:p-10 border border-white/15 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)]"
+            >
+              {/* Full-Bleed Atmospheric Background Photo */}
+              <Image
+                src={step.image}
+                alt={step.title}
+                fill
+                sizes="(max-width: 768px) 90vw, 760px"
+                className="object-cover scale-105 transition-transform duration-700 group-hover:scale-110"
+              />
+              {/* Warm Cinematic Vignette */}
+              <div
+                className="absolute inset-0 z-0"
+                style={{
+                  background:
+                    "linear-gradient(102deg, rgba(22,12,10,0.88) 0%, rgba(22,12,10,0.62) 55%, rgba(22,12,10,0.34) 100%)",
+                }}
+              />
 
-          {/* Right 4 Process Bento Tiles (2x2 Grid spanning 7 cols) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {CRAFT_STEPS.map((step, i) => {
-              const Icon = STEP_ICONS[i];
-              return (
-                <article
-                  key={step.num}
-                  className="rounded-[24px] bg-white border border-[#1E1210] p-6 flex flex-col justify-between min-h-[245px] hover:-translate-y-1 transition-transform duration-300"
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="w-12 h-12 rounded-xl border border-[#1E1210] flex items-center justify-center"
-                      style={{ backgroundColor: step.accent }}
-                    >
-                      <Icon className="w-5 h-5 text-[#1E1210]" strokeWidth={1.8} />
-                    </span>
-                    <span className="font-body font-semibold text-[11px] uppercase tracking-wider text-[#5C4B44]">
-                      {step.tag}
-                    </span>
-                  </div>
+              {/* Left Copy Overlay */}
+              <div className="relative z-10 max-w-[380px] space-y-4">
+                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#82D943]/20 border border-[#82D943]/55 backdrop-blur-md text-[#C2FA96] font-body font-semibold text-[11px] uppercase tracking-[0.12em]">
+                  {step.tag}
+                </span>
+                <h3 className="font-display font-extrabold text-[28px] sm:text-[36px] leading-[1.04] tracking-[-0.03em] text-[#FFF8F2]">
+                  {step.title}
+                </h3>
+                <p className="font-body text-sm sm:text-[15px] leading-relaxed text-[#FFF8F2]/85">
+                  {step.desc}
+                </p>
+              </div>
 
-                  <div className="mt-8 space-y-2">
-                    <h3 className="font-display font-bold text-2xl text-[#1E1210]">{step.title}</h3>
-                    <p className="font-body text-sm text-[#5C4B44] leading-relaxed">{step.desc}</p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+              {/* Right Circular Focal Photo Medallion */}
+              <div className="relative z-10 hidden sm:block w-[200px] lg:w-[236px] h-[200px] lg:h-[236px] rounded-full overflow-hidden shrink-0 border-[3px] border-white/80 shadow-[0_24px_52px_rgba(0,0,0,0.5),0_0_36px_rgba(130,217,67,0.22)] transition-transform duration-500 group-hover:scale-105 group-hover:rotate-2">
+                <Image
+                  src={step.image}
+                  alt={`${step.tag} close-up`}
+                  fill
+                  sizes="240px"
+                  className="object-cover"
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom Slim Horizontal Progress Line */}
+      <div className="relative z-10 max-w-[1312px] w-full mx-auto px-4 sm:px-8 lg:px-16">
+        <div className="w-full h-1 rounded-full bg-white/15 overflow-hidden">
+          <div
+            ref={progressRef}
+            className="h-full w-full origin-left rounded-full"
+            style={{
+              transform: "scaleX(0.22)",
+              background: "linear-gradient(90deg, #82D943 0%, #FFD26A 100%)",
+              boxShadow: "0 0 12px rgba(130, 217, 67, 0.7)",
+            }}
+          />
         </div>
       </div>
     </section>

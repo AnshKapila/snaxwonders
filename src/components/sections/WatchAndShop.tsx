@@ -1,46 +1,95 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { PRODUCTS, ProductSku } from "@/data/products";
 import { useCart } from "@/components/CartContext";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface WatchAndShopProps {
   onOpenNutrition: (product: ProductSku) => void;
 }
 
 export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const { addItem } = useCart();
   const [units, setUnits] = useState<Record<string, "pouch" | "box">>(() =>
     Object.fromEntries(PRODUCTS.map((p) => [p.id, "pouch"]))
+  );
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".shop-card-reveal", {
+          y: 36,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.09,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 78%",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
   );
 
   const setUnit = (id: string, unit: "pouch" | "box") => {
     setUnits((prev) => ({ ...prev, [id]: unit }));
   };
 
+  const handleCardMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.innerWidth < 1024) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rotY = (px - 0.5) * 12;
+    const rotX = (0.5 - py) * 10;
+    card.style.transform = `perspective(950px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+    card.style.setProperty("--mx", `${px * 100}%`);
+    card.style.setProperty("--my", `${py * 100}%`);
+  };
+
+  const handleCardLeave = (e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+  };
+
   return (
     <section
+      ref={sectionRef}
       id="watch-and-shop"
-      className="w-full bg-[#F6F6F6] py-16 lg:py-24 px-4 sm:px-8 lg:px-16"
+      className="w-full py-20 lg:py-28 px-4 sm:px-8 lg:px-16"
+      style={{
+        background: "linear-gradient(180deg, #FFF9F4 0%, #FFF2E6 100%)",
+      }}
     >
       <div className="max-w-[1312px] mx-auto">
-        {/* Header Row (No section number) */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#1E1210]">
+        {/* Header Row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-[#1E1210]/10">
           <div>
-            <h2 className="font-display font-bold text-[44px] sm:text-[58px] lg:text-[70px] leading-[1.02] tracking-[-0.04em] text-[#1E1210]">
+            <h2 className="font-display font-extrabold text-[44px] sm:text-[58px] lg:text-[70px] leading-[0.98] tracking-[-0.04em] text-[#1E1210]">
               Watch &amp; Shop.
             </h2>
           </div>
-          <p className="font-body text-base text-[#1E1210] max-w-[440px] leading-relaxed">
+          <p className="font-body text-base text-[#5C4B44] max-w-[440px] leading-relaxed">
             Three savoury jowar puffs. One sweet oat crunch. Pick a pouch to try, or stock up by the box.
           </p>
         </div>
 
-        {/* 4-Column Fizz-Structured Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+        {/* 4-Column Dimensional 3D Tilt Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
           {PRODUCTS.map((sku) => {
             const unit = units[sku.id] ?? "pouch";
             const price = unit === "pouch" ? sku.pouchPrice : sku.boxPrice;
@@ -48,23 +97,26 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
             return (
               <article
                 key={sku.id}
-                className="snax-card bg-white border border-[#1E1210] rounded-[18px] overflow-hidden flex flex-col"
+                onMouseMove={handleCardMove}
+                onMouseLeave={handleCardLeave}
+                className="shop-card-reveal snax-card bg-white rounded-[28px] overflow-hidden flex flex-col"
               >
-                {/* Tinted Flavour Media Zone */}
+                {/* Radiant Studio Flavour Stage */}
                 <Link
                   href={`/product/${sku.slug}`}
-                  className="relative h-[291px] flex items-center justify-center overflow-hidden"
-                  style={{ backgroundColor: sku.theme.tint }}
+                  className="relative h-[285px] flex items-center justify-center overflow-hidden"
+                  style={{ background: sku.theme.cardGradient }}
                 >
-                  <div className="w-[211px] h-[211px] rounded-full bg-white/40 absolute pointer-events-none" />
+                  <div className="snax-card-glare z-20" />
+                  <div className="w-[220px] h-[220px] rounded-full bg-white/30 blur-xl absolute pointer-events-none" />
 
                   {sku.isFoundersPick && (
-                    <span className="absolute top-3.5 left-3.5 z-10 px-3.5 py-1 rounded-full bg-[#82D943] border border-[#1E1210] font-body font-semibold text-[10px] text-[#1E1210]">
+                    <span className="absolute top-3.5 left-3.5 z-10 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md shadow-sm font-body font-semibold text-[10px] text-[#1E1210]">
                       Founder&apos;s Pick
                     </span>
                   )}
 
-                  <div className="snax-card-pouch relative z-10 w-[156px] h-[216px] rounded-lg overflow-hidden shadow-lg">
+                  <div className="snax-card-pouch relative z-10 w-[154px] h-[214px] rounded-2xl overflow-hidden">
                     <Image
                       src={sku.image}
                       alt={`Snaxwonders ${sku.name} ${sku.line}`}
@@ -75,16 +127,16 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                   </div>
                 </Link>
 
-                {/* Separated Clean White Bottom Bar */}
-                <div className="border-t border-[#1E1210] bg-white p-4 flex-1 flex flex-col justify-between gap-4">
+                {/* Seamless Elevated Clean White Bottom Bar */}
+                <div className="bg-white p-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-body font-semibold text-[9px] uppercase tracking-[1.05px] text-[#5C4B44]">
+                      <p className="font-body font-semibold text-[10px] uppercase tracking-[0.12em] text-[#5C4B44]">
                         {sku.line}
                       </p>
                       <Link
                         href={`/product/${sku.slug}`}
-                        className="font-display font-bold text-[21px] leading-tight tracking-[-0.02em] text-[#1E1210] hover:text-[#D91E2A] transition-colors mt-1 block"
+                        className="font-display font-bold text-[22px] leading-tight tracking-[-0.02em] text-[#1E1210] hover:text-[#D91E2A] transition-colors mt-1 block"
                       >
                         {sku.name}
                       </Link>
@@ -99,15 +151,15 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-1">
-                    {/* Pouch / Box Toggle */}
-                    <div className="inline-flex items-center p-[2px] rounded-full bg-[#F6F6F6] border border-[#1E1210]">
+                    {/* Borderless Soft Pouch / Box Toggle */}
+                    <div className="inline-flex items-center p-1 rounded-full bg-[#FFF4EA] shadow-inner">
                       <button
                         type="button"
                         onClick={() => setUnit(sku.id, "pouch")}
-                        className={`px-3 py-1 rounded-full font-body font-semibold text-[10px] transition-colors cursor-pointer ${
+                        className={`px-3 py-1 rounded-full font-body font-semibold text-[10px] transition-all cursor-pointer ${
                           unit === "pouch"
-                            ? "bg-[#1E1210] text-white"
-                            : "text-[#1E1210] hover:bg-[#FFE8D6]"
+                            ? "bg-[#1E1210] text-white shadow-sm"
+                            : "text-[#5C4B44] hover:text-[#1E1210]"
                         }`}
                       >
                         Pouch
@@ -115,10 +167,10 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                       <button
                         type="button"
                         onClick={() => setUnit(sku.id, "box")}
-                        className={`px-3 py-1 rounded-full font-body font-semibold text-[10px] transition-colors cursor-pointer ${
+                        className={`px-3 py-1 rounded-full font-body font-semibold text-[10px] transition-all cursor-pointer ${
                           unit === "box"
-                            ? "bg-[#1E1210] text-white"
-                            : "text-[#1E1210] hover:bg-[#FFE8D6]"
+                            ? "bg-[#1E1210] text-white shadow-sm"
+                            : "text-[#5C4B44] hover:text-[#1E1210]"
                         }`}
                       >
                         Box
@@ -126,11 +178,11 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                     </div>
 
                     {/* Price */}
-                    <span className="font-display font-bold text-[19px] text-[#1E1210]">
+                    <span className="font-display font-extrabold text-[20px] text-[#1E1210]">
                       ₹{price}
                     </span>
 
-                    {/* Fizz Square Arrow Add Button */}
+                    {/* Glossy Rounded Add Button */}
                     <button
                       type="button"
                       onClick={() =>
@@ -148,9 +200,9 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                         })
                       }
                       aria-label={`Add ${sku.name} ${unit} to cart`}
-                      className="snax-card-arrow w-11 h-11 rounded-[8px] bg-[#1E1210] text-white flex items-center justify-center shrink-0 cursor-pointer"
+                      className="snax-btn w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#2B1A17] to-[#150B09] text-white flex items-center justify-center shrink-0 shadow-md cursor-pointer"
                     >
-                      <ArrowUpRight className="w-5 h-5 transition-transform duration-300" />
+                      <ArrowUpRight className="w-5 h-5 snax-btn-icon-diag" />
                     </button>
                   </div>
                 </div>
@@ -159,14 +211,14 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
           })}
         </div>
 
-        {/* Clean Primary CTA to Full Shop Page (Replaces placeholder micro-captions) */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#1E1210]/15">
+        {/* Clean Primary CTA to Full Shop Page */}
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-7 border-t border-[#1E1210]/10">
           <p className="font-body text-sm text-[#5C4B44]">
             Want to filter by Jowar, Oats, or pick the Complete 4-Flavour Tasting Box?
           </p>
           <Link
             href="/shop"
-            className="snax-btn inline-flex items-center justify-center gap-2.5 h-[54px] px-8 rounded-full bg-[#1E1210] text-[#FFF6EE] font-body font-semibold text-sm hover:bg-[#D91E2A] shrink-0"
+            className="snax-btn inline-flex items-center justify-center gap-2.5 h-[54px] px-8 rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm shadow-lg shrink-0"
           >
             <span>Explore Full Shop</span>
             <span aria-hidden="true" className="snax-btn-icon inline-block">

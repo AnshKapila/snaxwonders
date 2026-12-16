@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #ffe8d6;
-  --color-surface-light: #fff6ee;
-  --color-surface-gallery: #f6f6f6;
+  --color-canvas: #fff4ea;
+  --color-surface-light: #fff8f2;
+  --color-surface-gallery: #fff9f4;
   --color-surface-card: #ffffff;
   --color-ink: #1e1210;
   --color-ink-muted: #5c4b44;
@@ -15,7 +15,7 @@
   --color-flavour-cheese: #ff7a21;
   --color-flavour-oats: #7e2257;
 
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-body: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
@@ -23,16 +23,18 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-burst: cubic-bezier(0.2, 0.7, 0, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-card: 0 20px 46px -18px rgba(90, 48, 29, 0.16), 0 3px 10px rgba(30, 18, 16, 0.05);
+  --shadow-card-hover: 0 34px 68px -20px rgba(90, 48, 29, 0.25), 0 10px 24px -6px rgba(30, 18, 16, 0.1);
 }
 
 html {
-  background-color: #ffe8d6;
+  background-color: #fff4ea;
   color: #1e1210;
   scroll-behavior: auto;
 }
 
 body {
-  background-color: #ffe8d6;
+  background-color: #fff4ea;
   color: #1e1210;
   font-family: var(--font-poppins), system-ui, sans-serif;
   overflow-x: hidden;
@@ -45,7 +47,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -53,25 +55,55 @@ body {
   font-family: var(--font-poppins), system-ui, sans-serif;
 }
 
-/* Tactile button click & hover micro-animations */
+/* Frosted Glass Surface (Outline-Free v3.0) */
+.snax-glass {
+  background: rgba(255, 248, 242, 0.76);
+  backdrop-filter: blur(20px) saturate(1.45);
+  -webkit-backdrop-filter: blur(20px) saturate(1.45);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 14px 36px -14px rgba(30, 18, 16, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Tactile Glossy Button with Diagonal Specular Sheen */
 .snax-btn {
   position: relative;
   overflow: hidden;
   transition:
-    transform 0.24s var(--ease-spring),
+    transform 0.28s var(--ease-spring),
     background-color 0.25s ease,
     color 0.25s ease,
-    box-shadow 0.28s var(--ease-editorial);
+    box-shadow 0.3s var(--ease-editorial);
+}
+
+.snax-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.snax-btn:hover::after {
+  transform: translateX(130%);
 }
 
 .snax-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -10px rgba(30, 18, 16, 0.35);
+  transform: translateY(-2.5px);
+  box-shadow: 0 18px 34px -12px rgba(30, 18, 16, 0.36);
 }
 
 .snax-btn:active {
   transform: translateY(1px) scale(0.95);
-  box-shadow: 0 4px 10px -6px rgba(30, 18, 16, 0.3);
+  box-shadow: 0 6px 14px -6px rgba(30, 18, 16, 0.28);
 }
 
 .snax-btn .snax-btn-icon {
@@ -86,13 +118,54 @@ body {
   transform: translate(3px, -3px);
 }
 
+/* Elevated Outline-Free 3D Tilt Card (v3.0) */
+.snax-card {
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-card);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s ease-out,
+    box-shadow 0.35s var(--ease-editorial);
+}
+
+.snax-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.snax-card .snax-card-pouch {
+  transition: transform 0.48s var(--ease-spring), filter 0.4s ease;
+  filter: drop-shadow(0 20px 28px rgba(30, 18, 16, 0.26));
+}
+
+.snax-card:hover .snax-card-pouch {
+  transform: translateY(-8px) scale(1.07) rotate(-2.5deg);
+  filter: drop-shadow(0 28px 36px rgba(30, 18, 16, 0.34));
+}
+
+.snax-card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.46) 0%,
+    transparent 56%
+  );
+}
+
+.snax-card:hover .snax-card-glare {
+  opacity: 1;
+}
+
 /* Flavour selector tactile pop */
 @keyframes tabPop {
   0% {
-    transform: scale(0.9);
+    transform: scale(0.92);
   }
   60% {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
   100% {
     transform: scale(1);
@@ -123,14 +196,14 @@ body {
   animation-play-state: paused;
 }
 
-/* Gentle idle float for mobile & ambient puffs */
+/* Idle float for mobile / ambient depth */
 @keyframes snax-float {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translateY(0px);
   }
   50% {
-    transform: translate3d(0, -10px, 0);
+    transform: translateY(-9px);
   }
 }
 
@@ -138,51 +211,47 @@ body {
   animation: snax-float 4.8s ease-in-out infinite;
 }
 
-/* Product card hover physics (Fizz 1px card + BlendBar lift/burst) */
-.snax-card {
-  transition: transform 0.45s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial);
+/* Liquid shimmer for progress bars */
+@keyframes snax-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
 }
 
-.snax-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 44px -20px rgba(30, 18, 16, 0.26);
+.snax-shimmer-bar {
+  position: relative;
+  overflow: hidden;
 }
 
-.snax-card .snax-card-pouch {
-  transition: transform 0.7s var(--ease-burst);
+.snax-shimmer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: snax-shimmer 2.6s ease-in-out infinite;
 }
 
-.snax-card:hover .snax-card-pouch {
-  transform: translateY(-10px) scale(1.06) rotate(-3.5deg);
+/* Hide horizontal scrollbar nicely */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.snax-card .snax-card-arrow {
-  transition: transform 0.25s var(--ease-spring), background-color 0.25s ease;
-}
-
-.snax-card:hover .snax-card-arrow {
-  background-color: #d91e2a;
-}
-
-.snax-card .snax-card-arrow:active {
-  transform: scale(0.92);
-}
-
-.snax-card:hover .snax-card-arrow svg {
-  transform: translate(2px, -2px);
-}
-
-/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   .animate-snax-marquee,
   .animate-snax-float,
-  .snax-tab-active {
+  .snax-tab-active,
+  .snax-shimmer-bar::after {
     animation: none !important;
   }
-  .snax-btn,
-  .snax-card,
-  .snax-card .snax-card-pouch,
-  .snax-card .snax-card-arrow {
-    transition: none !important;
+  .snax-card:hover,
+  .snax-card:hover .snax-card-pouch,
+  .snax-btn:hover {
+    transform: none !important;
   }
 }

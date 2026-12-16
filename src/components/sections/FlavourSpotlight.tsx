@@ -101,10 +101,10 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
       <div className="max-w-[1312px] w-full mx-auto relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-8">
         {/* Left: Occasion + Title + Tagline */}
         <div className="lg:col-span-4 flex flex-col items-start space-y-4">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#FFF6EE] text-[#1E1210] border border-[#1E1210] font-body font-semibold text-[11px] uppercase tracking-[0.8px]">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md text-[#1E1210] border border-white/90 shadow-md font-body font-semibold text-[11px] uppercase tracking-[0.8px]">
             {current.occasion}
           </span>
-          <h2 className="font-display font-bold text-[44px] sm:text-[60px] xl:text-[72px] leading-[0.95] tracking-[-0.04em]">
+          <h2 className="font-display font-extrabold text-[44px] sm:text-[60px] xl:text-[72px] leading-[0.95] tracking-[-0.04em]">
             {current.name}
           </h2>
           <p className="font-body text-sm sm:text-base max-w-[300px] leading-relaxed opacity-95">
@@ -112,11 +112,17 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
           </p>
         </div>
 
-        {/* Center: Actual Pouch (CSS 3D Tilt) */}
+        {/* Center: Actual Pouch with Studio Spotlight Halo */}
         <div className="lg:col-span-4 flex flex-col items-center justify-center relative">
           <div
+            className="absolute w-[310px] h-[310px] rounded-full pointer-events-none blur-2xl opacity-55"
+            style={{
+              background: "radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 70%)",
+            }}
+          />
+          <div
             key={current.id}
-            className="snax-tab-active relative w-[220px] sm:w-[275px] lg:w-[307px] h-[310px] sm:h-[390px] lg:h-[434px] rounded-2xl overflow-hidden shadow-2xl hover:scale-[1.03] transition-transform duration-500"
+            className="snax-tab-active relative w-[220px] sm:w-[275px] lg:w-[307px] h-[310px] sm:h-[390px] lg:h-[434px] rounded-2xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.45)] hover:scale-[1.04] transition-transform duration-500"
             style={{ transform: "rotate(3deg)" }}
           >
             <Image
@@ -164,7 +170,7 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
                     image: current.image,
                   })
                 }
-                className="snax-btn w-full h-[54px] rounded-full bg-[#1E1210] text-[#FFF6EE] font-body font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#FFF6EE] hover:text-[#1E1210] border border-[#1E1210] cursor-pointer"
+                className="snax-btn w-full h-[54px] rounded-full bg-gradient-to-br from-[#2B1A17] to-[#140A08] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 shadow-[0_18px_36px_-12px_rgba(0,0,0,0.5)] hover:from-white hover:to-[#FFF8F2] hover:text-[#1E1210] cursor-pointer"
               >
                 <span>Add to Cart — ₹{current.pouchPrice}</span>
                 <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />
@@ -195,12 +201,12 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
               onClick={() => setActiveIndex(idx)}
               aria-pressed={active}
               aria-label={`Show ${sku.name}`}
-              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-display font-bold uppercase tracking-wider border transition-all duration-300 active:scale-90 cursor-pointer ${
+              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-display font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-300 active:scale-90 cursor-pointer ${
                 active
-                  ? "snax-tab-active bg-[#1E1210] text-[#FFF6EE] border-[#1E1210] shadow-lg scale-105"
+                  ? "snax-tab-active bg-[#1E1210] text-[#FFF8F2] shadow-[0_10px_24px_-6px_rgba(0,0,0,0.45)] scale-105"
                   : isLightInk
-                  ? "bg-black/15 text-[#FFF6EE] border-[#FFF6EE]/60 hover:bg-black/30 hover:-translate-y-0.5"
-                  : "bg-white/35 text-[#1E1210] border-[#1E1210]/55 hover:bg-white/60 hover:-translate-y-0.5"
+                  ? "bg-white/15 text-[#FFF8F2] border border-white/30 hover:bg-white/25 hover:-translate-y-0.5"
+                  : "bg-white/55 text-[#1E1210] border border-white/80 hover:bg-white/80 hover:-translate-y-0.5"
               }`}
             >
               <span

@@ -4,9 +4,10 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -36,11 +37,34 @@ export function Hero() {
         gsap.from(".hero-pouch", {
           y: 36,
           opacity: 0,
-          scale: 0.94,
+          scale: 0.92,
           duration: 0.85,
           stagger: 0.1,
           delay: 0.2,
           ease: "power3.out",
+        });
+
+        // Scroll-scrubbed depth drift as user leaves Hero
+        gsap.to(".hero-bg-img", {
+          scale: 1.12,
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+        gsap.to(".parallax-front", {
+          y: -46,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.5,
+          },
         });
       });
     },
@@ -66,6 +90,8 @@ export function Hero() {
     gsap.to(".parallax-mid", {
       x: x * 16,
       y: y * 12,
+      rotateY: x * 14,
+      rotateX: -y * 10,
       duration: 0.65,
       ease: "power2.out",
       overwrite: "auto",
@@ -83,6 +109,8 @@ export function Hero() {
     gsap.to(".parallax-back, .parallax-mid, .parallax-front", {
       x: 0,
       y: 0,
+      rotateX: 0,
+      rotateY: 0,
       duration: 0.8,
       ease: "power3.out",
     });
@@ -96,7 +124,7 @@ export function Hero() {
       ref={containerRef}
       className="relative w-full overflow-hidden pt-6 pb-14 lg:pb-20 px-4 sm:px-8 lg:px-16"
     >
-      {/* Continuous Warm Sunlit Background Image with Peach Editorial Wash */}
+      {/* Continuous Warm Sunlit Background Image with Radiant Peach Studio Glow */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
           src="/images/editorial/hero-bg.jpg"
@@ -104,21 +132,21 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center scale-105"
+          className="hero-bg-img object-cover object-center scale-105"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(255,232,214,0.92) 0%, rgba(255,232,214,0.80) 52%, rgba(255,210,175,0.68) 100%)",
+              "radial-gradient(circle at 75% 40%, rgba(255, 190, 130, 0.45) 0%, transparent 50%), linear-gradient(108deg, rgba(255,244,234,0.92) 0%, rgba(255,233,214,0.82) 52%, rgba(255,214,178,0.62) 100%)",
           }}
         />
       </div>
 
       <div className="relative z-10 max-w-[1312px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        {/* Left Copy Column (Clean, zero eyebrow clutter, zero COD footer line) */}
+        {/* Left Copy Column */}
         <div className="lg:col-span-6 flex flex-col items-start">
-          <h1 className="font-display font-bold text-[48px] sm:text-[66px] xl:text-[86px] leading-[0.94] tracking-[-0.04em] text-[#1E1210] max-w-[710px]">
+          <h1 className="font-display font-extrabold text-[48px] sm:text-[66px] xl:text-[86px] leading-[0.94] tracking-[-0.04em] text-[#1E1210] max-w-[710px]">
             {headlineWords.map((word, idx) => (
               <span key={idx} className="inline-block overflow-hidden align-bottom mr-[0.22em]">
                 <span className="hero-word inline-block">{word}</span>
@@ -126,14 +154,14 @@ export function Hero() {
             ))}
           </h1>
 
-          <p className="hero-fade font-body text-base sm:text-lg text-[#1E1210]/90 mt-6 max-w-[473px] leading-relaxed">
+          <p className="hero-fade font-body text-base sm:text-lg text-[#5C4B44] mt-6 max-w-[473px] leading-relaxed">
             Roasted jowar and oats puffs. Light, crunchy, made in Delhi.
           </p>
 
           <div className="hero-fade flex flex-wrap items-center gap-3.5 mt-8">
             <Link
               href="/shop"
-              className="snax-btn inline-flex items-center justify-center gap-2.5 h-[56px] px-8 rounded-full bg-[#1E1210] text-[#FFF6EE] font-body font-semibold text-sm hover:bg-[#D91E2A]"
+              className="snax-btn inline-flex items-center justify-center gap-2.5 h-[56px] px-8 rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm shadow-[0_16px_32px_-12px_rgba(30,18,16,0.5)]"
             >
               <span>Shop Now</span>
               <span aria-hidden="true" className="snax-btn-icon inline-block">
@@ -142,7 +170,7 @@ export function Hero() {
             </Link>
             <a
               href="#flavour-spotlight"
-              className="snax-btn inline-flex items-center justify-center gap-2 h-[56px] px-8 rounded-full bg-[#FFF6EE]/85 backdrop-blur-sm border border-[#1E1210] text-[#1E1210] font-body font-semibold text-sm hover:bg-[#1E1210] hover:text-[#FFF6EE]"
+              className="snax-btn inline-flex items-center justify-center gap-2 h-[56px] px-8 rounded-full bg-white/75 backdrop-blur-md border border-white/90 text-[#1E1210] font-body font-semibold text-sm shadow-[0_12px_28px_-12px_rgba(90,48,29,0.2)] hover:bg-white"
             >
               <span>See Flavours</span>
               <span aria-hidden="true" className="snax-btn-icon inline-block">
@@ -152,17 +180,24 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Roasted Pouch Editorial Stage (Open canvas — outer container removed) */}
+        {/* Right Roasted Pouch Editorial Stage (Open-Air 3.5D Tilt) */}
         <div className="lg:col-span-6">
           <div
             ref={stageRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
+            style={{ perspective: "1100px" }}
             className="relative w-full h-[430px] sm:h-[520px] lg:h-[552px] overflow-visible select-none"
           >
-            {/* Subtle Ambient Sun Glow */}
-            <div className="parallax-back absolute inset-0 flex items-center justify-center pointer-events-none opacity-45">
-              <div className="w-[340px] sm:w-[440px] h-[340px] sm:h-[440px] rounded-full bg-[#FFBE88]/60 blur-2xl" />
+            {/* Radiant Studio Sun Glow */}
+            <div className="parallax-back absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div
+                className="w-[360px] sm:w-[460px] h-[360px] sm:h-[460px] rounded-full blur-2xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,190,120,0.45) 55%, transparent 75%)",
+                }}
+              />
             </div>
 
             {/* Ground Soft Shadow */}
@@ -219,19 +254,32 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Foreground Depth-of-Field Puffs */}
+            {/* Foreground Depth-of-Field Floating Glass Badges & Lit Puffs */}
             <div
-              className="parallax-front absolute top-14 right-16 z-30 w-12 h-7 rounded-full bg-[#E5A93C] border border-[#1E1210]/30 shadow-lg pointer-events-none"
-              style={{ transform: "rotate(22deg)", filter: "blur(0.6px)" }}
-            />
+              className="parallax-front absolute top-8 right-4 sm:right-6 z-30 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/95 shadow-[0_14px_28px_-10px_rgba(30,18,16,0.2)] font-body font-semibold text-[11px] text-[#1E1210] pointer-events-none"
+            >
+              🌾 Roasted Whole Grain
+            </div>
             <div
-              className="parallax-front absolute bottom-28 left-10 z-30 w-10 h-6 rounded-full bg-[#F5B73B] border border-[#1E1210]/25 shadow-md pointer-events-none"
-              style={{ transform: "rotate(-22deg)", filter: "blur(1.2px)" }}
+              className="parallax-front absolute bottom-24 left-2 sm:left-4 z-30 w-11 h-7 rounded-full pointer-events-none"
+              style={{
+                background: "radial-gradient(circle at 35% 30%, #FFE699, #E59A2B 70%, #B36910)",
+                boxShadow: "0 12px 20px rgba(90, 48, 29, 0.25)",
+                transform: "rotate(-22deg)",
+                filter: "blur(0.8px)",
+              }}
             />
 
-            {/* Lime Circular BIG CRUNCH Badge */}
-            <div className="parallax-front absolute bottom-10 right-6 sm:right-8 z-30 w-[84px] h-[84px] sm:w-[89px] sm:h-[89px] rounded-full bg-[#82D943] border border-[#1E1210] flex items-center justify-center text-center shadow-md">
-              <span className="font-display font-bold text-[14px] sm:text-[15px] leading-[18px] text-[#1E1210]">
+            {/* Glossy 3D-Lit Lime BIG CRUNCH Seal (No black border) */}
+            <div
+              className="parallax-front absolute bottom-10 right-6 sm:right-8 z-30 w-[86px] h-[86px] sm:w-[92px] sm:h-[92px] rounded-full flex items-center justify-center text-center"
+              style={{
+                background: "linear-gradient(135deg, #A9F56B 0%, #6EC732 100%)",
+                boxShadow:
+                  "0 18px 34px -8px rgba(110, 199, 50, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.7)",
+              }}
+            >
+              <span className="font-display font-extrabold text-[14px] sm:text-[15px] leading-[17px] text-[#1E1210]">
                 BIG
                 <br />
                 CRUNCH

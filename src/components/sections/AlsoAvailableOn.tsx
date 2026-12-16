@@ -5,7 +5,10 @@ export function AlsoAvailableOn() {
   return (
     <section
       aria-label="Also available on"
-      className="w-full bg-[#FFF6EE] border-y border-[#1E1210] py-8 px-4 sm:px-8 lg:px-16"
+      className="w-full py-10 px-4 sm:px-8 lg:px-16"
+      style={{
+        background: "linear-gradient(180deg, #FFF8F2 0%, #FFF2E6 100%)",
+      }}
     >
       <div className="max-w-[1312px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
         <p className="font-display font-bold text-sm uppercase tracking-[0.14em] text-[#5C4B44] shrink-0">
@@ -15,7 +18,7 @@ export function AlsoAvailableOn() {
           {ALSO_AVAILABLE_ON.map((platform) => (
             <div
               key={platform.name}
-              className="px-5 py-2.5 rounded-full bg-[#FFE8D6] border border-[#1E1210] flex items-center gap-2.5"
+              className="px-5 py-2.5 rounded-full bg-white/85 backdrop-blur-md border border-white/95 shadow-[0_10px_24px_-12px_rgba(90,48,29,0.16)] flex items-center gap-2.5 hover:-translate-y-0.5 transition-transform duration-200"
             >
               <span className="font-display font-bold text-sm text-[#1E1210]">
                 {platform.name}
