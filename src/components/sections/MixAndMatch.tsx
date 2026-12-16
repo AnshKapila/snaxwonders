@@ -2,13 +2,14 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PRODUCTS, FREE_SHIPPING_THRESHOLD } from "@/data/products";
 import { useCart } from "@/components/CartContext";
 
 const MAX_SLOTS = 4;
 
-export function MixAndMatch() {
+export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: boolean }) {
   const { addItem, showToast } = useCart();
   const [counts, setCounts] = useState<Record<string, number>>({
     "cream-onion": 1,
@@ -16,7 +17,6 @@ export function MixAndMatch() {
     "cheese-herbs": 1,
     "chocolate-strawberry": 1,
   });
-  const [isSubscribe, setIsSubscribe] = useState(false);
 
   const totalBoxes = Object.values(counts).reduce((a, b) => a + b, 0);
 
@@ -32,12 +32,10 @@ export function MixAndMatch() {
     });
   };
 
-  const rawTotal = PRODUCTS.reduce((sum, p) => sum + (counts[p.id] ?? 0) * p.boxPrice, 0);
-  const finalTotal = isSubscribe ? Math.round(rawTotal * 0.85) : rawTotal;
+  const finalTotal = PRODUCTS.reduce((sum, p) => sum + (counts[p.id] ?? 0) * p.boxPrice, 0);
   const shippingPct = Math.min(100, Math.round((finalTotal / FREE_SHIPPING_THRESHOLD) * 100));
   const unlockedShipping = finalTotal >= FREE_SHIPPING_THRESHOLD;
 
-  // Build 4 visual tray slots
   const traySlots: Array<(typeof PRODUCTS)[number] | null> = [];
   PRODUCTS.forEach((p) => {
     const qty = counts[p.id] ?? 0;
@@ -59,13 +57,12 @@ export function MixAndMatch() {
       .join(", ");
 
     addItem({
-      key: `combo-${summary}-${isSubscribe ? "sub" : "once"}`,
+      key: `combo-${summary}`,
       id: "mix-and-match-bundle",
       name: `Mix & Match (${totalBoxes} Boxes)`,
       unit: "combo",
       unitPrice: finalTotal,
       image: PRODUCTS[0].image,
-      isSubscription: isSubscribe,
       subtitle: summary,
     });
   };
@@ -73,29 +70,36 @@ export function MixAndMatch() {
   return (
     <section
       id="mix-and-match"
-      className="w-full py-14 lg:py-20 px-4 sm:px-8 lg:px-16 text-[#FFF6EE]"
+      className="w-full py-20 lg:py-28 px-4 sm:px-8 lg:px-16 text-[#FFF6EE]"
       style={{
         background: "radial-gradient(60% 60% at 50% 35%, #E82C38 0%, #D91E2A 55%, #A6101B 100%)",
       }}
     >
       <div className="max-w-[1312px] mx-auto">
-        {/* Header */}
-        <p className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#FFF6EE]">
-          04 / MIX &amp; MATCH
-        </p>
-        <h2 className="font-display font-bold text-[44px] sm:text-[60px] lg:text-[72px] leading-[1.02] tracking-[-0.04em] text-[#FFF6EE] mt-2">
-          Build your crunch box.
-        </h2>
-        <p className="font-body text-base text-[#FFF6EE]/90 mt-2">
-          Four whole boxes, your choice of flavours.
-        </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display font-bold text-[44px] sm:text-[60px] lg:text-[72px] leading-[1.0] tracking-[-0.04em] text-[#FFF6EE]">
+              Build your crunch box.
+            </h2>
+            <p className="font-body text-base text-[#FFF6EE]/90 mt-2">
+              Choose up to four whole single-flavour boxes—each box stays sealed in one flavour for maximum crunch.
+            </p>
+          </div>
+          {showFullPageLink && (
+            <Link
+              href="/mix-and-match"
+              className="font-body font-semibold text-sm text-[#FFF6EE] underline underline-offset-4 hover:text-[#82D943] shrink-0"
+            >
+              Open full Mix &amp; Match builder →
+            </Link>
+          )}
+        </div>
 
-        <div className="w-full h-[1px] bg-[#FFF6EE]/85 my-7" />
+        <div className="w-full h-[1px] bg-[#FFF6EE]/80 my-8" />
 
-        {/* 2-Column Configurator */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Whole-Box Controls Card (#FFF6EE) */}
-          <div className="lg:col-span-5 rounded-[22px] bg-[#FFF6EE] text-[#1E1210] border border-[#1E1210] p-6 flex flex-col justify-between gap-5">
+          {/* Left: Whole-Box Controls Card */}
+          <div className="lg:col-span-5 rounded-[22px] bg-[#FFF6EE] text-[#1E1210] border border-[#1E1210] p-6 flex flex-col justify-between gap-6">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-[#1E1210]/25">
                 <span className="font-body font-semibold text-xs uppercase tracking-[1.35px]">
@@ -108,7 +112,7 @@ export function MixAndMatch() {
                 {PRODUCTS.map((sku) => {
                   const qty = counts[sku.id] ?? 0;
                   return (
-                    <div key={sku.id} className="flex items-center justify-between py-3.5 gap-3">
+                    <div key={sku.id} className="flex items-center justify-between py-4 gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         <span
                           className="w-3 h-3 rounded-full border border-[#1E1210] shrink-0"
@@ -124,7 +128,7 @@ export function MixAndMatch() {
                           type="button"
                           onClick={() => adjustBox(sku.id, -1)}
                           aria-label={`Remove one box of ${sku.name}`}
-                          className="w-9 h-full font-display font-bold text-lg hover:bg-[#FFE8D6] cursor-pointer"
+                          className="w-9 h-full font-display font-bold text-lg hover:bg-[#FFE8D6] active:scale-90 transition-transform cursor-pointer"
                         >
                           −
                         </button>
@@ -135,7 +139,7 @@ export function MixAndMatch() {
                           type="button"
                           onClick={() => adjustBox(sku.id, 1)}
                           aria-label={`Add one box of ${sku.name}`}
-                          className="w-9 h-full font-display font-bold text-lg hover:bg-[#FFE8D6] cursor-pointer"
+                          className="w-9 h-full font-display font-bold text-lg hover:bg-[#FFE8D6] active:scale-90 transition-transform cursor-pointer"
                         >
                           +
                         </button>
@@ -144,31 +148,6 @@ export function MixAndMatch() {
                   );
                 })}
               </div>
-            </div>
-
-            {/* Subscribe & Save 15% Toggle */}
-            <div className="pt-4 border-t border-[#1E1210] flex items-center justify-between gap-4">
-              <div>
-                <p className="font-display font-bold text-lg leading-tight">Subscribe &amp; Save 15%</p>
-                <p className="font-body text-xs text-[#5C4B44] mt-0.5">
-                  Optional recurring monthly delivery
-                </p>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isSubscribe}
-                onClick={() => setIsSubscribe((v) => !v)}
-                className={`w-[52px] h-7 rounded-full border border-[#1E1210] p-0.5 transition-colors cursor-pointer shrink-0 ${
-                  isSubscribe ? "bg-[#82D943]" : "bg-[#FFE8D6]"
-                }`}
-              >
-                <span
-                  className={`block w-5 h-5 rounded-full bg-[#1E1210] transition-transform duration-200 ${
-                    isSubscribe ? "translate-x-6" : "translate-x-0"
-                  }`}
-                />
-              </button>
             </div>
 
             {/* Free-Shipping Progress */}
@@ -195,7 +174,7 @@ export function MixAndMatch() {
             </div>
           </div>
 
-          {/* Right: 4-Slot Visual Crate Tray (#1E1210) */}
+          {/* Right: 4-Slot Visual Crate Tray */}
           <div className="lg:col-span-7 rounded-[22px] bg-[#1E1210] border border-[#1E1210] p-6 flex flex-col justify-between gap-5">
             <div className="flex items-center justify-between">
               <span className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#FFF6EE]">
@@ -206,7 +185,6 @@ export function MixAndMatch() {
               </span>
             </div>
 
-            {/* 4 Single-Flavour Box Slots */}
             <div className="rounded-[15px] bg-[#49312A] border border-[#896457] p-3 grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
               {traySlots.map((slot, idx) =>
                 slot ? (
@@ -249,11 +227,10 @@ export function MixAndMatch() {
               )}
             </div>
 
-            {/* Bottom Summary + Add Combo CTA */}
             <div className="pt-4 border-t border-[#805C50] flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="font-body font-semibold text-[11px] uppercase tracking-[1.35px] text-[#FFF6EE]/80">
-                  BOX TOTAL {isSubscribe ? "(15% OFF)" : ""}
+                  BOX TOTAL
                 </p>
                 <p className="font-display font-bold text-[34px] leading-tight tracking-[-0.03em] text-[#FFF6EE]">
                   ₹{finalTotal}
@@ -262,18 +239,14 @@ export function MixAndMatch() {
               <button
                 type="button"
                 onClick={handleAddBundle}
-                className="inline-flex items-center justify-center gap-2.5 h-[53px] px-8 rounded-full bg-[#82D943] text-[#1E1210] font-body font-semibold text-sm hover:bg-[#FFF6EE] transition-colors cursor-pointer"
+                className="snax-btn inline-flex items-center justify-center gap-2.5 h-[53px] px-8 rounded-full bg-[#82D943] text-[#1E1210] font-body font-semibold text-sm hover:bg-[#FFF6EE] cursor-pointer"
               >
                 <span>Add Combo to Cart</span>
-                <ArrowUpRight className="w-5 h-5" />
+                <ArrowUpRight className="w-5 h-5 snax-btn-icon-diag" />
               </button>
             </div>
           </div>
         </div>
-
-        <p className="font-body text-[11px] text-[#FFF6EE]/85 mt-5">
-          Illustrative pricing. One flavour per box—never mixed inside a single box.
-        </p>
       </div>
     </section>
   );

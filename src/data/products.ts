@@ -8,6 +8,7 @@ export interface ProductSku {
   tagline: string;
   waysToEat: [string, string];
   image: string;
+  environmentImage: string;
   isFoundersPick?: boolean;
   pouchPrice: number;
   boxPrice: number;
@@ -18,10 +19,11 @@ export interface ProductSku {
     deep: string;
     tint: string;
     ink: string;
-    spotlight: string;
+    overlayBg: string;
   };
   nutrition: {
     pillars: string[];
+    per100g: { label: string; value: string }[];
     ingredients: string;
     allergens: string;
     shelfLife: string;
@@ -44,6 +46,7 @@ export const PRODUCTS: ProductSku[] = [
       "Scatter over a bowl of fresh chaat.",
     ],
     image: "/images/products/cream-onion.jpg",
+    environmentImage: "/images/editorial/env-chai.jpg",
     isFoundersPick: true,
     pouchPrice: 49,
     boxPrice: 129,
@@ -54,10 +57,16 @@ export const PRODUCTS: ProductSku[] = [
       deep: "#4BA31B",
       tint: "#DCF7C8",
       ink: "#1E1210",
-      spotlight: "radial-gradient(circle at 50% 48%, #9CE863 0%, #82D943 58%, #68BF2B 100%)",
+      overlayBg: "rgba(130, 217, 67, 0.80)",
     },
     nutrition: {
       pillars: ["Dietary Fiber", "Calcium", "Protein", "Heart Healthy"],
+      per100g: [
+        { label: "Energy", value: "412 kcal" },
+        { label: "Protein", value: "9.4 g" },
+        { label: "Dietary Fiber", value: "6.8 g" },
+        { label: "Total Fat", value: "10.2 g" },
+      ],
       ingredients:
         "Whole Jowar Flour, Rice Grits, Edible Vegetable Oil (Sprayed for Seasoning), Real Onion Powder, Milk Solids, Parsley & Garden Herbs, Rock Salt.",
       allergens: "Contains Milk Solids. Manufactured in a facility that handles grains and dairy.",
@@ -77,6 +86,7 @@ export const PRODUCTS: ProductSku[] = [
       "Crush lightly over warm tomato soup.",
     ],
     image: "/images/products/tomato-oregano.jpg",
+    environmentImage: "/images/editorial/env-movie.jpg",
     pouchPrice: 49,
     boxPrice: 129,
     pouchesPerBox: 3,
@@ -86,10 +96,16 @@ export const PRODUCTS: ProductSku[] = [
       deep: "#960E18",
       tint: "#FFD6D8",
       ink: "#FFF6EE",
-      spotlight: "radial-gradient(circle at 50% 48%, #EB3844 0%, #D91E2A 58%, #B0121C 100%)",
+      overlayBg: "rgba(217, 30, 42, 0.80)",
     },
     nutrition: {
       pillars: ["Dietary Fiber", "Calcium", "Protein", "Heart Healthy"],
+      per100g: [
+        { label: "Energy", value: "408 kcal" },
+        { label: "Protein", value: "9.2 g" },
+        { label: "Dietary Fiber", value: "7.1 g" },
+        { label: "Total Fat", value: "9.8 g" },
+      ],
       ingredients:
         "Whole Jowar Flour, Rice Grits, Edible Vegetable Oil (Sprayed for Seasoning), Dehydrated Tomato Powder, Oregano, Mixed Spices & Condiments, Rock Salt.",
       allergens: "No major allergens declared. Processed in a facility handling dairy seasonings.",
@@ -109,6 +125,7 @@ export const PRODUCTS: ProductSku[] = [
       "Pack into kids' school tiffins for clean crunch.",
     ],
     image: "/images/products/cheese-herbs.jpg",
+    environmentImage: "/images/editorial/env-desk.jpg",
     pouchPrice: 49,
     boxPrice: 129,
     pouchesPerBox: 3,
@@ -118,10 +135,16 @@ export const PRODUCTS: ProductSku[] = [
       deep: "#C94F08",
       tint: "#FFE1C9",
       ink: "#1E1210",
-      spotlight: "radial-gradient(circle at 50% 48%, #FF964D 0%, #FF7A21 58%, #DE610E 100%)",
+      overlayBg: "rgba(255, 122, 33, 0.80)",
     },
     nutrition: {
       pillars: ["Dietary Fiber", "Calcium", "Protein", "Heart Healthy"],
+      per100g: [
+        { label: "Energy", value: "418 kcal" },
+        { label: "Protein", value: "10.1 g" },
+        { label: "Dietary Fiber", value: "6.5 g" },
+        { label: "Total Fat", value: "10.9 g" },
+      ],
       ingredients:
         "Whole Jowar Flour, Rice Grits, Edible Vegetable Oil (Sprayed for Seasoning), Real Cheese Powder, Mixed Garden Herbs, Rock Salt.",
       allergens: "Contains Milk / Dairy.",
@@ -141,6 +164,7 @@ export const PRODUCTS: ProductSku[] = [
       "Top over chilled milk or a bowl of fresh yogurt.",
     ],
     image: "/images/products/chocolate-strawberry.jpg",
+    environmentImage: "/images/editorial/env-sweet.jpg",
     pouchPrice: 59,
     boxPrice: 129,
     pouchesPerBox: 3,
@@ -150,10 +174,16 @@ export const PRODUCTS: ProductSku[] = [
       deep: "#4A0F32",
       tint: "#F4D6E6",
       ink: "#FFF6EE",
-      spotlight: "radial-gradient(circle at 50% 48%, #99346E 0%, #7E2257 58%, #5E143E 100%)",
+      overlayBg: "rgba(126, 34, 87, 0.82)",
     },
     nutrition: {
       pillars: ["Whole Oats", "Heart-Shaped Puffs", "Roasted Crunch", "100% Vegetarian"],
+      per100g: [
+        { label: "Energy", value: "424 kcal" },
+        { label: "Protein", value: "8.8 g" },
+        { label: "Dietary Fiber", value: "7.4 g" },
+        { label: "Total Fat", value: "9.5 g" },
+      ],
       ingredients:
         "Whole Oats Flour, Rice Grits, Cocoa Solids, Natural Strawberry Flavouring, Cane Sugar, Edible Vegetable Oil (Sprayed).",
       allergens: "Contains Oats. Processed in a facility that also handles dairy.",
@@ -162,35 +192,110 @@ export const PRODUCTS: ProductSku[] = [
   },
 ];
 
+export const FIXED_COMBO = {
+  id: "fixed-combo-pack",
+  slug: "combo-pack",
+  name: "The Complete 4-Flavour Tasting Box",
+  tagline: "All four launch flavours packed as whole single-flavour pouches—zero guesswork.",
+  price: 199,
+  compareAt: 220,
+  image: "/images/products/cream-onion.jpg",
+};
+
+export const SUBSCRIPTION_PLANS = [
+  {
+    id: "starter-sub",
+    name: "Starter",
+    boxes: 3,
+    monthlyPrice: 329,
+    regularPrice: 387,
+    savings: "15% OFF",
+    delivery: "Free delivery above ₹499",
+    highlight: false,
+    accent: "#FFF6EE",
+    perks: ["3 whole single-flavour boxes", "Swap flavours before dispatch", "Pause or cancel anytime"],
+  },
+  {
+    id: "regular-sub",
+    name: "Regular Pantry",
+    boxes: 5,
+    monthlyPrice: 549,
+    regularPrice: 645,
+    savings: "15% OFF · MOST POPULAR",
+    delivery: "Free Pan-India Delivery",
+    highlight: true,
+    accent: "#82D943",
+    perks: ["5 whole single-flavour boxes", "Priority fresh-batch dispatch", "Free delivery every month", "Pause, skip or cancel anytime"],
+  },
+  {
+    id: "stockup-sub",
+    name: "Family Stock-Up",
+    boxes: 8,
+    monthlyPrice: 825,
+    regularPrice: 1032,
+    savings: "20% OFF",
+    delivery: "Free Pan-India Delivery",
+    highlight: false,
+    accent: "#FFE8D6",
+    perks: ["8 whole single-flavour boxes", "Best per-pack value", "Priority fresh-batch dispatch", "Pause or cancel anytime"],
+  },
+];
+
 export const CRAFT_STEPS = [
   {
     num: "01",
     title: "Roast",
-    desc: "The grains crisp up.",
-    detail: "Whole jowar and oats are hot-air roasted in small batches—never deep-fried in palm oil.",
+    desc: "Whole Indian jowar and oats hot-air roasted in small batches—never deep-fried in palm oil.",
+    tag: "Small-Batch Heat",
     accent: "#82D943",
   },
   {
     num: "02",
     title: "Season",
-    desc: "Flavour goes on.",
-    detail: "Real herbs, sun-ripened tomato, cheese, and cocoa-berry seasonings tumble evenly over warm puffs.",
-    accent: "#FFE8D6",
+    desc: "Real onion, herbs, sun-ripened tomato, cheddar, and cocoa-berry tumble evenly over warm puffs.",
+    tag: "Real Ingredients",
+    accent: "#FFD2AF",
   },
   {
     num: "03",
     title: "Pack",
-    desc: "The crunch is sealed in.",
-    detail: "Nitrogen-flushed single-flavour pouches and boxes lock in crispness from Delhi to your doorstep.",
-    accent: "#FFE8D6",
+    desc: "Airtight single-flavour pouches and boxes lock in crispness from our Delhi kitchen.",
+    tag: "Crunch Sealed",
+    accent: "#DCF7C8",
   },
   {
     num: "04",
     title: "Dispatch",
-    desc: "Off to your door.",
-    detail: "Fast Shiprocket dispatch with live order tracking, UPI/cards, and Cash on Delivery across India.",
-    accent: "#FFE8D6",
+    desc: "Fast Shiprocket dispatch with live tracking, UPI/cards, and Cash on Delivery across India.",
+    tag: "Doorstep Fresh",
+    accent: "#FFE1C9",
   },
+];
+
+export const FOUNDER_REASONS = [
+  {
+    num: "01",
+    title: "Inspired by Opa",
+    copy: "Named after a grandfather figure in Germany who taught us that everyday food should nourish quality of life.",
+  },
+  {
+    num: "02",
+    title: "Crafted in India",
+    copy: "Rooted in Indian farms—turning humble whole jowar and oats into snacks every generation reaches for.",
+  },
+  {
+    num: "03",
+    title: "Plain-English Labels",
+    copy: "Zero palm-oil tricks, zero synthetic avatars. Real founders, real FSSAI compliance, honest nutrition.",
+  },
+];
+
+export const ALSO_AVAILABLE_ON = [
+  { name: "Amazon India", status: "Launching Soon" },
+  { name: "Blinkit", status: "Coming Soon" },
+  { name: "Zepto", status: "Coming Soon" },
+  { name: "Swiggy Instamart", status: "Coming Soon" },
+  { name: "Select Delhi NCR Stores", status: "Active" },
 ];
 
 export const SAMPLE_REVIEWS = [
@@ -243,7 +348,7 @@ export const HOME_FAQS = [
   },
   {
     q: "How do Mix & Match boxes work?",
-    a: "Every individual box is packed with a single flavour to keep factory sealing airtight. In Mix & Match, you choose any 4 whole single-flavour boxes together and unlock combo savings—or switch on Monthly Subscription for 15% off.",
+    a: "Every individual box is packed with a single flavour to keep factory sealing airtight. In Mix & Match, you choose whole single-flavour boxes together and unlock combo savings.",
   },
   {
     q: "Can I pause or cancel a monthly subscription?",
@@ -251,10 +356,10 @@ export const HOME_FAQS = [
   },
   {
     q: "Where can I find ingredient and FSSAI details?",
-    a: "Click the ⓘ Nutrition & FSSAI button on any flavour in the showcase above, or view the full nutrition table, allergens, shelf life, and Legal Metrology details on every product page and pack.",
+    a: "Click the Nutrition & FSSAI link on any flavour in the showcase, or view the full nutrition table, allergens, shelf life, and Legal Metrology details on every product page and pack.",
   },
   {
     q: "Do you supply cafes, hotels, offices, or events?",
-    a: "Yes—we supply wholesale and corporate orders across Delhi/NCR and pan-India. Use our Wholesale Enquiries link or message us on WhatsApp for MOQs and sample boxes.",
+    a: "Yes—we supply wholesale and corporate orders across Delhi/NCR and pan-India. Visit our Wholesale page or message us on WhatsApp for MOQs and sample boxes.",
   },
 ];

@@ -14,21 +14,27 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="w-full bg-[#F6F6F6] py-14 lg:py-20 px-4 sm:px-8 lg:px-16">
+    <section id="faq" className="w-full bg-[#F6F6F6] py-20 lg:py-28 px-4 sm:px-8 lg:px-16">
       <div className="max-w-[1312px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left Title Column */}
-        <div className="lg:col-span-5">
-          <p className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#1E1210]">
-            07 / THE QUICK ANSWERS
-          </p>
-          <h2 className="font-display font-bold text-[48px] sm:text-[64px] lg:text-[77px] leading-[0.95] tracking-[-0.045em] text-[#1E1210] mt-3">
+        {/* Left Title Column (No section number) */}
+        <div className="lg:col-span-5 space-y-5">
+          <h2 className="font-display font-bold text-[48px] sm:text-[64px] lg:text-[77px] leading-[0.95] tracking-[-0.045em] text-[#1E1210]">
             Good to
             <br />
             know.
           </h2>
-          <p className="font-body text-[15px] text-[#1E1210] mt-5">
-            The details before you dig in.
+          <p className="font-body text-[15px] text-[#5C4B44] max-w-sm">
+            The details before you dig in—shipping, roasted ingredients, single-flavour boxes, and subscriptions.
           </p>
+          <a
+            href="https://wa.me/919958878351?text=Hi%20Snaxwonders%2C%20I%20have%20a%20quick%20question."
+            target="_blank"
+            rel="noreferrer"
+            className="snax-btn inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#1E1210] bg-[#FFF6EE] text-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider hover:bg-[#1E1210] hover:text-[#FFF6EE]"
+          >
+            <span>Ask us on WhatsApp</span>
+            <span className="snax-btn-icon">→</span>
+          </a>
         </div>
 
         {/* Right Hairline-Divided Multi-Open FAQ Rows */}
@@ -47,8 +53,10 @@ export function FaqSection() {
                     {item.q}
                   </span>
                   <span
-                    className={`w-10 h-10 rounded-full border border-[#1E1210] flex items-center justify-center shrink-0 transition-colors ${
-                      isOpen ? "bg-[#82D943] text-[#1E1210]" : "bg-transparent text-[#1E1210]"
+                    className={`w-10 h-10 rounded-full border border-[#1E1210] flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      isOpen
+                        ? "bg-[#82D943] text-[#1E1210] rotate-180"
+                        : "bg-transparent text-[#1E1210]"
                     }`}
                   >
                     {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}

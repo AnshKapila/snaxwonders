@@ -7,8 +7,11 @@ import { Hero } from "@/components/sections/Hero";
 import { ClaimsMarquee } from "@/components/sections/ClaimsMarquee";
 import { FlavourSpotlight } from "@/components/sections/FlavourSpotlight";
 import { WatchAndShop } from "@/components/sections/WatchAndShop";
-import { CraftAndFounders } from "@/components/sections/CraftAndFounders";
+import { CraftBento } from "@/components/sections/CraftBento";
+import { FoundersBento } from "@/components/sections/FoundersBento";
 import { MixAndMatch } from "@/components/sections/MixAndMatch";
+import { SubscribeSection } from "@/components/sections/SubscribeSection";
+import { AlsoAvailableOn } from "@/components/sections/AlsoAvailableOn";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WholesaleBand } from "@/components/sections/WholesaleBand";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -27,8 +30,11 @@ export default function HomePage() {
         <ClaimsMarquee />
         <FlavourSpotlight onOpenNutrition={setNutritionProduct} />
         <WatchAndShop onOpenNutrition={setNutritionProduct} />
-        <CraftAndFounders />
+        <CraftBento />
+        <FoundersBento />
         <MixAndMatch />
+        <SubscribeSection />
+        <AlsoAvailableOn />
         <Testimonials />
         <WholesaleBand />
         <FaqSection />
