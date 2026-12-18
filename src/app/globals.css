@@ -66,44 +66,22 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Tactile Glossy Button with Diagonal Specular Sheen */
+/* Tactile Button Hover & Press (Clean, Zero Glow) */
 .snax-btn {
   position: relative;
   overflow: hidden;
   transition:
-    transform 0.28s var(--ease-spring),
+    transform 0.24s var(--ease-spring),
     background-color 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.3s var(--ease-editorial);
-}
-
-.snax-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    112deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.34) 48%,
-    transparent 76%
-  );
-  transform: translateX(-130%);
-  transition: transform 0.65s var(--ease-editorial);
-}
-
-.snax-btn:hover::after {
-  transform: translateX(130%);
+    color 0.25s ease;
 }
 
 .snax-btn:hover {
-  transform: translateY(-2.5px);
-  box-shadow: 0 18px 34px -12px rgba(30, 18, 16, 0.36);
+  transform: translateY(-2px);
 }
 
 .snax-btn:active {
-  transform: translateY(1px) scale(0.95);
-  box-shadow: 0 6px 14px -6px rgba(30, 18, 16, 0.28);
+  transform: translateY(1px) scale(0.96);
 }
 
 .snax-btn .snax-btn-icon {

@@ -161,7 +161,7 @@ export function Hero() {
           <div className="hero-fade flex flex-wrap items-center gap-3.5 mt-8">
             <Link
               href="/shop"
-              className="snax-btn inline-flex items-center justify-center gap-2.5 h-[56px] px-8 rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm shadow-[0_16px_32px_-12px_rgba(30,18,16,0.5)]"
+              className="snax-btn inline-flex items-center justify-center gap-2.5 h-[56px] px-8 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm hover:bg-[#3A231E]"
             >
               <span>Shop Now</span>
               <span aria-hidden="true" className="snax-btn-icon inline-block">
@@ -170,7 +170,7 @@ export function Hero() {
             </Link>
             <a
               href="#flavour-spotlight"
-              className="snax-btn inline-flex items-center justify-center gap-2 h-[56px] px-8 rounded-full bg-white/75 backdrop-blur-md border border-white/90 text-[#1E1210] font-body font-semibold text-sm shadow-[0_12px_28px_-12px_rgba(90,48,29,0.2)] hover:bg-white"
+              className="snax-btn inline-flex items-center justify-center gap-2 h-[56px] px-8 rounded-full bg-white/80 backdrop-blur-md text-[#1E1210] font-body font-semibold text-sm hover:bg-white"
             >
               <span>See Flavours</span>
               <span aria-hidden="true" className="snax-btn-icon inline-block">
@@ -254,12 +254,7 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Foreground Depth-of-Field Floating Glass Badges & Lit Puffs */}
-            <div
-              className="parallax-front absolute top-8 right-4 sm:right-6 z-30 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/95 shadow-[0_14px_28px_-10px_rgba(30,18,16,0.2)] font-body font-semibold text-[11px] text-[#1E1210] pointer-events-none"
-            >
-              🌾 Baked Whole Jowar
-            </div>
+            {/* Foreground Depth-of-Field Puff (Baked Whole Jowar pill removed) */}
             <div
               className="parallax-front absolute bottom-24 left-2 sm:left-4 z-30 w-11 h-7 rounded-full pointer-events-none"
               style={{
@@ -270,14 +265,9 @@ export function Hero() {
               }}
             />
 
-            {/* Glossy 3D-Lit Lime BIG CRUNCH Seal (No black border) */}
+            {/* Clean BIG CRUNCH Seal (Zero Glow) */}
             <div
-              className="parallax-front absolute bottom-10 right-6 sm:right-8 z-30 w-[86px] h-[86px] sm:w-[92px] sm:h-[92px] rounded-full flex items-center justify-center text-center"
-              style={{
-                background: "linear-gradient(135deg, #A9F56B 0%, #6EC732 100%)",
-                boxShadow:
-                  "0 18px 34px -8px rgba(110, 199, 50, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.7)",
-              }}
+              className="parallax-front absolute bottom-10 right-6 sm:right-8 z-30 w-[86px] h-[86px] sm:w-[92px] sm:h-[92px] rounded-full flex items-center justify-center text-center bg-[#FFE4C4]"
             >
               <span className="font-display font-extrabold text-[14px] sm:text-[15px] leading-[17px] text-[#1E1210]">
                 BIG

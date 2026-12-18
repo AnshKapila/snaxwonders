@@ -4,12 +4,26 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ShieldCheck, Truck, RotateCcw, Plus, Minus, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { PRODUCTS, FREE_SHIPPING_THRESHOLD } from "@/data/products";
+import {
+  ShieldCheck,
+  Truck,
+  RotateCcw,
+  Plus,
+  Minus,
+  CheckCircle2,
+  Flame,
+  Wheat,
+  Sparkles,
+  Heart,
+  Star,
+} from "lucide-react";
+import { PRODUCTS, FREE_SHIPPING_THRESHOLD, SAMPLE_REVIEWS } from "@/data/products";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useCart } from "@/components/CartContext";
+
+const PILLAR_ICONS = [Flame, Wheat, Sparkles, Heart];
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -22,7 +36,6 @@ export default function ProductDetailPage() {
   const [activePhoto, setActivePhoto] = useState(0);
   const [pincode, setPincode] = useState("");
   const [pincodeMsg, setPincodeMsg] = useState<string | null>(null);
-  const [openAccordion, setOpenAccordion] = useState<number>(0);
 
   const basePrice = unit === "pouch" ? product.pouchPrice : product.boxPrice;
   const finalUnitPrice = subscribe ? Math.round(basePrice * 0.85) : basePrice;
@@ -57,9 +70,9 @@ export default function ProductDetailPage() {
             <span className="font-semibold text-[#1E1210]">{product.name}</span>
           </nav>
 
-          {/* 2-Column Dimensional Gallery + Clean Buy Box */}
+          {/* 2-Column Studio Gallery + Clean Buy Box */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left: Studio-Lit Gallery (Zero Black Outlines) */}
+            {/* Left: Studio-Lit Gallery */}
             <div className="lg:col-span-6 space-y-4">
               <div
                 className="relative aspect-[4/4.3] rounded-[32px] overflow-hidden flex items-center justify-center shadow-[0_28px_60px_-20px_rgba(90,48,29,0.22)]"
@@ -73,8 +86,9 @@ export default function ProductDetailPage() {
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover"
                 />
+                {/* Simple Non-White Founder's Pick Tag */}
                 {product.isFoundersPick && (
-                  <span className="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-white/88 backdrop-blur-md shadow-sm font-body font-semibold text-xs text-[#1E1210]">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[11px] uppercase tracking-wide">
                     Founder&apos;s Pick
                   </span>
                 )}
@@ -88,7 +102,7 @@ export default function ProductDetailPage() {
                     onClick={() => setActivePhoto(i)}
                     className={`relative aspect-square rounded-2xl overflow-hidden transition-all cursor-pointer ${
                       activePhoto === i
-                        ? "ring-2 ring-[#FF7A21] shadow-md scale-[1.02]"
+                        ? "ring-2 ring-[#FF7A21] scale-[1.02]"
                         : "opacity-70 hover:opacity-100"
                     }`}
                   >
@@ -98,19 +112,16 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* Right: Outline-Free Elevated Buy Box with Color-Separated Soft Fills */}
-            <div className="lg:col-span-6 rounded-[32px] bg-white/92 backdrop-blur-xl shadow-[0_24px_56px_-18px_rgba(90,48,29,0.16)] p-6 sm:p-9 space-y-6">
+            {/* Right: Clean Elevated Buy Box (Eyebrow removed, No Arrow, No Glow) */}
+            <div className="lg:col-span-6 rounded-[32px] bg-white/95 shadow-[0_24px_56px_-18px_rgba(90,48,29,0.14)] p-6 sm:p-9 space-y-6">
               <div>
-                <p className="font-body font-semibold text-xs uppercase tracking-[1.3px] text-[#C84D09]">
-                  {product.line} · Oven-Baked · 100% Vegetarian
-                </p>
-                <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.035em] text-[#1E1210] mt-1.5">
+                <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.035em] text-[#1E1210]">
                   {product.name}
                 </h1>
                 <p className="font-body text-base text-[#5C4B44] mt-2 leading-relaxed">{product.tagline}</p>
               </div>
 
-              {/* Price anchored cleanly on the left */}
+              {/* Price on the left */}
               <div className="flex items-baseline gap-3">
                 <span className="font-display font-extrabold text-4xl text-[#1E1210]">₹{finalUnitPrice}</span>
                 {subscribe && (
@@ -123,7 +134,7 @@ export default function ProductDetailPage() {
                 </span>
               </div>
 
-              {/* Format Selector (Soft Color-Separated Surfaces, Zero Black Strokes) */}
+              {/* Format Selector (Color-Separated Soft Fills) */}
               <div className="space-y-2.5">
                 <p className="font-body font-semibold text-xs uppercase tracking-wider text-[#5C4B44]">
                   Select Format
@@ -134,7 +145,7 @@ export default function ProductDetailPage() {
                     onClick={() => setUnit("pouch")}
                     className={`p-4 rounded-2xl text-left transition-all cursor-pointer ${
                       unit === "pouch"
-                        ? "bg-[#FFEBD9] shadow-sm ring-2 ring-[#FF7A21]/60"
+                        ? "bg-[#FFEBD9] ring-2 ring-[#FF7A21]/60"
                         : "bg-[#FFF7F0] hover:bg-[#FFF0E2]"
                     }`}
                   >
@@ -148,7 +159,7 @@ export default function ProductDetailPage() {
                     onClick={() => setUnit("box")}
                     className={`p-4 rounded-2xl text-left transition-all cursor-pointer ${
                       unit === "box"
-                        ? "bg-[#FFEBD9] shadow-sm ring-2 ring-[#FF7A21]/60"
+                        ? "bg-[#FFEBD9] ring-2 ring-[#FF7A21]/60"
                         : "bg-[#FFF7F0] hover:bg-[#FFF0E2]"
                     }`}
                   >
@@ -160,7 +171,7 @@ export default function ProductDetailPage() {
                 </div>
               </div>
 
-              {/* Subscribe & Save 15% Gradient Card (No Solid Flat Fill, Non-Green Accent) */}
+              {/* Subscribe & Save 15% Gradient Card */}
               <div
                 className="flex items-center justify-between p-4 sm:p-5 rounded-2xl transition-all"
                 style={{
@@ -187,14 +198,14 @@ export default function ProductDetailPage() {
                   }`}
                 >
                   <span
-                    className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                    className={`block w-5 h-5 rounded-full bg-white transition-transform ${
                       subscribe ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
                 </button>
               </div>
 
-              {/* Qty + Elongated Full-Width Add to Cart */}
+              {/* Qty + Elongated Add to Cart (No Arrow, No Glow) */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <div className="inline-flex items-center justify-between h-[54px] rounded-full bg-[#FFF4EA] px-2.5 shrink-0">
                   <button
@@ -230,13 +241,13 @@ export default function ProductDetailPage() {
                       isSubscription: subscribe,
                     })
                   }
-                  className="snax-btn flex-1 h-[54px] rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm shadow-lg cursor-pointer"
+                  className="snax-btn flex-1 h-[54px] rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm hover:bg-[#3A231E] cursor-pointer"
                 >
-                  Add to Cart — ₹{lineTotal} →
+                  Add to Cart — ₹{lineTotal}
                 </button>
               </div>
 
-              {/* Pincode Serviceability Checker (Color-Separated Input) */}
+              {/* Pincode Serviceability Checker */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -275,7 +286,7 @@ export default function ProductDetailPage() {
                 )}
               </form>
 
-              {/* Clean Color-Separated Reassurance Strip */}
+              {/* Reassurance Strip */}
               <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#1E1210]/10 text-[11px] font-body font-medium text-[#5C4B44]">
                 <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-[#C84D09]" /> Shiprocket</span>
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#C84D09]" /> FSSAI Verified</span>
@@ -284,21 +295,27 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Nutrition Per 100g & Compliance Accordion (Soft Color-Separated Blocks, Minimal Pills) */}
+          {/* What's Inside (4 Horizontal Icon+Text Pillars with NO Boxes) + Separate Ingredients & Allergens Boxes */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-5 rounded-[30px] bg-[#FFF2E6] p-6 sm:p-8 space-y-5">
+            <div className="lg:col-span-5 rounded-[30px] bg-[#FFF2E6] p-6 sm:p-8 space-y-6">
               <h2 className="font-display font-extrabold text-3xl text-[#1E1210]">What&apos;s inside.</h2>
-              <div className="grid grid-cols-2 gap-2.5">
-                {product.nutrition.pillars.map((pillar) => (
-                  <div
-                    key={pillar}
-                    className="px-3.5 py-2.5 rounded-xl bg-white/80 font-body font-semibold text-xs text-[#1E1210]"
-                  >
-                    {pillar}
-                  </div>
-                ))}
+
+              {/* 4 Horizontal Icon + Text Items (Zero Boxes) */}
+              <div className="grid grid-cols-4 gap-2 py-3 border-y border-[#1E1210]/10">
+                {product.nutrition.pillars.slice(0, 4).map((pillar, i) => {
+                  const Icon = PILLAR_ICONS[i % PILLAR_ICONS.length];
+                  return (
+                    <div key={pillar} className="flex flex-col items-center text-center gap-1.5 px-1">
+                      <Icon className="w-5 h-5 text-[#C84D09]" strokeWidth={1.8} />
+                      <span className="font-display font-bold text-[11px] sm:text-xs leading-tight text-[#1E1210]">
+                        {pillar}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-              <div className="divide-y divide-[#1E1210]/10 border-y border-[#1E1210]/10">
+
+              <div className="divide-y divide-[#1E1210]/10">
                 {product.nutrition.per100g.map((row) => (
                   <div key={row.label} className="flex justify-between py-3 text-sm">
                     <span className="font-body text-[#5C4B44]">{row.label} (per 100g)</span>
@@ -308,45 +325,78 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-[30px] bg-white/92 shadow-[0_18px_42px_-18px_rgba(90,48,29,0.12)] p-6 sm:p-8 space-y-4">
-              <h2 className="font-display font-extrabold text-3xl text-[#1E1210]">
-                Compliance &amp; Pack Details
-              </h2>
-              {[
-                { title: "Full Ingredients", body: product.nutrition.ingredients },
-                { title: "Allergens & Storage", body: `${product.nutrition.allergens} ${product.nutrition.shelfLife}` },
-                {
-                  title: "FSSAI & Legal Metrology",
-                  body: "Manufactured & packed by Opa A.H Food & Beverage Pvt. Ltd., G.F., P No. 7/3 Kh No. 804, Plot No. 3, Vishwas Nagar, Shahdara, East Delhi-110032. 100% Vegetarian. Exact FSSAI licence number and batch MRP printed on every pack and GST invoice.",
-                },
-              ].map((item, idx) => (
-                <div
-                  key={item.title}
-                  className={`rounded-2xl p-4 transition-colors ${
-                    openAccordion === idx ? "bg-[#FFF6EE]" : "bg-[#FFFBF8]"
-                  }`}
+            {/* Separate Ingredients Box + Separate Allergens Box + FSSAI Box */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="rounded-[26px] bg-white p-6 sm:p-7 space-y-2 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)]">
+                <h3 className="font-display font-bold text-xl text-[#1E1210]">Ingredients</h3>
+                <p className="font-body text-sm text-[#5C4B44] leading-relaxed">
+                  {product.nutrition.ingredients}
+                </p>
+              </div>
+
+              <div className="rounded-[26px] bg-[#FFF2E6] p-6 sm:p-7 space-y-2">
+                <h3 className="font-display font-bold text-xl text-[#1E1210]">Allergens &amp; Storage</h3>
+                <p className="font-body text-sm text-[#5C4B44] leading-relaxed">
+                  {product.nutrition.allergens} {product.nutrition.shelfLife}
+                </p>
+              </div>
+
+              <div className="rounded-[26px] bg-white p-6 sm:p-7 space-y-2 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)]">
+                <h3 className="font-display font-bold text-xl text-[#1E1210]">FSSAI &amp; Legal Metrology</h3>
+                <p className="font-body text-sm text-[#5C4B44] leading-relaxed">
+                  Manufactured &amp; packed by Opa A.H Food &amp; Beverage Pvt. Ltd., G.F., P No. 7/3 Kh No. 804, Plot No. 3, Vishwas Nagar, Shahdara, East Delhi-110032. 100% Vegetarian. Exact FSSAI licence number and batch MRP printed on every pack and GST invoice.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Customer & Early-Taster Reviews Section */}
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1E1210]">
+                  Taster Reviews.
+                </h2>
+                <p className="font-body text-sm text-[#5C4B44] mt-1">
+                  Honest notes from our pre-launch tasting rounds.
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5 text-[#C84D09]">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-[#C84D09]" />
+                ))}
+                <span className="font-display font-bold text-sm text-[#1E1210] ml-1.5">
+                  Early Taster Favourite
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {SAMPLE_REVIEWS.slice(0, 3).map((review) => (
+                <article
+                  key={review.tag}
+                  className="rounded-[26px] bg-white p-6 shadow-[0_16px_38px_-16px_rgba(90,48,29,0.12)] flex flex-col justify-between gap-4"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenAccordion(openAccordion === idx ? -1 : idx)}
-                    className="w-full flex items-center justify-between text-left font-display font-bold text-lg cursor-pointer"
-                  >
-                    <span>{item.title}</span>
-                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-sm">
-                      {openAccordion === idx ? "−" : "+"}
-                    </span>
-                  </button>
-                  {openAccordion === idx && (
-                    <p className="font-body text-sm text-[#5C4B44] mt-2.5 leading-relaxed">
-                      {item.body}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-1 text-[#C84D09]">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#C84D09]" />
+                      ))}
+                    </div>
+                    <p className="font-display font-bold text-lg leading-snug text-[#1E1210]">
+                      {review.quote}
                     </p>
-                  )}
-                </div>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-body font-semibold uppercase tracking-wider text-[#5C4B44] pt-2 border-t border-[#1E1210]/10">
+                    <span>{review.tag}</span>
+                    <span>Early Taster</span>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
 
-          {/* Try Other Flavours (Clean Elevated Cards, Price on Left) */}
+          {/* Try Other Flavours (Zero Arrow) */}
           <div className="space-y-6">
             <h2 className="font-display font-extrabold text-3xl text-[#1E1210]">Try other flavours.</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -371,9 +421,6 @@ export default function ProductDetailPage() {
                       ₹{o.pouchPrice}
                     </p>
                   </div>
-                  <span className="w-10 h-10 rounded-full bg-[#FFF4EA] flex items-center justify-center shrink-0">
-                    <ArrowUpRight className="w-5 h-5" />
-                  </span>
                 </Link>
               ))}
             </div>

@@ -3,18 +3,22 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { PRODUCTS, FIXED_COMBO } from "@/data/products";
+import { useRouter } from "next/navigation";
+import { Eye } from "lucide-react";
+import { PRODUCTS, FIXED_COMBO, ProductSku } from "@/data/products";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
+import { NutritionModal } from "@/components/NutritionModal";
 import { useCart } from "@/components/CartContext";
 
 type FilterTab = "All" | "Jowar Puffs" | "Combos";
 
 export default function ShopPage() {
+  const router = useRouter();
   const { addItem } = useCart();
   const [filter, setFilter] = useState<FilterTab>("All");
+  const [nutritionProduct, setNutritionProduct] = useState<ProductSku | null>(null);
   const [units, setUnits] = useState<Record<string, "pouch" | "box">>(() =>
     Object.fromEntries(PRODUCTS.map((p) => [p.id, "pouch"]))
   );
@@ -32,7 +36,7 @@ export default function ShopPage() {
     <div className="min-h-screen flex flex-col bg-[#FFF4EA] text-[#1E1210]">
       <Navbar />
       <main className="flex-1">
-        {/* Editorial Banner Hero (Outline-Free v3.0) */}
+        {/* Editorial Banner Hero */}
         <section className="relative w-full h-[290px] sm:h-[360px] flex items-end overflow-hidden">
           <Image
             src="/images/editorial/people-sharing.jpg"
@@ -67,7 +71,7 @@ export default function ShopPage() {
           }}
         >
           <div className="max-w-[1312px] mx-auto space-y-10">
-            {/* Soft Color-Separated Filter Bar (No Black Outlines) */}
+            {/* Soft Color-Separated Filter Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#1E1210]/10">
               <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-[#FFE9D6]/70">
                 {(["All", "Jowar Puffs", "Combos"] as FilterTab[]).map((tab) => (
@@ -77,7 +81,7 @@ export default function ShopPage() {
                     onClick={() => setFilter(tab)}
                     className={`px-5 py-2.5 rounded-full text-xs font-body font-semibold transition-all cursor-pointer ${
                       filter === tab
-                        ? "bg-white text-[#1E1210] shadow-sm"
+                        ? "bg-white text-[#1E1210]"
                         : "text-[#5C4B44] hover:text-[#1E1210]"
                     }`}
                   >
@@ -97,19 +101,36 @@ export default function ShopPage() {
                 return (
                   <article
                     key={sku.id}
-                    className="snax-card bg-white rounded-[28px] overflow-hidden flex flex-col"
+                    onClick={() => router.push(`/product/${sku.slug}`)}
+                    className="snax-card bg-white rounded-[28px] overflow-hidden flex flex-col cursor-pointer"
                   >
-                    <Link
-                      href={`/product/${sku.slug}`}
+                    <div
                       className="relative h-[270px] flex items-center justify-center overflow-hidden"
                       style={{ background: sku.theme.cardGradient }}
                     >
                       <div className="w-[210px] h-[210px] rounded-full bg-white/30 blur-xl absolute pointer-events-none" />
                       {sku.isFoundersPick && (
-                        <span className="absolute top-3.5 left-3.5 z-10 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md shadow-sm font-body font-semibold text-[10px] text-[#1E1210]">
+                        <span className="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wide">
                           Founder&apos;s Pick
                         </span>
                       )}
+
+                      {/* Top-Right Hover-Expanding Eye Nutrition Button */}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setNutritionProduct(sku);
+                        }}
+                        aria-label={`View nutrition for ${sku.name}`}
+                        className="group/eye absolute top-3.5 right-3.5 z-20 h-9 px-2.5 rounded-full bg-[#1E1210]/80 text-[#FFF8F2] flex items-center gap-0 hover:gap-2 hover:px-3.5 transition-all duration-300 cursor-pointer"
+                      >
+                        <Eye className="w-4 h-4 shrink-0" />
+                        <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover/eye:max-w-[90px] transition-all duration-300 font-body font-semibold text-[11px]">
+                          Nutrition
+                        </span>
+                      </button>
+
                       <div className="snax-card-pouch relative z-10 w-[150px] h-[208px] rounded-2xl overflow-hidden">
                         <Image
                           src={sku.image}
@@ -119,33 +140,30 @@ export default function ShopPage() {
                           className="object-cover"
                         />
                       </div>
-                    </Link>
+                    </div>
 
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4 bg-white">
-                      <div>
-                        <p className="font-body font-semibold text-[10px] uppercase tracking-[0.12em] text-[#5C4B44]">
-                          {sku.line}
-                        </p>
-                        <Link
-                          href={`/product/${sku.slug}`}
-                          className="font-display font-bold text-xl text-[#1E1210] hover:text-[#D91E2A] mt-1 block"
-                        >
-                          {sku.name}
-                        </Link>
-                      </div>
+                      {/* Title Left + Pouch/Box Toggle Right */}
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="font-body font-semibold text-[10px] uppercase tracking-[0.12em] text-[#5C4B44]">
+                            {sku.line}
+                          </p>
+                          <h2 className="font-display font-bold text-xl text-[#1E1210] mt-1 leading-tight">
+                            {sku.name}
+                          </h2>
+                        </div>
 
-                      {/* Price on LEFT + Soft Toggle on RIGHT */}
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display font-extrabold text-[22px] text-[#1E1210]">
-                          ₹{price}
-                        </span>
-                        <div className="inline-flex p-1 rounded-full bg-[#FFF3E8]">
+                        <div
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex p-1 rounded-full bg-[#FFF3E8] shrink-0"
+                        >
                           <button
                             type="button"
                             onClick={() => setUnits((p) => ({ ...p, [sku.id]: "pouch" }))}
-                            className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all cursor-pointer ${
                               unit === "pouch"
-                                ? "bg-white text-[#1E1210] shadow-sm"
+                                ? "bg-white text-[#1E1210]"
                                 : "text-[#5C4B44]"
                             }`}
                           >
@@ -154,9 +172,9 @@ export default function ShopPage() {
                           <button
                             type="button"
                             onClick={() => setUnits((p) => ({ ...p, [sku.id]: "box" }))}
-                            className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all cursor-pointer ${
                               unit === "box"
-                                ? "bg-white text-[#1E1210] shadow-sm"
+                                ? "bg-white text-[#1E1210]"
                                 : "text-[#5C4B44]"
                             }`}
                           >
@@ -165,10 +183,21 @@ export default function ShopPage() {
                         </div>
                       </div>
 
-                      {/* Elongated Full-Width Add to Cart Button */}
+                      {/* Price on LEFT */}
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-display font-extrabold text-[22px] text-[#1E1210]">
+                          ₹{price}
+                        </span>
+                        <span className="font-body text-[11px] text-[#5C4B44]">
+                          / {unit === "pouch" ? `${sku.weightGrams}g` : `${sku.pouchesPerBox} packs`}
+                        </span>
+                      </div>
+
+                      {/* Elongated Full-Width Add to Cart Button (No Price, No Arrow, No Glow) */}
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={(e) => {
+                          e.stopPropagation();
                           addItem({
                             key: `${sku.id}-${unit}`,
                             id: sku.id,
@@ -176,12 +205,11 @@ export default function ShopPage() {
                             unit,
                             unitPrice: price,
                             image: sku.image,
-                          })
-                        }
-                        className="snax-btn w-full h-11 rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                          });
+                        }}
+                        className="snax-btn w-full h-11 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-xs flex items-center justify-center hover:bg-[#3A231E] cursor-pointer"
                       >
-                        <span>Add to Cart — ₹{price}</span>
-                        <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />
+                        Add to Cart
                       </button>
                     </div>
                   </article>
@@ -190,7 +218,10 @@ export default function ShopPage() {
 
               {/* Fixed Combo Pack Card */}
               {showCombo && (
-                <article className="snax-card bg-white rounded-[28px] overflow-hidden flex flex-col">
+                <article
+                  onClick={() => router.push("/mix-and-match")}
+                  className="snax-card bg-white rounded-[28px] overflow-hidden flex flex-col cursor-pointer"
+                >
                   <div
                     className="relative h-[270px] flex items-center justify-center overflow-hidden"
                     style={{
@@ -198,7 +229,7 @@ export default function ShopPage() {
                         "radial-gradient(circle at 50% 40%, #FFF3E2 0%, #FFD4AE 65%, #F2A86B 100%)",
                     }}
                   >
-                    <span className="absolute top-3.5 left-3.5 z-10 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md shadow-sm text-[#D91E2A] font-body font-semibold text-[10px]">
+                    <span className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wide">
                       Tasting Pack
                     </span>
                     <div className="snax-card-pouch relative z-10 w-[156px] h-[208px] rounded-2xl overflow-hidden">
@@ -213,7 +244,7 @@ export default function ShopPage() {
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4 bg-white">
                     <div>
-                      <p className="font-body font-semibold text-[10px] uppercase tracking-[0.12em] text-[#D91E2A]">
+                      <p className="font-body font-semibold text-[10px] uppercase tracking-[0.12em] text-[#C84D09]">
                         ALL 3 FLAVOURS
                       </p>
                       <h2 className="font-display font-bold text-xl text-[#1E1210] mt-1 leading-tight">
@@ -232,7 +263,8 @@ export default function ShopPage() {
 
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={(e) => {
+                        e.stopPropagation();
                         addItem({
                           key: FIXED_COMBO.id,
                           id: FIXED_COMBO.id,
@@ -241,22 +273,21 @@ export default function ShopPage() {
                           unitPrice: FIXED_COMBO.price,
                           image: FIXED_COMBO.image,
                           subtitle: "Fixed 3-flavour tasting pack",
-                        })
-                      }
-                      className="snax-btn w-full h-11 rounded-full bg-gradient-to-br from-[#D91E2A] to-[#A6101B] text-[#FFF8F2] text-xs font-body font-semibold flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                        });
+                      }}
+                      className="snax-btn w-full h-11 rounded-full bg-[#1E1210] text-[#FFF8F2] text-xs font-body font-semibold flex items-center justify-center hover:bg-[#3A231E] cursor-pointer"
                     >
-                      <span>Add Tasting Pack — ₹{FIXED_COMBO.price}</span>
-                      <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />
+                      Add to Cart
                     </button>
                   </div>
                 </article>
               )}
             </div>
 
-            {/* Bottom Cross-Sell Gradient Banners (No Solid Flat Blocks, No Green Primary) */}
+            {/* Bottom Cross-Sell Gradient Banners (Zero Button Glows) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8">
               <div
-                className="rounded-[30px] text-[#FFF8F2] p-8 flex flex-col justify-between gap-5 shadow-[0_24px_54px_-18px_rgba(217,30,42,0.4)]"
+                className="rounded-[30px] text-[#FFF8F2] p-8 flex flex-col justify-between gap-5"
                 style={{
                   background:
                     "radial-gradient(circle at 85% 15%, #FF8E53 0%, #D91E2A 55%, #9B0D16 100%)",
@@ -270,14 +301,14 @@ export default function ShopPage() {
                 </div>
                 <Link
                   href="/mix-and-match"
-                  className="snax-btn w-fit px-7 py-3.5 rounded-full bg-white text-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider shadow-lg"
+                  className="snax-btn w-fit px-7 py-3.5 rounded-full bg-white text-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider"
                 >
-                  Open Mix &amp; Match →
+                  Open Mix &amp; Match
                 </Link>
               </div>
 
               <div
-                className="rounded-[30px] text-[#FFF8F2] p-8 flex flex-col justify-between gap-5 shadow-[0_24px_54px_-18px_rgba(90,40,18,0.45)]"
+                className="rounded-[30px] text-[#FFF8F2] p-8 flex flex-col justify-between gap-5"
                 style={{
                   background:
                     "radial-gradient(circle at 85% 20%, rgba(255, 160, 72, 0.38) 0%, transparent 55%), linear-gradient(135deg, #3D2016 0%, #1E1210 60%, #4A2314 100%)",
@@ -291,9 +322,9 @@ export default function ShopPage() {
                 </div>
                 <Link
                   href="/subscribe"
-                  className="snax-btn w-fit px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF9A3C] to-[#FF7A21] text-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider shadow-lg"
+                  className="snax-btn w-fit px-7 py-3.5 rounded-full bg-[#FFB86C] text-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider"
                 >
-                  Explore Subscriptions →
+                  Explore Subscriptions
                 </Link>
               </div>
             </div>
@@ -302,6 +333,7 @@ export default function ShopPage() {
       </main>
       <Footer />
       <CartDrawer />
+      <NutritionModal product={nutritionProduct} onClose={() => setNutritionProduct(null)} />
     </div>
   );
 }

@@ -145,7 +145,7 @@ export function SubscribeSection() {
                     subtitle: `${plan.boxes} boxes · ${frequency === "monthly" ? "Monthly" : "Every 2 weeks"}`,
                   })
                 }
-                className="snax-btn w-full h-[54px] rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                className="snax-btn w-full h-[54px] rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#3A231E] cursor-pointer"
               >
                 <span>Choose {plan.name}</span>
                 <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />

@@ -52,7 +52,7 @@ export function WholesaleBand() {
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <Link
               href="/wholesale"
-              className="snax-btn inline-flex items-center justify-center gap-2.5 h-[56px] px-8 rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm shadow-xl"
+              className="snax-btn inline-flex items-center justify-center gap-2.5 h-[56px] px-8 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm hover:bg-[#3A231E]"
             >
               <span>Wholesale &amp; Bulk Enquiries</span>
               <ArrowUpRight className="w-5 h-5 snax-btn-icon-diag" />
@@ -61,7 +61,7 @@ export function WholesaleBand() {
               href="https://wa.me/919958878351?text=Hi%20Snaxwonders%2C%20I%27m%20interested%20in%20a%20wholesale%20or%20corporate%20order."
               target="_blank"
               rel="noreferrer"
-              className="snax-btn inline-flex items-center justify-center h-[56px] px-7 rounded-full bg-white/80 backdrop-blur-md border border-white/95 text-[#1E1210] font-body font-semibold text-sm shadow-md hover:bg-white"
+              className="snax-btn inline-flex items-center justify-center h-[56px] px-7 rounded-full bg-white/85 backdrop-blur-md text-[#1E1210] font-body font-semibold text-sm hover:bg-white"
             >
               WhatsApp B2B Desk
             </a>

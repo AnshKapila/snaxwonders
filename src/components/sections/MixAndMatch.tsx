@@ -250,10 +250,9 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
               <button
                 type="button"
                 onClick={handleAddBundle}
-                className="snax-btn inline-flex items-center justify-center gap-2.5 h-[54px] px-8 rounded-full bg-gradient-to-br from-[#9CF05B] to-[#6EC732] text-[#1E1210] font-body font-semibold text-sm shadow-[0_16px_30px_-10px_rgba(110,199,50,0.55)] cursor-pointer"
+                className="snax-btn inline-flex items-center justify-center gap-2.5 h-[54px] px-8 rounded-full bg-[#FFB86C] text-[#1E1210] font-body font-semibold text-sm hover:bg-white cursor-pointer"
               >
                 <span>Add Combo to Cart</span>
-                <ArrowUpRight className="w-5 h-5 snax-btn-icon-diag" />
               </button>
             </div>
           </div>

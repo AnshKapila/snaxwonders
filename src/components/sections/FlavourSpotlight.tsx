@@ -170,7 +170,7 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
                     image: current.image,
                   })
                 }
-                className="snax-btn w-full h-[54px] rounded-full bg-gradient-to-br from-[#2B1A17] to-[#140A08] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 shadow-[0_18px_36px_-12px_rgba(0,0,0,0.5)] hover:from-white hover:to-[#FFF8F2] hover:text-[#1E1210] cursor-pointer"
+                className="snax-btn w-full h-[54px] rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white hover:text-[#1E1210] cursor-pointer"
               >
                 <span>Add to Cart — ₹{current.pouchPrice}</span>
                 <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />
