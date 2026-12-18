@@ -84,12 +84,12 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
             </h2>
           </div>
           <p className="font-body text-base text-[#5C4B44] max-w-[440px] leading-relaxed">
-            Three savoury jowar puffs. One sweet oat crunch. Pick a pouch to try, or stock up by the box.
+            Three bold oven-baked Jowar Puff flavours. Light puff, big crunch—pick a pouch to try, or stock up by the box.
           </p>
         </div>
 
-        {/* 4-Column Dimensional 3D Tilt Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+        {/* 3-Column Dimensional 3D Tilt Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
           {PRODUCTS.map((sku) => {
             const unit = units[sku.id] ?? "pouch";
             const price = unit === "pouch" ? sku.pouchPrice : sku.boxPrice;
@@ -214,7 +214,7 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
         {/* Clean Primary CTA to Full Shop Page */}
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-7 border-t border-[#1E1210]/10">
           <p className="font-body text-sm text-[#5C4B44]">
-            Want to filter by Jowar, Oats, or pick the Complete 4-Flavour Tasting Box?
+            Want to browse the full baked Jowar range or pick the Complete 3-Flavour Tasting Pack?
           </p>
           <Link
             href="/shop"

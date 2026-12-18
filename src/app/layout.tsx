@@ -19,13 +19,13 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Snaxwonders — Roasted Jowar & Oats Puffs | Eat Healthy & Stay Healthy",
+  title: "Snaxwonders — Baked Jowar Puffs | Light Puff, Big Crunch, Bold Flavour",
   description:
-    "The snack that replaces your namkeen. Roasted Jowar Puffs (Cream & Onion, Tomato & Oregano, Cheese & Herbs) and Oats Puffs (Chocolate & Strawberry), made in Delhi by Opa A.H Food & Beverage.",
+    "Healthy baked Jowar Puffs — Light Puff, Big Crunch, Bold Flavour. Cream & Onion, Tomato & Oregano, and Cheese & Herbs by Shiva & Shama Pawar (Opa A.H Food & Beverage).",
   openGraph: {
-    title: "Snaxwonders — Roasted Jowar & Oats Puffs",
+    title: "Snaxwonders — Baked Jowar Puffs | Eat Healthy & Stay Healthy",
     description:
-      "Light, crunchy roasted jowar and oats puffs. Shop single pouches, Mix & Match whole boxes, or subscribe monthly.",
+      "Baked, never fried whole-grain Jowar Puffs with bold flavour. Shop single pouches, Mix & Match whole boxes, or subscribe monthly.",
     type: "website",
   },
 };

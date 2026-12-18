@@ -1,6 +1,13 @@
 import React from "react";
 
-const CLAIMS = ["ROASTED", "WHOLE GRAIN", "LIGHT & CRUNCHY", "100% VEGETARIAN"];
+const CLAIMS = [
+  "OVEN-BAKED",
+  "LIGHT PUFF",
+  "BIG CRUNCH",
+  "BOLD FLAVOUR",
+  "WHOLE JOWAR",
+  "100% VEGETARIAN",
+];
 
 export function ClaimsMarquee() {
   const repeated = [...CLAIMS, ...CLAIMS, ...CLAIMS, ...CLAIMS];

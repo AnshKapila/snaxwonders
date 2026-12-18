@@ -116,7 +116,7 @@ export function Hero() {
     });
   };
 
-  const headlineWords = ["The", "snack", "that", "replaces", "your", "namkeen."];
+  const headlineWords = ["Light", "puff.", "Big", "crunch.", "Bold", "flavour."];
 
   return (
     <section
@@ -155,7 +155,7 @@ export function Hero() {
           </h1>
 
           <p className="hero-fade font-body text-base sm:text-lg text-[#5C4B44] mt-6 max-w-[473px] leading-relaxed">
-            Roasted jowar and oats puffs. Light, crunchy, made in Delhi.
+            Oven-baked whole jowar puffs. Clean healthy snacking crafted with international farm standards—never fried.
           </p>
 
           <div className="hero-fade flex flex-wrap items-center gap-3.5 mt-8">
@@ -258,7 +258,7 @@ export function Hero() {
             <div
               className="parallax-front absolute top-8 right-4 sm:right-6 z-30 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/95 shadow-[0_14px_28px_-10px_rgba(30,18,16,0.2)] font-body font-semibold text-[11px] text-[#1E1210] pointer-events-none"
             >
-              🌾 Roasted Whole Grain
+              🌾 Baked Whole Jowar
             </div>
             <div
               className="parallax-front absolute bottom-24 left-2 sm:left-4 z-30 w-11 h-7 rounded-full pointer-events-none"

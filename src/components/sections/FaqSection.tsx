@@ -30,7 +30,7 @@ export function FaqSection() {
             know.
           </h2>
           <p className="font-body text-[15px] text-[#5C4B44] max-w-sm leading-relaxed">
-            The details before you dig in—shipping, roasted ingredients, single-flavour boxes, and subscriptions.
+            The details before you dig in—shipping, baked whole-grain ingredients, single-flavour boxes, and subscriptions.
           </p>
           <a
             href="https://wa.me/919958878351?text=Hi%20Snaxwonders%2C%20I%20have%20a%20quick%20question."

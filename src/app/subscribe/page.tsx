@@ -11,7 +11,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 const COMPARISON_ROWS = [
   { feature: "15%–20% automatic savings", once: false, sub: true },
   { feature: "Whole single-flavour boxes", once: true, sub: true },
-  { feature: "Priority fresh-roast dispatch", once: false, sub: true },
+  { feature: "Priority fresh-baked dispatch", once: false, sub: true },
   { feature: "Swap flavours before renewal", once: false, sub: true },
   { feature: "Pause, skip, or cancel anytime", once: false, sub: true },
 ];
@@ -28,7 +28,7 @@ export default function SubscribePage() {
               Subscribe once. Crunch every month.
             </h1>
             <p className="font-body text-base sm:text-lg text-[#5C4B44] max-w-2xl leading-relaxed">
-              Pick your box count and flavours—we roast fresh batches and ship them automatically to your doorstep until you pause or cancel.
+              Pick your box count and flavours—we bake fresh batches and ship them automatically to your doorstep until you pause or cancel.
             </p>
 
             {/* 3-Step Strip */}

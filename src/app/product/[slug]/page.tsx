@@ -31,7 +31,7 @@ export default function ProductDetailPage() {
   const gallery = [
     { src: product.image, label: "Pack Hero" },
     { src: product.environmentImage, label: product.occasion },
-    { src: "/images/editorial/craft-roast.jpg", label: "Roasted Crunch" },
+    { src: "/images/editorial/craft-roast.jpg", label: "Oven-Baked Crunch" },
     { src: "/images/editorial/people-sharing.jpg", label: "Lifestyle" },
   ];
 

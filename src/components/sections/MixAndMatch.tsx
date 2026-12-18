@@ -12,10 +12,9 @@ const MAX_SLOTS = 4;
 export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: boolean }) {
   const { addItem, showToast } = useCart();
   const [counts, setCounts] = useState<Record<string, number>>({
-    "cream-onion": 1,
+    "cream-onion": 2,
     "tomato-oregano": 1,
     "cheese-herbs": 1,
-    "chocolate-strawberry": 1,
   });
 
   const totalBoxes = Object.values(counts).reduce((a, b) => a + b, 0);

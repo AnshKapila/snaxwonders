@@ -81,7 +81,7 @@ export function CartDrawer() {
             <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
               <p className="font-display font-bold text-xl text-[#1E1210]">Your bag is empty.</p>
               <p className="text-sm text-[#5C4B44] max-w-xs">
-                Pick a roasted Jowar or Oats Puff pouch, or build a 4-box crunch bundle.
+                Pick an oven-baked Jowar Puff pouch, or build a 4-box crunch bundle.
               </p>
               <button
                 type="button"

@@ -33,7 +33,7 @@ export function WholesaleBand() {
           </h2>
 
           <p className="font-body text-base text-[#1E1210]/85 leading-relaxed max-w-xl">
-            Stocking healthier roasted snacks for your cafe counter, hotel minibars, office pantry, or corporate gifting hampers? We deliver fresh whole-box batches directly from Delhi with GST invoicing and flexible MOQs.
+            Stocking healthier oven-baked snacks for your cafe counter, hotel minibars, office pantry, or corporate gifting hampers? We deliver fresh whole-box batches directly from Delhi with GST invoicing and flexible MOQs.
           </p>
 
           {/* 5 Frosted Audience Chips */}

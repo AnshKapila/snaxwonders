@@ -64,11 +64,11 @@ export function CraftBento() {
       <div className="relative z-10 max-w-[1312px] w-full mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="max-w-2xl">
           <h2 className="font-display font-extrabold text-[40px] sm:text-[54px] lg:text-[64px] leading-[0.96] tracking-[-0.04em] text-[#FFF8F2]">
-            From grain to great crunch.
+            From farm grain to baked crunch.
           </h2>
         </div>
         <p className="font-body text-sm sm:text-base text-[#FFF8F2]/75 max-w-md leading-relaxed">
-          Small-batch hot-air roasting in Delhi—scroll to glide through how whole Indian jowar and oats become light, honest puffs.
+          Inspired by international countryside farm traditions—scroll to see how whole jowar is gently oven-baked into a light puff with bold flavour.
         </p>
       </div>
 

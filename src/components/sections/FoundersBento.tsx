@@ -8,12 +8,12 @@ import { FOUNDER_REASONS } from "@/data/products";
 
 const GRAIN_PILLS = [
   "Whole Jowar",
-  "Roasted Oats",
-  "Real Herbs",
-  "Garden Onion",
+  "Oven-Baked",
+  "Light Puff",
+  "Big Crunch",
+  "Bold Flavour",
+  "Garden Herbs",
   "Sun-Ripened Tomato",
-  "Cheddar & Spices",
-  "Real Cocoa",
   "Zero Palm Oil",
 ];
 
@@ -42,10 +42,10 @@ export function FoundersBento() {
       <div className="max-w-[1312px] mx-auto space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <h2 className="font-display font-extrabold text-[44px] sm:text-[60px] lg:text-[68px] leading-[0.96] tracking-[-0.04em] text-[#1E1210]">
-            Why we made this.
+            Meet the founders.
           </h2>
           <p className="font-body text-base text-[#5C4B44] max-w-md">
-            Real founders behind every pouch—inspired by Opa in Germany, crafted from Indian farms in Delhi.
+            Owned and led by Shiva Pawar &amp; Shama Pawar—inspired by Opa&apos;s international farm heritage to redefine healthy snacking.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export function FoundersBento() {
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-body font-semibold text-xs uppercase tracking-[1.2px] text-[#B6F784]">
-                  Shiva &amp; Shama Pawar
+                  Shiva Pawar &amp; Shama Pawar · Founders
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#9CF05B]" /> FSSAI Certified
@@ -72,7 +72,7 @@ export function FoundersBento() {
               <div className="relative w-full aspect-[4/3] rounded-[22px] overflow-hidden shadow-xl ring-1 ring-white/25">
                 <Image
                   src="/images/editorial/founders-kitchen.jpg"
-                  alt="Snaxwonders founders in the tasting kitchen with golden jowar and roasted puffs"
+                  alt="Golden international countryside grain farm at sunset inspiring the Opa harvest ethos"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover hover:scale-105 transition-transform duration-700"
@@ -82,11 +82,11 @@ export function FoundersBento() {
 
             <div className="space-y-4">
               <p className="font-body text-sm sm:text-[15px] leading-[1.68] text-[#FFF8F2]/95">
-                “We wanted a snack that felt right at home next to evening chai—inspired by Opa&apos;s belief in honest, quality everyday food. So we roasted whole Indian jowar and oats into flavours our own family reaches for.”
+                “We built Snaxwonders under Opa A.H Food &amp; Beverage to prove healthy snacks never have to taste bland. Inspired by Opa&apos;s international farm-first quality ethos, we oven-bake whole jowar into a light puff with big crunch and bold flavour.”
               </p>
               <div className="pt-3 border-t border-white/20 flex items-center justify-between text-xs font-body font-semibold uppercase tracking-wider text-[#FFF8F2]/80">
-                <span>Opa A.H Food &amp; Beverage</span>
-                <span>Made in India</span>
+                <span>Opa A.H Food &amp; Beverage Pvt. Ltd.</span>
+                <span>Founders &amp; Directors</span>
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ export function FoundersBento() {
                   REAL GRAINS FIRST.
                 </h3>
                 <p className="font-body text-sm sm:text-base text-[#1E1210]/85 max-w-xl leading-relaxed">
-                  Whole jowar and oats take centre stage—backed by plain-English ingredient tables, zero palm-oil tricks, and full Legal Metrology transparency.
+                  Whole jowar takes centre stage—oven-baked for a light puff, backed by plain-English ingredient tables, zero palm oil, and full Legal Metrology transparency.
                 </p>
               </div>
 
@@ -171,7 +171,7 @@ export function FoundersBento() {
               >
                 <Image
                   src="/images/editorial/people-sharing.jpg"
-                  alt="Friends sharing roasted Snaxwonders puffs over evening chai"
+                  alt="Friends sharing baked Snaxwonders jowar puffs around a sunlit cafe table"
                   fill
                   sizes="(max-width: 1024px) 100vw, 28vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"

@@ -10,7 +10,7 @@ import { Footer } from "@/components/sections/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useCart } from "@/components/CartContext";
 
-type FilterTab = "All" | "Jowar Puffs" | "Oats Puffs" | "Combos";
+type FilterTab = "All" | "Jowar Puffs" | "Combos";
 
 export default function ShopPage() {
   const { addItem } = useCart();
@@ -36,7 +36,7 @@ export default function ShopPage() {
         <section className="relative w-full h-[280px] sm:h-[340px] flex items-end overflow-hidden border-b border-[#1E1210]">
           <Image
             src="/images/editorial/people-sharing.jpg"
-            alt="Snaxwonders roasted snacks"
+            alt="Snaxwonders baked jowar snacks"
             fill
             priority
             sizes="100vw"
@@ -54,7 +54,7 @@ export default function ShopPage() {
               The Snack Shop.
             </h1>
             <p className="font-body text-sm sm:text-base text-[#FFF6EE]/90 mt-2 max-w-xl">
-              Roasted Jowar Puffs, heart-shaped Oats Puffs, and whole-box bundles—delivered fresh from Delhi.
+              Oven-baked Jowar Puffs and whole-box bundles—light puff, big crunch, bold flavour.
             </p>
           </div>
         </section>
@@ -64,7 +64,7 @@ export default function ShopPage() {
           <div className="max-w-[1312px] mx-auto space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#1E1210]">
               <div className="flex flex-wrap gap-2">
-                {(["All", "Jowar Puffs", "Oats Puffs", "Combos"] as FilterTab[]).map((tab) => (
+                {(["All", "Jowar Puffs", "Combos"] as FilterTab[]).map((tab) => (
                   <button
                     key={tab}
                     type="button"
@@ -195,7 +195,7 @@ export default function ShopPage() {
                   <div className="border-t border-[#1E1210] p-4 flex-1 flex flex-col justify-between gap-4">
                     <div>
                       <p className="font-body font-semibold text-[10px] uppercase tracking-wider text-[#D91E2A]">
-                        ALL 4 FLAVOURS
+                        ALL 3 FLAVOURS
                       </p>
                       <h2 className="font-display font-bold text-xl text-[#1E1210] mt-1 leading-tight">
                         {FIXED_COMBO.name}
@@ -218,7 +218,7 @@ export default function ShopPage() {
                             unit: "combo",
                             unitPrice: FIXED_COMBO.price,
                             image: FIXED_COMBO.image,
-                            subtitle: "Fixed 4-flavour combo pack",
+                            subtitle: "Fixed 3-flavour tasting pack",
                           })
                         }
                         className="snax-btn px-4 py-2 rounded-full bg-[#1E1210] text-[#FFF6EE] text-xs font-body font-semibold hover:bg-[#D91E2A] cursor-pointer"
@@ -252,7 +252,7 @@ export default function ShopPage() {
                 <div>
                   <h3 className="font-display font-bold text-3xl">Subscribe &amp; Save 15%</h3>
                   <p className="font-body text-sm text-[#FFF6EE]/80 mt-1.5">
-                    Put your favourite roasted puffs on monthly autopilot. Pause or cancel anytime.
+                    Put your favourite oven-baked puffs on monthly autopilot. Pause or cancel anytime.
                   </p>
                 </div>
                 <Link

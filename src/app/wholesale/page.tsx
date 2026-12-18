@@ -9,8 +9,8 @@ import { Footer } from "@/components/sections/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 
 const BUYERS = [
-  { title: "Cafes & Coffee Bars", icon: Coffee, desc: "Clean counter grab-and-go pouches paired with chai or espresso." },
-  { title: "Hotels & Hospitality", icon: Hotel, desc: "Minibar-ready roasted puffs with honest Indian packaging." },
+  { title: "Cafes & Coffee Bars", icon: Coffee, desc: "Clean counter grab-and-go baked pouches paired with coffee or cold drinks." },
+  { title: "Hotels & Hospitality", icon: Hotel, desc: "Minibar-ready oven-baked puffs with international farm-inspired packaging." },
   { title: "Office Pantries", icon: Building2, desc: "Monthly recurring pantry boxes for modern teams in Delhi/NCR." },
   { title: "Retail & Supermarkets", icon: Store, desc: "High-visibility stand-up pouches with strong repeat appeal." },
   { title: "Corporate & Event Gifting", icon: Gift, desc: "Curated gifting hampers built from whole single-flavour boxes." },
@@ -97,7 +97,7 @@ export default function WholesalePage() {
           <div className="max-w-[1312px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-5">
               <h2 className="font-display font-bold text-4xl tracking-[-0.035em]">
-                4 Launch Flavours. Whole-Box Supply.
+                3 Launch Flavours. Whole-Box Supply.
               </h2>
               <p className="font-body text-sm text-[#5C4B44] leading-relaxed">
                 Every wholesale carton is packed by single flavour for shelf longevity and crispness. GSTIN billing and Delhi/NCR priority dispatch included.

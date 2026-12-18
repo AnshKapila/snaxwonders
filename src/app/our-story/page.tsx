@@ -11,12 +11,12 @@ import { CartDrawer } from "@/components/CartDrawer";
 
 const OPA_RULES = [
   {
-    title: "Real grains, never fillers",
-    copy: "Start with whole Indian jowar and oats—never refined shortcuts disguised under loud flavours.",
+    title: "Real whole grain, never fillers",
+    copy: "Start with clean whole jowar inspired by international countryside farm standards—never refined shortcuts disguised under loud flavours.",
   },
   {
-    title: "Roast for lightness",
-    copy: "Hot-air roasting delivers crispness without the heavy palm-oil aftertaste of traditional namkeen.",
+    title: "Bake for a light puff",
+    copy: "Gentle oven baking delivers big crunch and bold flavour without the heavy oil aftertaste of fried snacks.",
   },
   {
     title: "Print the truth up front",
@@ -36,14 +36,14 @@ export default function OurStoryPage() {
         <section className="w-full bg-[#FFE8D6] pt-10 pb-16 px-4 sm:px-8 lg:px-16">
           <div className="max-w-[1312px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF6EE] border border-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider">
-                Made in India · Inspired by Germany
+              <span className="inline-block px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md shadow-sm font-body font-semibold text-xs uppercase tracking-wider">
+                Founded by Shiva Pawar &amp; Shama Pawar · International Farm Ethos
               </span>
-              <h1 className="font-display font-bold text-[46px] sm:text-[66px] leading-[0.95] tracking-[-0.04em]">
+              <h1 className="font-display font-extrabold text-[46px] sm:text-[66px] leading-[0.95] tracking-[-0.04em]">
                 The Opa story behind every pouch.
               </h1>
               <p className="font-body text-base text-[#5C4B44] leading-relaxed max-w-xl">
-                Opa A.H Food &amp; Beverage began with a simple lesson from a grandfather figure (“Opa”) in Germany: respect everyday food, and it shapes your quality of life. We brought that philosophy home to India—reimagining daily snacking with roasted jowar and oats.
+                Founded and owned by Shiva Pawar and Shama Pawar under Opa A.H Food &amp; Beverage Pvt. Ltd., Snaxwonders began with a lesson from a grandfather figure (“Opa”) in Germany: respect everyday farm-to-table food, and it elevates your quality of life. That international countryside ethos guides every oven-baked Jowar Puff we make—light puff, big crunch, bold flavour.
               </p>
             </div>
             <div className="lg:col-span-6">
@@ -91,7 +91,7 @@ export default function OurStoryPage() {
                   Behind the Scenes: How It&apos;s Made.
                 </h2>
                 <p className="font-body text-sm text-[#5C4B44] mt-2">
-                  Click through each stage of our Delhi roasting and packing process.
+                  Click through each stage of our oven-baking and freshness-sealing process.
                 </p>
               </div>
               <div className="flex gap-2">
@@ -130,7 +130,7 @@ export default function OurStoryPage() {
               <div className="lg:col-span-6">
                 <div className="relative h-[300px] sm:h-[360px] rounded-[20px] overflow-hidden border border-[#1E1210]">
                   <Image
-                    src={activeStep % 2 === 0 ? "/images/editorial/craft-roast.jpg" : "/images/editorial/people-sharing.jpg"}
+                    src={currentStep.image}
                     alt={currentStep.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 45vw"
