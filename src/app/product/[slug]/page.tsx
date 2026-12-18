@@ -38,11 +38,17 @@ export default function ProductDetailPage() {
   const others = PRODUCTS.filter((p) => p.id !== product.id);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFE8D6] text-[#1E1210]">
+    <div className="min-h-screen flex flex-col bg-[#FFF4EA] text-[#1E1210]">
       <Navbar />
-      <main className="flex-1 bg-[#F6F6F6] py-10 lg:py-16 px-4 sm:px-8 lg:px-16">
+      <main
+        className="flex-1 py-10 lg:py-16 px-4 sm:px-8 lg:px-16"
+        style={{
+          background:
+            "radial-gradient(circle at 82% 8%, rgba(255, 200, 145, 0.35), transparent 42%), linear-gradient(180deg, #FFF9F4 0%, #FFF2E6 100%)",
+        }}
+      >
         <div className="max-w-[1312px] mx-auto space-y-16">
-          {/* Breadcrumb */}
+          {/* Clean Breadcrumb */}
           <nav aria-label="Breadcrumb" className="text-xs font-body text-[#5C4B44] flex items-center gap-2">
             <Link href="/" className="hover:text-[#1E1210]">Home</Link>
             <span>/</span>
@@ -51,13 +57,13 @@ export default function ProductDetailPage() {
             <span className="font-semibold text-[#1E1210]">{product.name}</span>
           </nav>
 
-          {/* Conventional High-Converting 2-Column Top */}
+          {/* 2-Column Dimensional Gallery + Clean Buy Box */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left: Gallery */}
+            {/* Left: Studio-Lit Gallery (Zero Black Outlines) */}
             <div className="lg:col-span-6 space-y-4">
               <div
-                className="relative aspect-[4/4.3] rounded-[24px] border border-[#1E1210] overflow-hidden flex items-center justify-center"
-                style={{ backgroundColor: product.theme.tint }}
+                className="relative aspect-[4/4.3] rounded-[32px] overflow-hidden flex items-center justify-center shadow-[0_28px_60px_-20px_rgba(90,48,29,0.22)]"
+                style={{ background: product.theme.cardGradient }}
               >
                 <Image
                   src={gallery[activePhoto].src}
@@ -68,7 +74,7 @@ export default function ProductDetailPage() {
                   className="object-cover"
                 />
                 {product.isFoundersPick && (
-                  <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#82D943] border border-[#1E1210] font-body font-semibold text-xs">
+                  <span className="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-white/88 backdrop-blur-md shadow-sm font-body font-semibold text-xs text-[#1E1210]">
                     Founder&apos;s Pick
                   </span>
                 )}
@@ -80,10 +86,10 @@ export default function ProductDetailPage() {
                     key={img.label}
                     type="button"
                     onClick={() => setActivePhoto(i)}
-                    className={`relative aspect-square rounded-xl overflow-hidden border transition-all cursor-pointer ${
+                    className={`relative aspect-square rounded-2xl overflow-hidden transition-all cursor-pointer ${
                       activePhoto === i
-                        ? "border-[#1E1210] ring-2 ring-[#1E1210]"
-                        : "border-[#1E1210]/25 opacity-75 hover:opacity-100"
+                        ? "ring-2 ring-[#FF7A21] shadow-md scale-[1.02]"
+                        : "opacity-70 hover:opacity-100"
                     }`}
                   >
                     <Image src={img.src} alt={img.label} fill sizes="120px" className="object-cover" />
@@ -92,20 +98,21 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* Right: Conventional Buy Box */}
-            <div className="lg:col-span-6 rounded-[24px] bg-white border border-[#1E1210] p-6 sm:p-8 space-y-6">
+            {/* Right: Outline-Free Elevated Buy Box with Color-Separated Soft Fills */}
+            <div className="lg:col-span-6 rounded-[32px] bg-white/92 backdrop-blur-xl shadow-[0_24px_56px_-18px_rgba(90,48,29,0.16)] p-6 sm:p-9 space-y-6">
               <div>
-                <p className="font-body font-semibold text-xs uppercase tracking-[1.3px] text-[#147A3B]">
-                  {product.line} · 100% Vegetarian
+                <p className="font-body font-semibold text-xs uppercase tracking-[1.3px] text-[#C84D09]">
+                  {product.line} · Oven-Baked · 100% Vegetarian
                 </p>
-                <h1 className="font-display font-bold text-4xl sm:text-5xl tracking-[-0.035em] text-[#1E1210] mt-1">
+                <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.035em] text-[#1E1210] mt-1.5">
                   {product.name}
                 </h1>
-                <p className="font-body text-base text-[#5C4B44] mt-2">{product.tagline}</p>
+                <p className="font-body text-base text-[#5C4B44] mt-2 leading-relaxed">{product.tagline}</p>
               </div>
 
+              {/* Price anchored cleanly on the left */}
               <div className="flex items-baseline gap-3">
-                <span className="font-display font-bold text-4xl text-[#1E1210]">₹{finalUnitPrice}</span>
+                <span className="font-display font-extrabold text-4xl text-[#1E1210]">₹{finalUnitPrice}</span>
                 {subscribe && (
                   <span className="font-body text-sm text-[#5C4B44] line-through">₹{basePrice}</span>
                 )}
@@ -116,8 +123,8 @@ export default function ProductDetailPage() {
                 </span>
               </div>
 
-              {/* Pouch vs Box Selector */}
-              <div className="space-y-2">
+              {/* Format Selector (Soft Color-Separated Surfaces, Zero Black Strokes) */}
+              <div className="space-y-2.5">
                 <p className="font-body font-semibold text-xs uppercase tracking-wider text-[#5C4B44]">
                   Select Format
                 </p>
@@ -125,71 +132,84 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => setUnit("pouch")}
-                    className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-4 rounded-2xl text-left transition-all cursor-pointer ${
                       unit === "pouch"
-                        ? "bg-[#FFE8D6] border-[#1E1210] ring-1 ring-[#1E1210]"
-                        : "bg-[#F6F6F6] border-[#1E1210]/25"
+                        ? "bg-[#FFEBD9] shadow-sm ring-2 ring-[#FF7A21]/60"
+                        : "bg-[#FFF7F0] hover:bg-[#FFF0E2]"
                     }`}
                   >
-                    <div className="font-display font-bold text-base">Single Pouch</div>
-                    <div className="font-body text-xs text-[#5C4B44]">₹{product.pouchPrice} · {product.weightGrams}g</div>
+                    <div className="font-display font-bold text-base text-[#1E1210]">Single Pouch</div>
+                    <div className="font-body text-xs text-[#5C4B44] mt-0.5">
+                      ₹{product.pouchPrice} · {product.weightGrams}g
+                    </div>
                   </button>
                   <button
                     type="button"
                     onClick={() => setUnit("box")}
-                    className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-4 rounded-2xl text-left transition-all cursor-pointer ${
                       unit === "box"
-                        ? "bg-[#FFE8D6] border-[#1E1210] ring-1 ring-[#1E1210]"
-                        : "bg-[#F6F6F6] border-[#1E1210]/25"
+                        ? "bg-[#FFEBD9] shadow-sm ring-2 ring-[#FF7A21]/60"
+                        : "bg-[#FFF7F0] hover:bg-[#FFF0E2]"
                     }`}
                   >
-                    <div className="font-display font-bold text-base">Whole Box</div>
-                    <div className="font-body text-xs text-[#5C4B44]">
+                    <div className="font-display font-bold text-base text-[#1E1210]">Whole Box</div>
+                    <div className="font-body text-xs text-[#5C4B44] mt-0.5">
                       ₹{product.boxPrice} · {product.pouchesPerBox} pouches (1 flavour)
                     </div>
                   </button>
                 </div>
               </div>
 
-              {/* Subscribe Toggle */}
-              <div className="flex items-center justify-between p-4 rounded-xl bg-[#FFF6EE] border border-[#1E1210]">
+              {/* Subscribe & Save 15% Gradient Card (No Solid Flat Fill, Non-Green Accent) */}
+              <div
+                className="flex items-center justify-between p-4 sm:p-5 rounded-2xl transition-all"
+                style={{
+                  background: subscribe
+                    ? "linear-gradient(135deg, #FFE6CE 0%, #FFD0A8 100%)"
+                    : "linear-gradient(135deg, #FFF7F0 0%, #FFEDE0 100%)",
+                }}
+              >
                 <div>
-                  <p className="font-display font-bold text-base">Subscribe Monthly &amp; Save 15%</p>
-                  <p className="font-body text-xs text-[#5C4B44]">Auto-delivered monthly · Cancel anytime</p>
+                  <p className="font-display font-bold text-base text-[#1E1210]">
+                    Subscribe Monthly &amp; Save 15%
+                  </p>
+                  <p className="font-body text-xs text-[#5C4B44]">
+                    Freshly baked batches auto-delivered · Cancel anytime
+                  </p>
                 </div>
                 <button
                   type="button"
                   role="switch"
                   aria-checked={subscribe}
                   onClick={() => setSubscribe((v) => !v)}
-                  className={`w-12 h-7 rounded-full border border-[#1E1210] p-0.5 cursor-pointer transition-colors ${
-                    subscribe ? "bg-[#82D943]" : "bg-white"
+                  className={`w-12 h-7 rounded-full p-1 cursor-pointer transition-colors ${
+                    subscribe ? "bg-[#D91E2A]" : "bg-[#1E1210]/15"
                   }`}
                 >
                   <span
-                    className={`block w-5 h-5 rounded-full bg-[#1E1210] transition-transform ${
+                    className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                       subscribe ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
                 </button>
               </div>
 
-              {/* Qty + Primary Add to Cart */}
-              <div className="flex items-center gap-3">
-                <div className="inline-flex items-center h-[54px] rounded-full border border-[#1E1210] bg-[#F6F6F6] px-2">
+              {/* Qty + Elongated Full-Width Add to Cart */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="inline-flex items-center justify-between h-[54px] rounded-full bg-[#FFF4EA] px-2.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    className="w-9 h-9 flex items-center justify-center cursor-pointer"
+                    className="w-9 h-9 rounded-full hover:bg-white flex items-center justify-center cursor-pointer transition-colors"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-8 text-center font-display font-bold text-base">{qty}</span>
+                  <span className="w-9 text-center font-display font-extrabold text-base">{qty}</span>
                   <button
                     type="button"
                     onClick={() => setQty((q) => q + 1)}
-                    className="w-9 h-9 flex items-center justify-center cursor-pointer"
+                    className="w-9 h-9 rounded-full hover:bg-white flex items-center justify-center cursor-pointer transition-colors"
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-4 h-4" />
@@ -210,13 +230,13 @@ export default function ProductDetailPage() {
                       isSubscription: subscribe,
                     })
                   }
-                  className="snax-btn flex-1 h-[54px] rounded-full bg-[#1E1210] text-[#FFF6EE] font-body font-semibold text-sm hover:bg-[#D91E2A] cursor-pointer"
+                  className="snax-btn flex-1 h-[54px] rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm shadow-lg cursor-pointer"
                 >
                   Add to Cart — ₹{lineTotal} →
                 </button>
               </div>
 
-              {/* Pincode Serviceability Checker */}
+              {/* Pincode Serviceability Checker (Color-Separated Input) */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -226,7 +246,7 @@ export default function ProductDetailPage() {
                       : "Enter a valid 6-digit Indian pincode."
                   );
                 }}
-                className="pt-4 border-t border-[#1E1210]/15 space-y-2"
+                className="pt-4 border-t border-[#1E1210]/10 space-y-2.5"
               >
                 <label className="text-xs font-body font-semibold text-[#5C4B44]">
                   Check Delivery Pincode (Free shipping above ₹{FREE_SHIPPING_THRESHOLD})
@@ -238,47 +258,47 @@ export default function ProductDetailPage() {
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                     placeholder="Enter 6-digit pincode"
-                    className="flex-1 px-4 py-2.5 rounded-full border border-[#1E1210] text-sm"
+                    className="flex-1 px-4 py-2.5 rounded-full bg-[#FFF7F0] text-sm text-[#1E1210] placeholder:text-[#5C4B44]/60 focus:outline-none focus:ring-2 focus:ring-[#FF7A21]/40"
                   />
                   <button
                     type="submit"
-                    className="snax-btn px-5 py-2.5 rounded-full bg-[#FFE8D6] border border-[#1E1210] text-xs font-body font-semibold cursor-pointer"
+                    className="snax-btn px-6 py-2.5 rounded-full bg-[#FFE9D6] text-[#1E1210] text-xs font-body font-semibold hover:bg-[#FFD8B8] cursor-pointer"
                   >
                     Check
                   </button>
                 </div>
                 {pincodeMsg && (
-                  <p className="text-xs text-[#147A3B] font-medium flex items-center gap-1.5">
+                  <p className="text-xs text-[#C84D09] font-medium flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     {pincodeMsg}
                   </p>
                 )}
               </form>
 
-              {/* Reassurance Row */}
-              <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#1E1210]/15 text-[11px] font-body font-medium text-[#5C4B44]">
-                <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-[#147A3B]" /> Shiprocket</span>
-                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#147A3B]" /> FSSAI Verified</span>
-                <span className="flex items-center gap-1.5"><RotateCcw className="w-4 h-4 text-[#147A3B]" /> Easy Support</span>
+              {/* Clean Color-Separated Reassurance Strip */}
+              <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#1E1210]/10 text-[11px] font-body font-medium text-[#5C4B44]">
+                <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-[#C84D09]" /> Shiprocket</span>
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#C84D09]" /> FSSAI Verified</span>
+                <span className="flex items-center gap-1.5"><RotateCcw className="w-4 h-4 text-[#C84D09]" /> Easy Support</span>
               </div>
             </div>
           </div>
 
-          {/* Nutrition Per 100g & Compliance Accordion (Mandatory per Sitemap) */}
+          {/* Nutrition Per 100g & Compliance Accordion (Soft Color-Separated Blocks, Minimal Pills) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-5 rounded-[24px] bg-[#FFF6EE] border border-[#1E1210] p-6 sm:p-8 space-y-5">
-              <h2 className="font-display font-bold text-3xl text-[#1E1210]">What&apos;s inside.</h2>
-              <div className="flex flex-wrap gap-2">
+            <div className="lg:col-span-5 rounded-[30px] bg-[#FFF2E6] p-6 sm:p-8 space-y-5">
+              <h2 className="font-display font-extrabold text-3xl text-[#1E1210]">What&apos;s inside.</h2>
+              <div className="grid grid-cols-2 gap-2.5">
                 {product.nutrition.pillars.map((pillar) => (
-                  <span
+                  <div
                     key={pillar}
-                    className="px-3 py-1 rounded-full bg-white border border-[#1E1210] font-body font-semibold text-xs"
+                    className="px-3.5 py-2.5 rounded-xl bg-white/80 font-body font-semibold text-xs text-[#1E1210]"
                   >
                     {pillar}
-                  </span>
+                  </div>
                 ))}
               </div>
-              <div className="divide-y divide-[#1E1210]/15 border-y border-[#1E1210]/15">
+              <div className="divide-y divide-[#1E1210]/10 border-y border-[#1E1210]/10">
                 {product.nutrition.per100g.map((row) => (
                   <div key={row.label} className="flex justify-between py-3 text-sm">
                     <span className="font-body text-[#5C4B44]">{row.label} (per 100g)</span>
@@ -288,8 +308,8 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-[24px] bg-white border border-[#1E1210] p-6 sm:p-8 space-y-4">
-              <h2 className="font-display font-bold text-3xl text-[#1E1210]">
+            <div className="lg:col-span-7 rounded-[30px] bg-white/92 shadow-[0_18px_42px_-18px_rgba(90,48,29,0.12)] p-6 sm:p-8 space-y-4">
+              <h2 className="font-display font-extrabold text-3xl text-[#1E1210]">
                 Compliance &amp; Pack Details
               </h2>
               {[
@@ -300,17 +320,24 @@ export default function ProductDetailPage() {
                   body: "Manufactured & packed by Opa A.H Food & Beverage Pvt. Ltd., G.F., P No. 7/3 Kh No. 804, Plot No. 3, Vishwas Nagar, Shahdara, East Delhi-110032. 100% Vegetarian. Exact FSSAI licence number and batch MRP printed on every pack and GST invoice.",
                 },
               ].map((item, idx) => (
-                <div key={item.title} className="border-b border-[#1E1210]/20 pb-4 last:border-none">
+                <div
+                  key={item.title}
+                  className={`rounded-2xl p-4 transition-colors ${
+                    openAccordion === idx ? "bg-[#FFF6EE]" : "bg-[#FFFBF8]"
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => setOpenAccordion(openAccordion === idx ? -1 : idx)}
-                    className="w-full flex items-center justify-between text-left font-display font-bold text-lg py-1 cursor-pointer"
+                    className="w-full flex items-center justify-between text-left font-display font-bold text-lg cursor-pointer"
                   >
                     <span>{item.title}</span>
-                    <span>{openAccordion === idx ? "−" : "+"}</span>
+                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-sm">
+                      {openAccordion === idx ? "−" : "+"}
+                    </span>
                   </button>
                   {openAccordion === idx && (
-                    <p className="font-body text-sm text-[#5C4B44] mt-2 leading-relaxed">
+                    <p className="font-body text-sm text-[#5C4B44] mt-2.5 leading-relaxed">
                       {item.body}
                     </p>
                   )}
@@ -319,28 +346,34 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Complete Your Order */}
+          {/* Try Other Flavours (Clean Elevated Cards, Price on Left) */}
           <div className="space-y-6">
-            <h2 className="font-display font-bold text-3xl text-[#1E1210]">Try other flavours.</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <h2 className="font-display font-extrabold text-3xl text-[#1E1210]">Try other flavours.</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {others.map((o) => (
                 <Link
                   key={o.id}
                   href={`/product/${o.slug}`}
-                  className="snax-card rounded-[18px] bg-white border border-[#1E1210] p-4 flex items-center gap-4"
+                  className="snax-card rounded-[26px] bg-white p-5 flex items-center gap-5"
                 >
                   <div
-                    className="relative w-20 h-24 rounded-xl overflow-hidden shrink-0 border border-[#1E1210]/15"
-                    style={{ backgroundColor: o.theme.tint }}
+                    className="relative w-24 h-28 rounded-2xl overflow-hidden shrink-0"
+                    style={{ background: o.theme.cardGradient }}
                   >
-                    <Image src={o.image} alt={o.name} fill sizes="80px" className="object-cover" />
+                    <Image src={o.image} alt={o.name} fill sizes="96px" className="object-cover" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[10px] font-body font-semibold uppercase text-[#5C4B44]">{o.line}</p>
-                    <h3 className="font-display font-bold text-lg">{o.name}</h3>
-                    <p className="font-display font-bold text-sm mt-1">₹{o.pouchPrice}</p>
+                    <p className="text-[10px] font-body font-semibold uppercase tracking-wider text-[#5C4B44]">
+                      {o.line}
+                    </p>
+                    <h3 className="font-display font-bold text-xl mt-0.5">{o.name}</h3>
+                    <p className="font-display font-extrabold text-lg text-[#1E1210] mt-1.5">
+                      ₹{o.pouchPrice}
+                    </p>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 shrink-0" />
+                  <span className="w-10 h-10 rounded-full bg-[#FFF4EA] flex items-center justify-center shrink-0">
+                    <ArrowUpRight className="w-5 h-5" />
+                  </span>
                 </Link>
               ))}
             </div>

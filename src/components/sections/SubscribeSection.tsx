@@ -30,13 +30,13 @@ export function SubscribeSection() {
             </p>
           </div>
 
-          <div className="inline-flex items-center p-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white shadow-[0_12px_28px_-12px_rgba(90,48,29,0.18)] self-start">
+          <div className="inline-flex items-center p-1.5 rounded-full bg-[#FFE9D6]/75 self-start">
             <button
               type="button"
               onClick={() => setFrequency("monthly")}
               className={`px-5 py-2.5 rounded-full font-body font-semibold text-xs transition-all cursor-pointer ${
                 frequency === "monthly"
-                  ? "bg-gradient-to-br from-[#2B1A17] to-[#150B09] text-[#FFF8F2] shadow-md"
+                  ? "bg-white text-[#1E1210] shadow-sm"
                   : "text-[#5C4B44] hover:text-[#1E1210]"
               }`}
             >
@@ -47,7 +47,7 @@ export function SubscribeSection() {
               onClick={() => setFrequency("biweekly")}
               className={`px-5 py-2.5 rounded-full font-body font-semibold text-xs transition-all cursor-pointer ${
                 frequency === "biweekly"
-                  ? "bg-gradient-to-br from-[#2B1A17] to-[#150B09] text-[#FFF8F2] shadow-md"
+                  ? "bg-white text-[#1E1210] shadow-sm"
                   : "text-[#5C4B44] hover:text-[#1E1210]"
               }`}
             >
@@ -56,37 +56,43 @@ export function SubscribeSection() {
           </div>
         </div>
 
-        {/* 3 Dimensional Gradient-Tinted Plan Cards */}
+        {/* 3 Dimensional Warm-Gradient Plan Cards (Non-Green Primary) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {SUBSCRIPTION_PLANS.map((plan) => (
             <article
               key={plan.id}
-              className={`rounded-[30px] p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-2 border ${
+              className={`rounded-[30px] p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-2 ${
                 plan.highlight
-                  ? "border-white/70 shadow-[0_32px_64px_-18px_rgba(110,199,50,0.48)] scale-[1.01]"
-                  : "border-white/90 shadow-[0_20px_46px_-18px_rgba(90,48,29,0.16)]"
+                  ? "shadow-[0_32px_64px_-18px_rgba(217,100,30,0.34)] scale-[1.01]"
+                  : "shadow-[0_20px_46px_-18px_rgba(90,48,29,0.14)]"
               }`}
               style={{
                 background: plan.highlight
-                  ? "radial-gradient(circle at 80% 15%, #D5FBAD 0%, #82D943 60%, #5CB523 100%)"
-                  : "linear-gradient(155deg, #FFFFFF 0%, #FFF4EA 100%)",
+                  ? "radial-gradient(circle at 82% 15%, #FFE4BA 0%, #FFB86C 52%, #F07B32 100%)"
+                  : "linear-gradient(155deg, #FFFFFF 0%, #FFF3E8 100%)",
               }}
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-display font-extrabold text-2xl text-[#1E1210]">{plan.name}</h3>
-                  <span className="px-3.5 py-1 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wider shadow-sm">
+                  <span
+                    className={`px-3.5 py-1 rounded-full font-body font-semibold text-[10px] uppercase tracking-wider ${
+                      plan.highlight
+                        ? "bg-[#1E1210] text-[#FFF8F2]"
+                        : "bg-[#FFE9D6] text-[#9A3A08]"
+                    }`}
+                  >
                     {plan.savings}
                   </span>
                 </div>
 
-                {/* Frosted Visual Box-Count Diagram */}
-                <div className="rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 p-4 shadow-sm">
+                {/* Color-Separated Soft Box-Count Diagram */}
+                <div className="rounded-2xl bg-white/80 backdrop-blur-md p-4">
                   <div className="flex flex-wrap gap-2">
                     {Array.from({ length: plan.boxes }).map((_, i) => (
                       <span
                         key={i}
-                        className="w-8 h-10 rounded-lg flex items-center justify-center font-display font-bold text-[10px] shadow-sm border border-white/60"
+                        className="w-8 h-10 rounded-lg flex items-center justify-center font-display font-bold text-[10px] shadow-sm"
                         style={{
                           background: PRODUCTS[i % PRODUCTS.length].theme.cardGradient,
                           color: PRODUCTS[i % PRODUCTS.length].theme.ink,
@@ -118,7 +124,7 @@ export function SubscribeSection() {
                 <ul className="space-y-2.5 pt-2 border-t border-[#1E1210]/10">
                   {plan.perks.map((perk) => (
                     <li key={perk} className="flex items-center gap-2.5 font-body text-sm text-[#1E1210]">
-                      <Check className="w-4 h-4 text-[#147A3B] shrink-0" strokeWidth={2.5} />
+                      <Check className="w-4 h-4 text-[#C84D09] shrink-0" strokeWidth={2.5} />
                       <span>{perk}</span>
                     </li>
                   ))}

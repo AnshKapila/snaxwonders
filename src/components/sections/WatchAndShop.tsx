@@ -150,15 +150,24 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                     </button>
                   </div>
 
+                  {/* Price on LEFT + Color-Separated Soft Pouch / Box Toggle on RIGHT */}
                   <div className="flex items-center justify-between gap-2 pt-1">
-                    {/* Borderless Soft Pouch / Box Toggle */}
-                    <div className="inline-flex items-center p-1 rounded-full bg-[#FFF4EA] shadow-inner">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="font-display font-extrabold text-[24px] text-[#1E1210]">
+                        ₹{price}
+                      </span>
+                      <span className="font-body text-[11px] text-[#5C4B44]">
+                        / {unit === "pouch" ? `${sku.weightGrams}g` : `${sku.pouchesPerBox} packs`}
+                      </span>
+                    </div>
+
+                    <div className="inline-flex items-center p-1 rounded-full bg-[#FFF3E8]">
                       <button
                         type="button"
                         onClick={() => setUnit(sku.id, "pouch")}
-                        className={`px-3 py-1 rounded-full font-body font-semibold text-[10px] transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-full font-body font-semibold text-[11px] transition-all cursor-pointer ${
                           unit === "pouch"
-                            ? "bg-[#1E1210] text-white shadow-sm"
+                            ? "bg-white text-[#1E1210] shadow-sm"
                             : "text-[#5C4B44] hover:text-[#1E1210]"
                         }`}
                       >
@@ -167,44 +176,39 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                       <button
                         type="button"
                         onClick={() => setUnit(sku.id, "box")}
-                        className={`px-3 py-1 rounded-full font-body font-semibold text-[10px] transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-full font-body font-semibold text-[11px] transition-all cursor-pointer ${
                           unit === "box"
-                            ? "bg-[#1E1210] text-white shadow-sm"
+                            ? "bg-white text-[#1E1210] shadow-sm"
                             : "text-[#5C4B44] hover:text-[#1E1210]"
                         }`}
                       >
                         Box
                       </button>
                     </div>
-
-                    {/* Price */}
-                    <span className="font-display font-extrabold text-[20px] text-[#1E1210]">
-                      ₹{price}
-                    </span>
-
-                    {/* Glossy Rounded Add Button */}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        addItem({
-                          key: `${sku.id}-${unit}`,
-                          id: sku.id,
-                          name: sku.name,
-                          unit,
-                          unitPrice: price,
-                          image: sku.image,
-                          subtitle:
-                            unit === "box"
-                              ? `Single-flavour box (${sku.pouchesPerBox} pouches)`
-                              : `Single pouch (${sku.weightGrams}g)`,
-                        })
-                      }
-                      aria-label={`Add ${sku.name} ${unit} to cart`}
-                      className="snax-btn w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#2B1A17] to-[#150B09] text-white flex items-center justify-center shrink-0 shadow-md cursor-pointer"
-                    >
-                      <ArrowUpRight className="w-5 h-5 snax-btn-icon-diag" />
-                    </button>
                   </div>
+
+                  {/* Elongated Full-Width Add to Cart Button */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addItem({
+                        key: `${sku.id}-${unit}`,
+                        id: sku.id,
+                        name: sku.name,
+                        unit,
+                        unitPrice: price,
+                        image: sku.image,
+                        subtitle:
+                          unit === "box"
+                            ? `Single-flavour box (${sku.pouchesPerBox} pouches)`
+                            : `Single pouch (${sku.weightGrams}g)`,
+                      })
+                    }
+                    className="snax-btn w-full h-12 rounded-full bg-gradient-to-br from-[#2D1B18] to-[#150B09] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                  >
+                    <span>Add to Cart — ₹{price}</span>
+                    <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />
+                  </button>
                 </div>
               </article>
             );

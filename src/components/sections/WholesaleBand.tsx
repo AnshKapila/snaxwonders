@@ -18,7 +18,7 @@ export function WholesaleBand() {
       className="w-full py-20 lg:py-28 px-4 sm:px-8 lg:px-16"
       style={{
         background:
-          "radial-gradient(circle at 22% 20%, #C7F89B 0%, #82D943 55%, #55B31C 100%)",
+          "radial-gradient(circle at 22% 20%, #FFE4BA 0%, #FFB86C 52%, #E87428 100%)",
       }}
     >
       <div className="max-w-[1312px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -43,7 +43,7 @@ export function WholesaleBand() {
                 key={label}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/80 backdrop-blur-md border border-white/95 shadow-sm font-body font-semibold text-xs text-[#1E1210]"
               >
-                <Icon className="w-4 h-4 text-[#147A3B]" />
+                <Icon className="w-4 h-4 text-[#C84D09]" />
                 {label}
               </span>
             ))}
@@ -87,7 +87,7 @@ export function WholesaleBand() {
                   Sample tasting boxes available for cafes, offices &amp; retailers.
                 </p>
               </div>
-              <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#1A8F47] to-[#0E5A2B] text-[#FFF8F2] font-body font-semibold text-[11px] shadow-sm">
+              <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#2D1B18] to-[#4A2314] text-[#FFF8F2] font-body font-semibold text-[11px] shadow-sm">
                 GST Ready
               </span>
             </div>
