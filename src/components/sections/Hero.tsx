@@ -262,13 +262,13 @@ export function Hero() {
             </p>
 
             <h1 className="font-display font-extrabold text-[40px] sm:text-[52px] xl:text-[64px] leading-[0.98] tracking-[-0.035em] text-[#1E1210]">
-              Desi Grain.
+              देसी Grain.
               <br />
               Global Taste.
             </h1>
 
-            <p className="font-body text-sm sm:text-base text-[#3D2B24] mt-5 max-w-[445px] leading-relaxed">
-              Meet Snaxwonders Jowar Puffs: a familiar Indian grain reimagined into airy, crispy bites with three exciting seasonings. Pick your flavour and bring a little wonder to your everyday snack break.
+            <p className="font-body text-sm sm:text-base text-[#3D2B24] mt-5 max-w-[430px] leading-relaxed">
+              Meet Snaxwonders Jowar Puffs—a familiar Indian grain reimagined into airy, crispy bites in three bold seasonings for your everyday snack break.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 mt-7">
@@ -280,15 +280,11 @@ export function Hero() {
               </a>
               <Link
                 href="/find-us"
-                className="snax-btn inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-full bg-white/85 backdrop-blur-md text-[#1E1210] font-body font-semibold text-sm hover:bg-white"
+                className="snax-btn inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-full border border-[#1E1210]/35 bg-transparent text-[#1E1210] font-body font-semibold text-sm hover:bg-[#1E1210]/8"
               >
                 <span>Find Snaxwonders</span>
               </Link>
             </div>
-
-            <p className="font-body font-semibold text-xs text-[#3D2B24]/85 mt-6 tracking-wide">
-              Made with Jowar &nbsp;•&nbsp; 3 Distinct Flavours &nbsp;•&nbsp; 20 g | ₹15 MRP at launch
-            </p>
           </div>
 
           {/* Bottom-Left Scroll Progress Indicator */}

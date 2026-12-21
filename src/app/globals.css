@@ -15,7 +15,7 @@
   --color-flavour-cheese: #ff7a21;
   --color-flavour-oats: #7e2257;
 
-  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-devanagari), system-ui, sans-serif;
   --font-body: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
@@ -47,7 +47,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-family: var(--font-bricolage), var(--font-devanagari), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 

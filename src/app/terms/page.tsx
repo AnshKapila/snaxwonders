@@ -41,7 +41,7 @@ export default function TermsPage() {
             <section className="space-y-2">
               <h2 className="font-display font-bold text-xl text-[#1E1210]">2. Product Information &amp; Packaging</h2>
               <p>
-                Product descriptions and launch MRP (20 g · ₹15 MRP) are provided for reference. Always refer to the physical product packaging for verified ingredients, allergen declarations, nutritional information, FSSAI licence number, batch code, manufacturing date, and applicable MRP.
+                Product descriptions and launch pricing (20 g · ₹15) are provided for reference. Always refer to the physical product packaging for verified ingredients, allergen declarations, nutritional information, FSSAI licence number, batch code, and manufacturing date.
               </p>
             </section>
 

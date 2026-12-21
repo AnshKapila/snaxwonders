@@ -38,7 +38,7 @@ const STORY_SLIDES = [
     copy: "To build a loved Indian millet-led snack brand, expanding from East Delhi through trusted retail and distribution partnerships and developing new ways to bring familiar grains into modern snacking.",
     image: "/images/editorial/founders-kitchen.jpg",
     imageAlt: "Golden countryside farm horizon",
-    footerLeft: "Desi Grain. Global Taste.",
+    footerLeft: "देसी Grain. Global Taste.",
     footerRight: "Discover Our Story",
     bg: "linear-gradient(155deg, #2D1B18 0%, #4A2314 100%)",
     dark: true,

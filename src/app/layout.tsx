@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Poppins } from "next/font/google";
+import { Bricolage_Grotesque, Noto_Sans_Devanagari, Poppins } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CartProvider } from "@/components/CartContext";
@@ -11,8 +11,15 @@ const bricolageGrotesque = Bricolage_Grotesque({
   display: "swap",
 });
 
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["600", "700", "800"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
 const poppins = Poppins({
-  subsets: ["latin"],
+  subsets: ["latin", "devanagari"],
   weight: ["400", "500", "600"],
   variable: "--font-poppins",
   display: "swap",
@@ -21,7 +28,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Snaxwonders Jowar Puffs | Desi Grain. Global Taste.",
   description:
-    "Discover airy, crispy Snaxwonders Jowar Puffs in three exciting flavours. Explore our 20 g launch range (₹15 MRP) and find out where to enquire.",
+    "Discover airy, crispy Snaxwonders Jowar Puffs in three exciting flavours. Explore our 20 g launch range (₹15) and find out where to enquire.",
   openGraph: {
     title: "Snaxwonders Jowar Puffs | Desi Grain. Global Taste.",
     description:
@@ -36,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolageGrotesque.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${bricolageGrotesque.variable} ${notoDevanagari.variable} ${poppins.variable}`}>
       <body className="bg-[#FFF4EA] text-[#1E1210] font-body antialiased">
         <SmoothScrollProvider>
           <CartProvider>{children}</CartProvider>

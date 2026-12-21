@@ -84,7 +84,7 @@ export const PRODUCTS: ProductSku[] = [
       overlayBg: "rgba(130, 217, 67, 0.78)",
     },
     nutrition: {
-      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15 MRP"],
+      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15"],
       packNote:
         "For verified ingredients, allergen information, nutrition values, storage instructions and best-before details, please refer to the approved label on your chosen pack.",
       ingredientsNote:
@@ -132,7 +132,7 @@ export const PRODUCTS: ProductSku[] = [
       overlayBg: "rgba(255, 122, 33, 0.78)",
     },
     nutrition: {
-      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15 MRP"],
+      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15"],
       packNote:
         "For verified ingredients, allergen information, nutrition values, storage instructions and best-before details, please refer to the approved label on your chosen pack.",
       ingredientsNote:
@@ -180,7 +180,7 @@ export const PRODUCTS: ProductSku[] = [
       overlayBg: "rgba(217, 30, 42, 0.78)",
     },
     nutrition: {
-      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15 MRP"],
+      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15"],
       packNote:
         "For verified ingredients, allergen information, nutrition values, storage instructions and best-before details, please refer to the approved label on your chosen pack.",
       ingredientsNote:
@@ -340,7 +340,7 @@ export const HOME_FAQS = [
   },
   {
     q: "What is the pack size and price?",
-    a: "Our launch pack is 20 g, with an MRP of ₹15. Please check the pack for the applicable MRP.",
+    a: "Our launch pack is 20 g at ₹15. Please check the pack for full pack details.",
   },
   {
     q: "Are they ready to eat?",

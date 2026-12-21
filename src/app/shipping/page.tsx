@@ -35,7 +35,7 @@ export default function ShippingPolicyPage() {
             <section className="space-y-2">
               <h2 className="font-display font-bold text-xl text-[#1E1210]">1. Launch Availability</h2>
               <p>
-                Snaxwonders Jowar Puffs (20 g launch pack · ₹15 MRP) are launching first across East Delhi, India. Customers can check local availability or request packs via our{" "}
+                Snaxwonders Jowar Puffs (20 g launch pack · ₹15) are launching first across East Delhi, India. Customers can check local availability or request packs via our{" "}
                 <Link href="/find-us" className="text-[#1E1210] underline underline-offset-4">
                   Find Snaxwonders
                 </Link>{" "}

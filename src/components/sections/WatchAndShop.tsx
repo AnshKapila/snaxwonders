@@ -86,7 +86,7 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
             </h2>
           </div>
           <p className="font-body text-base text-[#5C4B44] max-w-[440px] leading-relaxed">
-            From creamy and familiar to cheesy and herby or bright and tangy—there&apos;s a 20 g · ₹15 MRP Snaxwonders flavour for your mood.
+            From creamy and familiar to cheesy and herby or bright and tangy—there&apos;s a 20 g · ₹15 Snaxwonders flavour for your mood.
           </p>
         </div>
 

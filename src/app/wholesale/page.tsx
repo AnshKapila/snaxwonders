@@ -62,7 +62,7 @@ export default function WholesalePage() {
                 </div>
                 <div className="rounded-2xl bg-white/85 p-3.5">
                   <p className="font-display font-extrabold text-2xl text-[#1E1210]">₹15</p>
-                  <p className="font-body text-xs text-[#5C4B44]">Launch MRP</p>
+                  <p className="font-body text-xs text-[#5C4B44]">Launch Pack</p>
                 </div>
               </div>
 
@@ -147,7 +147,7 @@ export default function WholesalePage() {
                     <div>
                       <p className="font-display font-bold text-sm leading-tight">{p.name}</p>
                       <p className="font-body text-xs text-[#5C4B44]">
-                        {p.weightGrams} g launch pack · ₹{p.pouchPrice} MRP
+                        {p.weightGrams} g launch pack · ₹{p.pouchPrice}
                       </p>
                     </div>
                   </div>

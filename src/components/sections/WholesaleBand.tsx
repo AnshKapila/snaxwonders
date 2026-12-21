@@ -31,7 +31,7 @@ export function WholesaleBand() {
           </h2>
 
           <p className="font-body text-base text-[#1E1210]/85 leading-relaxed max-w-xl">
-            We welcome neighbourhood retailers, wholesalers and distributors who want to bring Snaxwonders to more snack shelves. Starting in East Delhi, connect with us to explore a partnership around our 3 flavours and accessible 20 g · ₹15 MRP launch pack.
+            We welcome neighbourhood retailers, wholesalers and distributors who want to bring Snaxwonders to more snack shelves. Starting in East Delhi, connect with us to explore a partnership around our 3 flavours and accessible 20 g · ₹15 launch pack.
           </p>
 
           <div className="flex flex-wrap gap-2.5 pt-1">
@@ -75,7 +75,7 @@ export function WholesaleBand() {
             <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 backdrop-blur-md p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-display font-extrabold text-base text-[#1E1210]">
-                  3 Flavours · 20 g Launch Pack · ₹15 MRP
+                  3 Flavours · 20 g Launch Pack · ₹15
                 </p>
                 <p className="font-body text-xs text-[#5C4B44]">
                   Initial launch market: East Delhi, India.

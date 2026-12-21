@@ -8,7 +8,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 export const metadata: Metadata = {
   title: "Snaxwonders FAQs | Good Questions. Clear Answers.",
   description:
-    "Find answers about Snaxwonders Jowar Puffs flavours, 20 g launch pack, ₹15 MRP, East Delhi availability, and retail partnerships.",
+    "Find answers about Snaxwonders Jowar Puffs flavours, 20 g launch pack, ₹15 price, East Delhi availability, and retail partnerships.",
 };
 
 export default function FaqPage() {

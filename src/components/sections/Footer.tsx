@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           <div className="lg:col-span-4 space-y-2.5">
             <p className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#FFB86C]">
-              DESI GRAIN. GLOBAL TASTE.
+              देसी GRAIN. GLOBAL TASTE.
             </p>
             <p className="font-display font-extrabold text-[30px] sm:text-[32px] leading-[1.06] tracking-[-0.025em] text-[#FFF8F2] max-w-[340px]">
               Wonder in

@@ -35,7 +35,7 @@ export function NutritionModal({ product, onClose }: NutritionModalProps) {
               {product.name}
             </h3>
             <p className="text-xs text-[#5C4B44] mt-0.5">
-              {product.subtitle} · {product.weightGrams} g launch pack · ₹{product.pouchPrice} MRP
+              {product.subtitle} · {product.weightGrams} g launch pack · ₹{product.pouchPrice}
             </p>
           </div>
           <button
