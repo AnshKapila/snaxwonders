@@ -6,28 +6,12 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ShieldCheck } from "lucide-react";
 import { CRAFT_STEPS } from "@/data/products";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const OPA_RULES = [
-  {
-    title: "Real whole grain, never fillers",
-    copy: "Start with clean whole jowar inspired by international countryside farm standards—never refined shortcuts disguised under loud flavours.",
-  },
-  {
-    title: "Bake for a light puff",
-    copy: "Gentle oven baking delivers big crunch and bold flavour without the heavy oil aftertaste of fried snacks.",
-  },
-  {
-    title: "Print the truth up front",
-    copy: "Every ingredient, allergen, and FSSAI certification stays readable in plain English.",
-  },
-];
 
 const STEP_GRADIENTS = [
   "linear-gradient(140deg, #FFF5E8 0%, #FFE2C4 100%)",
@@ -47,9 +31,9 @@ export default function OurStoryPage() {
         ScrollTrigger.create({
           trigger: cubeSectionRef.current,
           start: "top top",
-          end: "+=280%",
+          end: "+=240%",
           pin: true,
-          scrub: 0.4,
+          scrub: true,
           onUpdate: (self) => {
             const idx = Math.min(CRAFT_STEPS.length - 1, Math.floor(self.progress * CRAFT_STEPS.length));
             setActiveStep((prev) => (prev !== idx ? idx : prev));
@@ -64,7 +48,7 @@ export default function OurStoryPage() {
     <div className="min-h-screen flex flex-col bg-[#FFF4EA] text-[#1E1210]">
       <Navbar />
       <main className="flex-1">
-        {/* Story Hero (Outline-Free v3.0, International Farm Ethos + Founders) */}
+        {/* Story Hero — Content Master v2.0 Page 03 (Opa Axel Legacy) */}
         <section
           className="w-full pt-12 pb-16 px-4 sm:px-8 lg:px-16"
           style={{
@@ -74,21 +58,24 @@ export default function OurStoryPage() {
         >
           <div className="max-w-[1312px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-md shadow-sm font-body font-semibold text-xs uppercase tracking-wider text-[#9A3A08]">
-                Founded by Shiva Pawar &amp; Shama Pawar · International Farm Ethos
-              </span>
-              <h1 className="font-display font-extrabold text-[46px] sm:text-[66px] leading-[0.95] tracking-[-0.04em]">
-                The Opa story behind every pouch.
+              <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
+                A Family Legacy · A Fresh Beginning
+              </p>
+              <h1 className="font-display font-extrabold text-[42px] sm:text-[54px] xl:text-[64px] leading-[0.96] tracking-[-0.04em]">
+                A familiar grain, a whole new possibility.
               </h1>
               <p className="font-body text-base text-[#5C4B44] leading-relaxed max-w-xl">
-                Founded and owned by Shiva Pawar and Shama Pawar under Opa A.H Food &amp; Beverage Pvt. Ltd., Snaxwonders began with a lesson from a grandfather figure (“Opa”) in Germany: respect everyday farm-to-table food, and it elevates your quality of life. That international countryside ethos guides every oven-baked Jowar Puff we make—light puff, big crunch, bold flavour.
+                Snaxwonders began with a simple question at Opa A.H. Food &amp; Beverage Pvt. Ltd.: what would make someone reach for jowar when they felt like opening a packet of chips? For founders <strong>Shiva Pawar and Shama Pawar</strong>, the answer began with taste. The snack had to be airy, crisp, easy to enjoy and worth coming back for.
+              </p>
+              <p className="font-body text-base text-[#5C4B44] leading-relaxed max-w-xl">
+                Our company name carries a personal meaning. The initials <strong>A.H.</strong> honour <strong>Axel Haensel</strong>, remembered by the family as <strong>Opa Axel</strong>. Snaxwonders is a way to carry that family inspiration forward while building a snack brand with an identity of its own—starting from our initial market in East Delhi.
               </p>
             </div>
             <div className="lg:col-span-6">
               <div className="relative h-[380px] sm:h-[460px] rounded-[32px] overflow-hidden shadow-[0_28px_60px_-20px_rgba(90,48,29,0.28)]">
                 <Image
                   src="/images/editorial/founders-kitchen.jpg"
-                  alt="Golden international countryside grain farm inspiring Shiva and Shama Pawar"
+                  alt="Golden international countryside grain fields inspiring Opa A.H. Food & Beverage"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 48vw"
@@ -99,7 +86,7 @@ export default function OurStoryPage() {
           </div>
         </section>
 
-        {/* Opa's Rules (Color-Separated Soft Tonal Cards, Zero Black Strokes) */}
+        {/* Meet Our Founders + Mission & Vision + Values (PDF Page 03) */}
         <section
           className="w-full py-16 lg:py-24 px-4 sm:px-8 lg:px-16"
           style={{
@@ -107,20 +94,66 @@ export default function OurStoryPage() {
           }}
         >
           <div className="max-w-[1312px] mx-auto space-y-10">
-            <h2 className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.035em]">
-              Opa&apos;s Rules.
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {OPA_RULES.map((rule, i) => (
-                <div
-                  key={rule.title}
-                  className="rounded-[28px] bg-white shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] p-8 space-y-3"
-                >
-                  <span className="font-display font-extrabold text-3xl text-[#C84D09]">0{i + 1}</span>
-                  <h3 className="font-display font-bold text-2xl">{rule.title}</h3>
-                  <p className="font-body text-sm text-[#5C4B44] leading-relaxed">{rule.copy}</p>
-                </div>
-              ))}
+            <div className="rounded-[28px] bg-white p-7 sm:p-10 shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] space-y-3">
+              <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
+                Meet Our Founders
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1E1210]">
+                Shiva Pawar &amp; Shama Pawar
+              </h2>
+              <p className="font-body text-sm sm:text-base text-[#5C4B44] max-w-2xl leading-relaxed">
+                Founders and Directors, Opa A.H. Food &amp; Beverage Pvt. Ltd. Together, Shiva and Shama share an ambition to make familiar Indian grains appealing in fresh, flavourful snack formats.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="rounded-[28px] bg-white p-8 shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] space-y-3">
+                <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
+                  Our Mission
+                </p>
+                <h3 className="font-display font-extrabold text-3xl text-[#1E1210]">
+                  Everyday snacking, reimagined.
+                </h3>
+                <p className="font-body text-sm sm:text-base text-[#5C4B44] leading-relaxed">
+                  To transform familiar Indian grains into delicious, accessible snacks through distinct flavours, enjoyable textures and convenient formats.
+                </p>
+              </div>
+
+              <div className="rounded-[28px] bg-[#FFF2E6] p-8 space-y-3">
+                <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
+                  Our Vision
+                </p>
+                <h3 className="font-display font-extrabold text-3xl text-[#1E1210]">
+                  Indian grains. Wider possibilities.
+                </h3>
+                <p className="font-body text-sm sm:text-base text-[#5C4B44] leading-relaxed">
+                  To build a loved Indian millet-led snack brand, expanding through trusted partnerships and developing new ways to bring familiar grains into modern snacking.
+                </p>
+              </div>
+            </div>
+
+            {/* Our Values */}
+            <div
+              className="rounded-[28px] p-8 sm:p-10 text-[#FFF8F2] flex flex-col md:flex-row md:items-center justify-between gap-6"
+              style={{ background: "linear-gradient(135deg, #2D1B18 0%, #173B2D 100%)" }}
+            >
+              <div className="space-y-2">
+                <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#FFB86C]">
+                  Our Values
+                </p>
+                <h3 className="font-display font-extrabold text-3xl sm:text-4xl">
+                  Taste. Roots. Accessibility.
+                </h3>
+                <p className="font-body text-sm sm:text-base text-[#FFF8F2]/85 max-w-xl">
+                  Start with taste, respect the grain that inspires us, and make the snack easy to discover and enjoy.
+                </p>
+              </div>
+              <Link
+                href="/shop"
+                className="snax-btn px-7 py-3.5 rounded-full bg-white text-[#1E1210] font-body font-semibold text-sm shrink-0"
+              >
+                Explore Our Jowar Puffs
+              </Link>
             </div>
           </div>
         </section>
@@ -145,7 +178,6 @@ export default function OurStoryPage() {
                 </h2>
               </div>
 
-              {/* Clean Progress Indicators (Clickable Fallback for Mobile / Quick Jump) */}
               <div className="flex items-center gap-2">
                 {CRAFT_STEPS.map((s, idx) => (
                   <button
@@ -163,7 +195,6 @@ export default function OurStoryPage() {
               </div>
             </div>
 
-            {/* 3D Perspective Cube-Flip Stage */}
             <div
               className="relative w-full h-[500px] sm:h-[460px] lg:h-[440px]"
               style={{ perspective: "1400px" }}
@@ -190,7 +221,7 @@ export default function OurStoryPage() {
                     }}
                   >
                     <div className="lg:col-span-6 space-y-4">
-                      <span className="inline-block px-3.5 py-1 rounded-full bg-white/80 font-body font-semibold text-[11px] uppercase tracking-[0.12em] text-[#9A3A08]">
+                      <span className="inline-block px-3.5 py-1 rounded-full bg-white/85 font-body font-semibold text-[11px] uppercase tracking-[0.12em] text-[#9A3A08]">
                         {step.num} · {step.tag}
                       </span>
                       <h3 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.02] tracking-[-0.03em] text-[#1E1210]">
@@ -214,39 +245,6 @@ export default function OurStoryPage() {
                   </article>
                 );
               })}
-            </div>
-          </div>
-        </section>
-
-        {/* Compliance & CTAs (Warm Espresso-Terracotta Gradient, Non-Green Primary) */}
-        <section
-          className="w-full text-[#FFF8F2] py-16 px-4 sm:px-8 lg:px-16"
-          style={{
-            background: "linear-gradient(135deg, #2D1B18 0%, #160C0A 60%, #4A2314 100%)",
-          }}
-        >
-          <div className="max-w-[1312px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <div className="inline-flex items-center gap-2 text-[#FFB86C] text-xs font-body font-semibold uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" /> FSSAI Certified · Opa A.H Food &amp; Beverage Pvt. Ltd.
-              </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl">
-                Ready to taste the baked crunch?
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/shop"
-                className="snax-btn px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF9A3C] to-[#FF7A21] text-[#1E1210] font-body font-semibold text-sm shadow-lg"
-              >
-                Shop All Flavours →
-              </Link>
-              <Link
-                href="/wholesale"
-                className="snax-btn px-7 py-3.5 rounded-full bg-white/12 backdrop-blur-md text-[#FFF8F2] font-body font-semibold text-sm hover:bg-white hover:text-[#1E1210]"
-              >
-                Wholesale &amp; B2B
-              </Link>
             </div>
           </div>
         </section>

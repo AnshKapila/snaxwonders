@@ -81,12 +81,12 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-[#1E1210]/10">
           <div>
-            <h2 className="font-display font-extrabold text-[44px] sm:text-[58px] lg:text-[70px] leading-[0.98] tracking-[-0.04em] text-[#1E1210]">
-              Watch &amp; Shop.
+            <h2 className="font-display font-extrabold text-[40px] sm:text-[54px] lg:text-[64px] leading-[0.98] tracking-[-0.04em] text-[#1E1210]">
+              Three flavours. Find your kind of crunch.
             </h2>
           </div>
           <p className="font-body text-base text-[#5C4B44] max-w-[440px] leading-relaxed">
-            Three bold oven-baked Jowar Puff flavours. Light puff, big crunch—pick a pouch to try, or stock up by the box.
+            From creamy and familiar to cheesy and herby or bright and tangy—there&apos;s a 20 g · ₹15 MRP Snaxwonders flavour for your mood.
           </p>
         </div>
 

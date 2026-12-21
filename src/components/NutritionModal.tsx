@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { X, ShieldCheck, Flame, Wheat, Sparkles, Heart } from "lucide-react";
+import { X, ShieldCheck, Flame, Wheat, Sparkles, Tag } from "lucide-react";
 import { ProductSku } from "@/data/products";
 
 interface NutritionModalProps {
@@ -9,7 +9,7 @@ interface NutritionModalProps {
   onClose: () => void;
 }
 
-const PILLAR_ICONS = [Flame, Wheat, Sparkles, Heart];
+const PILLAR_ICONS = [Wheat, Flame, Sparkles, Tag];
 
 export function NutritionModal({ product, onClose }: NutritionModalProps) {
   if (!product) return null;
@@ -19,23 +19,23 @@ export function NutritionModal({ product, onClose }: NutritionModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1210]/55 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={`${product.name} Nutrition and FSSAI details`}
+      aria-label={`${product.name} Pack Information`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg rounded-[28px] bg-[#FFF8F2] p-6 sm:p-7 space-y-6 shadow-2xl">
+      <div className="w-full max-w-lg rounded-[28px] bg-[#FFF8F2] p-6 sm:p-7 space-y-5 shadow-2xl">
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-body font-semibold uppercase tracking-[0.14em] text-[#C84D09]">
-              What&apos;s Inside · FSSAI Transparent
+              Know What&apos;s In Your Pack
             </p>
             <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#1E1210] mt-0.5">
               {product.name}
             </h3>
             <p className="text-xs text-[#5C4B44] mt-0.5">
-              {product.line} · Net Wt. {product.weightGrams}g
+              {product.subtitle} · {product.weightGrams} g launch pack · ₹{product.pouchPrice} MRP
             </p>
           </div>
           <button
@@ -48,8 +48,8 @@ export function NutritionModal({ product, onClose }: NutritionModalProps) {
           </button>
         </div>
 
-        {/* 4 Nutrition Pointers Horizontally — 1 Icon + 1 Text Each, NO Boxes */}
-        <div className="grid grid-cols-4 gap-2 py-2 border-y border-[#1E1210]/10">
+        {/* 4 Pack Highlights Horizontally — 1 Icon + 1 Text Each, NO Boxes */}
+        <div className="grid grid-cols-4 gap-2 py-2.5 border-y border-[#1E1210]/10">
           {product.nutrition.pillars.slice(0, 4).map((pillar, i) => {
             const Icon = PILLAR_ICONS[i % PILLAR_ICONS.length];
             return (
@@ -69,7 +69,7 @@ export function NutritionModal({ product, onClose }: NutritionModalProps) {
             Ingredients
           </p>
           <p className="font-body text-xs sm:text-sm text-[#1E1210] leading-relaxed">
-            {product.nutrition.ingredients}
+            {product.nutrition.ingredientsNote}
           </p>
         </div>
 
@@ -79,16 +79,14 @@ export function NutritionModal({ product, onClose }: NutritionModalProps) {
             Allergens &amp; Storage
           </p>
           <p className="font-body text-xs sm:text-sm text-[#5C4B44] leading-relaxed">
-            {product.nutrition.allergens} {product.nutrition.shelfLife}
+            {product.nutrition.allergensNote}
           </p>
         </div>
 
-        {/* Clean FSSAI Note (No Red Button) */}
+        {/* Compliant Label Guidance */}
         <div className="flex items-center gap-2.5 text-xs text-[#5C4B44] font-medium bg-white rounded-xl px-4 py-3">
           <ShieldCheck className="w-4 h-4 text-[#C84D09] shrink-0" />
-          <span>
-            100% Vegetarian · Exact FSSAI licence, nutrition per 100g &amp; Legal Metrology printed on every pack.
-          </span>
+          <span>{product.nutrition.packNote}</span>
         </div>
       </div>
     </div>

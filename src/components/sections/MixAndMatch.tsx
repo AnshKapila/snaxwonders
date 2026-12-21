@@ -104,7 +104,7 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
                 <span className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#5C4B44]">
                   CHOOSE WHOLE BOXES
                 </span>
-                <span className="font-display font-extrabold text-[14px]">₹129 / BOX</span>
+                <span className="font-display font-extrabold text-[14px]">₹150 / 10-PACK BOX</span>
               </div>
 
               <div className="divide-y divide-[#1E1210]/10">

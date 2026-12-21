@@ -9,9 +9,10 @@ import { useCart } from "@/components/CartContext";
 
 const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
-  { label: "Subscribe", href: "/subscribe" },
+  { label: "Why Jowar", href: "/why-jowar" },
   { label: "Our Story", href: "/our-story" },
-  { label: "Wholesale", href: "/wholesale" },
+  { label: "Partner With Us", href: "/wholesale" },
+  { label: "Find Us", href: "/find-us" },
 ];
 
 export function Navbar() {

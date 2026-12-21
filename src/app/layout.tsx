@@ -19,13 +19,13 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Snaxwonders — Baked Jowar Puffs | Light Puff, Big Crunch, Bold Flavour",
+  title: "Snaxwonders Jowar Puffs | Desi Grain. Global Taste.",
   description:
-    "Healthy baked Jowar Puffs — Light Puff, Big Crunch, Bold Flavour. Cream & Onion, Tomato & Oregano, and Cheese & Herbs by Shiva & Shama Pawar (Opa A.H Food & Beverage).",
+    "Discover airy, crispy Snaxwonders Jowar Puffs in three exciting flavours. Explore our 20 g launch range (₹15 MRP) and find out where to enquire.",
   openGraph: {
-    title: "Snaxwonders — Baked Jowar Puffs | Eat Healthy & Stay Healthy",
+    title: "Snaxwonders Jowar Puffs | Desi Grain. Global Taste.",
     description:
-      "Baked, never fried whole-grain Jowar Puffs with bold flavour. Shop single pouches, Mix & Match whole boxes, or subscribe monthly.",
+      "Wonder in every crunch. Oven-baked Jowar Puffs in Cream & Onion, Cheese & Herbs, and Tomato & Oregano.",
     type: "website",
   },
 };
