@@ -1,12 +1,15 @@
 import React from "react";
 import Link from "next/link";
-import { WHY_JOWAR_BENEFITS, FORMAT_COMPARISON } from "@/data/products";
+import { Wheat, Flame, Sparkles } from "lucide-react";
+import { WHY_JOWAR_BENEFITS } from "@/data/products";
+
+const BENEFIT_ICONS = [Wheat, Flame, Sparkles];
 
 export function WhyJowarBand() {
   return (
     <section
       id="why-jowar"
-      className="w-full py-20 lg:py-28 px-4 sm:px-8 lg:px-16"
+      className="w-full py-20 lg:py-24 px-4 sm:px-8 lg:px-16"
       style={{
         background:
           "radial-gradient(circle at 18% 20%, rgba(255, 214, 170, 0.4), transparent 48%), linear-gradient(180deg, #FFF8F2 0%, #FFEBD9 100%)",
@@ -35,44 +38,24 @@ export function WhyJowarBand() {
           </div>
         </div>
 
-        {/* 6 Clean Benefit Tiles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {WHY_JOWAR_BENEFITS.map((b) => (
-            <div
-              key={b.title}
-              className="rounded-[24px] bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)] space-y-2"
-            >
-              <h3 className="font-display font-bold text-xl text-[#1E1210]">{b.title}</h3>
-              <p className="font-body text-sm text-[#5C4B44] leading-relaxed">{b.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* What Makes Snaxwonders Different? Format Comparison */}
-        <div className="rounded-[28px] bg-white shadow-[0_20px_48px_-18px_rgba(90,48,29,0.14)] overflow-hidden">
-          <div
-            className="grid grid-cols-12 px-6 py-4 text-[#FFF8F2] font-display font-bold text-sm"
-            style={{ background: "linear-gradient(135deg, #2D1B18 0%, #4A2314 100%)" }}
-          >
-            <div className="col-span-4">If you enjoy…</div>
-            <div className="col-span-8">Discover Snaxwonders for…</div>
-          </div>
-          {FORMAT_COMPARISON.map((row, idx) => (
-            <div
-              key={row.ifYouEnjoy}
-              className={`grid grid-cols-12 px-6 py-4 text-sm gap-4 ${
-                idx % 2 === 1 ? "bg-[#FFF9F4]" : "bg-white"
-              }`}
-            >
-              <div className="col-span-4 font-display font-bold text-[#1E1210]">
-                {row.ifYouEnjoy}
+        {/* 3 Clean Icon + Title Pointers Only (No descriptions, No MRP) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {WHY_JOWAR_BENEFITS.map((b, idx) => {
+            const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
+            return (
+              <div
+                key={b.title}
+                className="rounded-[26px] bg-white/95 p-7 sm:p-8 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)] flex items-center gap-4"
+              >
+                <span className="w-12 h-12 rounded-2xl bg-[#FFF2E6] flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6 text-[#C84D09]" strokeWidth={1.9} />
+                </span>
+                <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#1E1210] tracking-[-0.02em]">
+                  {b.title}
+                </h3>
               </div>
-              <div className="col-span-8 font-body text-[#5C4B44]">{row.discover}</div>
-            </div>
-          ))}
-          <div className="px-6 py-3 bg-[#FFF4EA] text-xs font-body text-[#5C4B44]">
-            The comparison describes format, grain and flavour, not nutritional superiority.
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

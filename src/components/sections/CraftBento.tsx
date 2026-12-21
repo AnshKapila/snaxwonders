@@ -49,31 +49,31 @@ export function CraftBento() {
     <section
       ref={sectionRef}
       id="craft"
-      className="relative w-full min-h-[680px] lg:h-screen bg-[#190F0D] text-[#FFF8F2] overflow-hidden flex flex-col justify-between py-14 lg:py-16"
+      className="relative w-full min-h-[620px] lg:h-[100svh] bg-[#190F0D] text-[#FFF8F2] overflow-hidden flex flex-col justify-between pt-20 lg:pt-20 pb-8 lg:pb-10"
     >
       {/* Subtle Ambient Warm Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/3 w-[560px] h-[560px] rounded-full opacity-25 blur-3xl"
+        className="pointer-events-none absolute -top-32 left-1/3 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl"
         style={{
           background: "radial-gradient(circle, #FF9436 0%, transparent 70%)",
         }}
       />
 
-      {/* Top Editorial Header */}
-      <div className="relative z-10 max-w-[1312px] w-full mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      {/* Top Editorial Header (Compact so bottom never clips on 768px–900px screens) */}
+      <div className="relative z-10 max-w-[1312px] w-full mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
         <div className="max-w-2xl">
-          <h2 className="font-display font-extrabold text-[40px] sm:text-[54px] lg:text-[64px] leading-[0.96] tracking-[-0.04em] text-[#FFF8F2]">
+          <h2 className="font-display font-extrabold text-[34px] sm:text-[46px] lg:text-[54px] leading-[0.98] tracking-[-0.04em] text-[#FFF8F2]">
             From farm grain to baked crunch.
           </h2>
         </div>
-        <p className="font-body text-sm sm:text-base text-[#FFF8F2]/75 max-w-md leading-relaxed">
+        <p className="font-body text-xs sm:text-sm text-[#FFF8F2]/75 max-w-md leading-relaxed">
           Inspired by international countryside farm traditions—scroll to see how whole jowar is gently oven-baked into a light puff with bold flavour.
         </p>
       </div>
 
-      {/* Horizontal Image-Led Track (Vertical Scroll Moves Rightwards on Desktop; Swipeable on Mobile) */}
-      <div className="relative z-10 w-full my-auto py-8 overflow-x-auto lg:overflow-visible no-scrollbar">
+      {/* Horizontal Image-Led Track (Height clamped to 54vh on desktop so nothing ever cuts off) */}
+      <div className="relative z-10 w-full my-auto py-4 overflow-x-auto lg:overflow-visible no-scrollbar">
         <div
           ref={trackRef}
           className="flex gap-6 px-4 sm:px-8 lg:px-16 w-max items-stretch will-change-transform"
@@ -81,14 +81,14 @@ export function CraftBento() {
           {CRAFT_STEPS.map((step) => (
             <article
               key={step.tag}
-              className="group relative w-[86vw] sm:w-[560px] lg:w-[760px] h-[390px] sm:h-[430px] lg:h-[460px] rounded-[34px] overflow-hidden shrink-0 flex flex-col sm:flex-row items-center justify-between gap-6 p-7 sm:p-10 border border-white/15 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)]"
+              className="group relative w-[86vw] sm:w-[560px] lg:w-[740px] h-[340px] sm:h-[380px] lg:h-[min(410px,54vh)] rounded-[30px] overflow-hidden shrink-0 flex flex-col sm:flex-row items-center justify-between gap-6 p-6 sm:p-9 border border-white/15 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.65)]"
             >
               {/* Full-Bleed Atmospheric Background Photo */}
               <Image
                 src={step.image}
                 alt={step.title}
                 fill
-                sizes="(max-width: 768px) 90vw, 760px"
+                sizes="(max-width: 768px) 90vw, 740px"
                 className="object-cover scale-105 transition-transform duration-700 group-hover:scale-110"
               />
               {/* Warm Cinematic Vignette */}
@@ -101,25 +101,25 @@ export function CraftBento() {
               />
 
               {/* Left Copy Overlay */}
-              <div className="relative z-10 max-w-[380px] space-y-4">
-                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#82D943]/20 border border-[#82D943]/55 backdrop-blur-md text-[#C2FA96] font-body font-semibold text-[11px] uppercase tracking-[0.12em]">
+              <div className="relative z-10 max-w-[380px] space-y-3">
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-[#FFD8A8] font-body font-semibold text-[11px] uppercase tracking-[0.12em]">
                   {step.tag}
                 </span>
-                <h3 className="font-display font-extrabold text-[28px] sm:text-[36px] leading-[1.04] tracking-[-0.03em] text-[#FFF8F2]">
+                <h3 className="font-display font-extrabold text-[24px] sm:text-[32px] leading-[1.06] tracking-[-0.03em] text-[#FFF8F2]">
                   {step.title}
                 </h3>
-                <p className="font-body text-sm sm:text-[15px] leading-relaxed text-[#FFF8F2]/85">
+                <p className="font-body text-xs sm:text-sm leading-relaxed text-[#FFF8F2]/85">
                   {step.desc}
                 </p>
               </div>
 
               {/* Right Circular Focal Photo Medallion */}
-              <div className="relative z-10 hidden sm:block w-[200px] lg:w-[236px] h-[200px] lg:h-[236px] rounded-full overflow-hidden shrink-0 border-[3px] border-white/80 shadow-[0_24px_52px_rgba(0,0,0,0.5),0_0_36px_rgba(130,217,67,0.22)] transition-transform duration-500 group-hover:scale-105 group-hover:rotate-2">
+              <div className="relative z-10 hidden sm:block w-[180px] lg:w-[210px] h-[180px] lg:h-[210px] rounded-full overflow-hidden shrink-0 border-[3px] border-white/80 shadow-[0_20px_44px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:scale-105 group-hover:rotate-2">
                 <Image
                   src={step.image}
                   alt={`${step.tag} close-up`}
                   fill
-                  sizes="240px"
+                  sizes="220px"
                   className="object-cover"
                 />
               </div>
@@ -136,8 +136,7 @@ export function CraftBento() {
             className="h-full w-full origin-left rounded-full"
             style={{
               transform: "scaleX(0.22)",
-              background: "linear-gradient(90deg, #82D943 0%, #FFD26A 100%)",
-              boxShadow: "0 0 12px rgba(130, 217, 67, 0.7)",
+              background: "linear-gradient(90deg, #FFB86C 0%, #FFE4BA 100%)",
             }}
           />
         </div>

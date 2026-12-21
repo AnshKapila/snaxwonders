@@ -202,44 +202,26 @@ export const FIXED_COMBO = {
 };
 
 export const WHY_JOWAR_BENEFITS = [
-  {
-    title: "Made with Jowar",
-    desc: "A familiar Indian grain reimagined in a fresh, modern snack format.",
-  },
-  {
-    title: "Airy & Crispy",
-    desc: "A light-textured oven-baked puff with a satisfying big crunch.",
-  },
-  {
-    title: "Three Distinct Flavours",
-    desc: "Creamy, cheesy or tangy: pick the seasoning that fits your mood.",
-  },
-  {
-    title: "Ready to Enjoy",
-    desc: "Open a pack for an afternoon break, desk break or travel snack.",
-  },
-  {
-    title: "20 g Launch Pack",
-    desc: "Compact, fresh-sealed and convenient to carry anywhere.",
-  },
-  {
-    title: "₹15 Launch MRP",
-    desc: "An accessible entry price for discovering your favourite flavour.",
-  },
+  { title: "Made with Jowar" },
+  { title: "Airy & Crispy" },
+  { title: "Goodness in ₹15" },
 ];
 
 export const FORMAT_COMPARISON = [
   {
     ifYouEnjoy: "Potato chips",
     discover: "A jowar-based puff and an airy texture rather than a sliced-chip bite.",
+    image: "/images/editorial/compare-potato-chips.jpg",
   },
   {
     ifYouEnjoy: "Corn puffs",
     discover: "A familiar puff format made with a different grain: jowar.",
+    image: "/images/editorial/compare-corn-puffs.jpg",
   },
   {
     ifYouEnjoy: "Namkeen mixes",
     discover: "A uniform puff format with a distinct seasoning throughout the pack.",
+    image: "/images/editorial/compare-namkeen.jpg",
   },
 ];
 
@@ -297,7 +279,7 @@ export const CRAFT_STEPS = [
     desc: "Jowar (sorghum) has long been part of everyday kitchens. Inspired by international farm standards, we start with clean whole grain for natural crunch.",
     tag: "Whole Jowar",
     accent: "#DCEBD9",
-    image: "/images/editorial/founders-kitchen.jpg",
+    image: "/images/editorial/craft-jowar.jpg",
   },
   {
     num: "02",
@@ -317,11 +299,11 @@ export const CRAFT_STEPS = [
   },
   {
     num: "04",
-    title: "Sealed in 20 g launch packs for ₹15 MRP.",
-    desc: "Compact, accessible 20 g packs sealed fresh and rolling out across East Delhi shelves and partner outlets.",
+    title: "Sealed in 20 g Launch Packs for ₹15.",
+    desc: "Compact, accessible 20 g packs sealed fresh for everyday crunch and rolling out across East Delhi shelves.",
     tag: "East Delhi Launch",
     accent: "#FFE8D6",
-    image: "/images/editorial/wholesale-cafe.jpg",
+    image: "/images/editorial/craft-kids-snacks.jpg",
   },
 ];
 

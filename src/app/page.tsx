@@ -8,6 +8,7 @@ import { ClaimsMarquee } from "@/components/sections/ClaimsMarquee";
 import { FlavourSpotlight } from "@/components/sections/FlavourSpotlight";
 import { WatchAndShop } from "@/components/sections/WatchAndShop";
 import { WhyJowarBand } from "@/components/sections/WhyJowarBand";
+import { CompareSnacksBand } from "@/components/sections/CompareSnacksBand";
 import { CraftBento } from "@/components/sections/CraftBento";
 import { FoundersBento } from "@/components/sections/FoundersBento";
 import { MixAndMatch } from "@/components/sections/MixAndMatch";
@@ -30,6 +31,7 @@ export default function HomePage() {
         <FlavourSpotlight onOpenNutrition={setNutritionProduct} />
         <WatchAndShop onOpenNutrition={setNutritionProduct} />
         <WhyJowarBand />
+        <CompareSnacksBand />
         <CraftBento />
         <FoundersBento />
         <MixAndMatch />
