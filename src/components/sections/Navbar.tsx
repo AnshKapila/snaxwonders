@@ -17,28 +17,62 @@ const NAV_LINKS = [
 export function Navbar() {
   const { totalCount, openCart } = useCart();
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [passedHero, setPassedHero] = useState(!isHome);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30);
+      if (!isHome) {
+        setPassedHero(true);
+        return;
+      }
+      const heroEl = document.getElementById("top");
+      const pinContainer =
+        heroEl?.parentElement?.classList.contains("pin-spacer")
+          ? heroEl.parentElement
+          : heroEl;
+      if (pinContainer) {
+        setPassedHero(pinContainer.getBoundingClientRect().bottom <= 72);
+      } else {
+        setPassedHero(window.scrollY > window.innerHeight * 2);
+      }
+    };
+
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
+
+  const isTransparent = isHome && !passedHero && !mobileOpen;
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      <div className="w-full h-9 bg-[#1E1210] text-[#FFF8F2] flex items-center justify-center px-4">
-        <p className="font-body font-semibold text-xs tracking-[0.25px] text-center">
-          Free delivery above ₹499 &nbsp;·&nbsp; COD available
-        </p>
-      </div>
+      {/* Top Announcement Bar (shown on subpages; omitted on Home so Hero starts flush at y=0) */}
+      {!isHome && (
+        <div className="w-full h-9 bg-[#1E1210] text-[#FFF8F2] flex items-center justify-center px-4">
+          <p className="font-body font-semibold text-xs tracking-[0.25px] text-center">
+            Free delivery above ₹499 &nbsp;·&nbsp; COD available
+          </p>
+        </div>
+      )}
 
-      {/* Regular Top-Attached Sticky Full-Width Navbar */}
+      {/* Top-Attached Full-Width Navbar — Transparent throughout Hero, solid after Hero finishes */}
       <header
-        className={`sticky top-0 z-40 w-full bg-[#FFF8F2]/95 backdrop-blur-md border-b border-[#1E1210]/10 transition-all duration-300 ${
-          scrolled ? "py-2.5" : "py-3.5"
+        className={`${
+          isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
+        } z-50 w-full transition-all duration-300 ${
+          isTransparent
+            ? "bg-transparent border-b border-transparent py-4"
+            : scrolled
+            ? "bg-[#FFF8F2]/95 backdrop-blur-md border-b border-[#1E1210]/10 py-2.5"
+            : "bg-[#FFF8F2]/95 backdrop-blur-md border-b border-[#1E1210]/10 py-3.5"
         }`}
       >
         <nav

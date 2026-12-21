@@ -176,7 +176,7 @@ export function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative w-full h-[calc(100svh-88px)] min-h-[600px] overflow-hidden bg-[#FFF4E4]"
+      className="relative w-full h-[100svh] min-h-[620px] overflow-hidden bg-[#FFF4E4]"
     >
       {/* Instant LCP Poster Fallback (Frame 01) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -204,7 +204,7 @@ export function Hero() {
       />
 
       {/* Left Editorial Hero Content */}
-      <div className="relative z-30 h-full max-w-[1312px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col justify-between py-10 sm:py-14 lg:py-16">
+      <div className="relative z-30 h-full max-w-[1312px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-14">
         <div className="my-auto max-w-[540px] flex flex-col items-start">
           <h1 className="font-display font-extrabold text-[46px] sm:text-[64px] xl:text-[82px] leading-[0.94] tracking-[-0.04em] text-[#1E1210]">
             {headlineWords.map((word, idx) => (
