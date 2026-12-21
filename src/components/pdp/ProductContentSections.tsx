@@ -81,12 +81,12 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
     },
     {
       id: "legal-metrology",
-      title: "FSSAI, MRP, Net Quantity & Manufacturer Details",
-      body: `FSSAI Licence No.: ${formatConfirmable(product.fssaiLicence)} · MRP: ${formatConfirmable(
+      title: "FSSAI, MRP, Net Quantity & Company Details",
+      body: `FSSAI State License No.: ${formatConfirmable(product.fssaiLicence)} · MRP: ${formatConfirmable(
         product.mrpLabel
-      )} · Net Quantity: ${formatConfirmable(product.netQuantity)} · Marketed & Manufactured by: ${formatConfirmable(
+      )} · Net Quantity: ${formatConfirmable(product.netQuantity)} · Marketed by: ${formatConfirmable(
         product.manufacturerDetails
-      )}`,
+      )} · GSTIN: 07AAFCO3727L1Z6 · CIN: U10799DC2026PTC475054`,
     },
   ];
 

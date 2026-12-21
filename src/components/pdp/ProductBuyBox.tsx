@@ -240,7 +240,7 @@ export function ProductBuyBox({
             maxLength={6}
             value={pincode}
             onChange={(e) => setPincode(e.target.value.replace(/\D/g, ""))}
-            placeholder="Enter 6-digit pincode (e.g. 110092)"
+            placeholder="Enter 6-digit pincode (e.g. 110032)"
             className="flex-1 h-11 rounded-full bg-[#FFF8F2] px-4 font-body text-xs text-[#1E1210] ring-1 ring-[#1E1210]/15 focus:outline-none focus:ring-2 focus:ring-[#1E1210]"
           />
           <button

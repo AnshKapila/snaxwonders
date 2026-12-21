@@ -25,8 +25,10 @@ export default function TermsPage() {
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em]">
               Terms &amp; Conditions
             </h1>
-            <p className="font-body text-xs text-[#5C4B44]">
-              Opa A.H. Food &amp; Beverage Pvt. Ltd. · snaxwonders.com
+            <p className="font-body text-xs text-[#5C4B44] leading-relaxed">
+              OPA A.H FOOD &amp; BEVERAGE PRIVATE LIMITED · snaxwonders.com
+              <br />
+              FSSAI Lic. No. 13326003000420 · GSTIN 07AAFCO3727L1Z6 · CIN U10799DC2026PTC475054 · Vishwas Nagar, Shahdara, East Delhi — 110032
             </p>
           </div>
 

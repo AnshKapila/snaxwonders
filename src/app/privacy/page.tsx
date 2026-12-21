@@ -25,8 +25,10 @@ export default function PrivacyPolicyPage() {
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em]">
               Privacy Policy
             </h1>
-            <p className="font-body text-xs text-[#5C4B44]">
-              Opa A.H. Food &amp; Beverage Pvt. Ltd. · Brand: Snaxwonders (snaxwonders.com)
+            <p className="font-body text-xs text-[#5C4B44] leading-relaxed">
+              OPA A.H FOOD &amp; BEVERAGE PRIVATE LIMITED · Brand: Snaxwonders (snaxwonders.com)
+              <br />
+              Ground Floor, P No. 7/3, Kh. No. 804, Plot No. 3, Karkari Road Front, Gali No. 1, Vishwas Nagar, Shahdara, East Delhi — 110032 · FSSAI Lic. No. 13326003000420 · CIN U10799DC2026PTC475054
             </p>
           </div>
 

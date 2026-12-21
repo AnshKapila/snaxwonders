@@ -226,9 +226,17 @@ export const FORMAT_COMPARISON = [
 ];
 
 export const COMPANY_DETAILS = [
-  { field: "Company", value: "Opa A.H. Food & Beverage Pvt. Ltd." },
+  { field: "Legal name", value: "OPA A.H FOOD & BEVERAGE PRIVATE LIMITED" },
   { field: "Consumer brand", value: "Snaxwonders" },
   { field: "Founders and directors", value: "Shiva Pawar and Shama Pawar" },
+  { field: "FSSAI State License No.", value: "13326003000420" },
+  { field: "GSTIN", value: "07AAFCO3727L1Z6" },
+  { field: "CIN", value: "U10799DC2026PTC475054" },
+  {
+    field: "Principal place of business",
+    value:
+      "Ground Floor, P No. 7/3, Kh. No. 804, Plot No. 3, Karkari Road Front, Gali No. 1, Vishwas Nagar, Shahdara, East Delhi — 110032",
+  },
   { field: "Initial market", value: "East Delhi, India" },
   { field: "Website", value: "snaxwonders.com" },
 ];

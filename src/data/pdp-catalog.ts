@@ -11,10 +11,13 @@ export const UNCONFIRMED_CONSTANTS = {
   OATS_PRICE_X: 25, // Unconfirmed Oats launch price
   BOX_N: 10, // 10 pouches per single-flavour box
   SUBSCRIPTION_DISCOUNT_PCT: 15,
-  FSSAI_NO: "100XXXXXXXXXXX",
+  FSSAI_NO: "13326003000420", // Verified Form C State License (Delhi Dept. of Food Safety)
+  GSTIN: "07AAFCO3727L1Z6", // Verified Form GST REG-06
+  CIN: "U10799DC2026PTC475054", // Verified MCA Certificate of Incorporation
   SHELF_LIFE_TEXT: "6 months from date of manufacture",
   WHATSAPP_NUMBER: "919999999999",
-  MANUFACTURER_ADDRESS: "Opa A.H. Food & Beverage Pvt. Ltd., East Delhi, Delhi — 110092, India",
+  MANUFACTURER_ADDRESS:
+    "OPA A.H FOOD & BEVERAGE PRIVATE LIMITED, Ground Floor, P No. 7/3, Kh. No. 804, Plot No. 3, Karkari Road Front, Near Ram Mandir, Gali No. 1, Vishwas Nagar, Shahdara, East Delhi — 110032, India",
 } as const;
 
 export interface ConfirmableValue<T = string> {
@@ -298,8 +301,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     vegetarianMark: true,
     shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
     bestBeforeNote: { value: "Best before 6 months from packaging date printed on pack.", confirmed: false },
-    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: false },
-    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: false },
+    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
+    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
       value:
         "Jowar (Sorghum) Grits, Edible Vegetable Oil (Rice Bran / Sunflower), Cream & Onion Seasoning (Dehydrated Onion, Milk Solids, Salt, Parsley, Herbs, Permitted Natural Flavouring Substances). Refer to physical pack for exact % declaration.",
@@ -389,8 +392,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     vegetarianMark: true,
     shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
     bestBeforeNote: { value: "Best before 6 months from packaging date printed on pack.", confirmed: false },
-    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: false },
-    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: false },
+    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
+    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
       value:
         "Jowar (Sorghum) Grits, Edible Vegetable Oil (Rice Bran / Sunflower), Tomato & Oregano Seasoning (Tomato Powder, Dried Oregano, Garlic, Mild Spices, Sugar, Salt). Refer to physical pack for exact % declaration.",
@@ -474,8 +477,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     vegetarianMark: true,
     shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
     bestBeforeNote: { value: "Best before 6 months from packaging date printed on pack.", confirmed: false },
-    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: false },
-    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: false },
+    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
+    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
       value:
         "Jowar (Sorghum) Grits, Edible Vegetable Oil (Rice Bran / Sunflower), Cheese & Herbs Seasoning (Cheese Powder, Milk Solids, Mixed Herbs, Salt, Mild Spices). Refer to physical pack for exact % declaration.",
@@ -562,8 +565,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     vegetarianMark: true,
     shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
     bestBeforeNote: { value: "Best before 6 months from packaging date printed on pack.", confirmed: false },
-    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: false },
-    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: false },
+    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
+    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
       value:
         "Whole Grain Oats, Cocoa Solids, Natural Strawberry Flavouring, Unrefined Sugar, Edible Vegetable Oil. Final pack declaration to be confirmed at launch.",
@@ -647,8 +650,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     vegetarianMark: true,
     shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
     bestBeforeNote: { value: "Best before 6 months from packaging date printed on individual packs.", confirmed: false },
-    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: false },
-    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: false },
+    fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
+    manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
       value:
         "Includes 1 × Cream & Onion (20 g), 1 × Tomato & Oregano (20 g), and 1 × Cheese & Herbs (20 g). Refer to each individual pouch for verified ingredients.",

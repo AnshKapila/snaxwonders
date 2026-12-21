@@ -25,8 +25,10 @@ export function Footer() {
               <br />
               every crunch.
             </p>
-            <p className="font-body text-xs text-[#FFF8F2]/70 pt-1">
-              Opa A.H. Food &amp; Beverage Pvt. Ltd. · East Delhi, India
+            <p className="font-body text-xs text-[#FFF8F2]/70 pt-1 leading-relaxed">
+              OPA A.H FOOD &amp; BEVERAGE PRIVATE LIMITED · Vishwas Nagar, Shahdara, East Delhi — 110032
+              <br />
+              FSSAI Lic. No. 13326003000420 · GSTIN 07AAFCO3727L1Z6
             </p>
           </div>
 
@@ -75,7 +77,7 @@ export function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-body text-xs text-[#FFF8F2]/75">
-          <span>© Snaxwonders · Opa A.H. Food &amp; Beverage Pvt. Ltd. · snaxwonders.com</span>
+          <span>© Snaxwonders · OPA A.H FOOD &amp; BEVERAGE PRIVATE LIMITED · CIN U10799DC2026PTC475054</span>
           <span>Refer to product packaging for verified ingredients, allergens, nutrition &amp; MRP.</span>
         </div>
       </div>
