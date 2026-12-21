@@ -112,30 +112,32 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
           </p>
         </div>
 
-        {/* Center: Actual Pouch with Studio Spotlight Halo */}
+        {/* Center: Transparent Cutout Pouch (Smooth Hover, Stationary Ground Shadow — Zero Jitter) */}
         <div className="lg:col-span-4 flex flex-col items-center justify-center relative">
           <div
-            className="absolute w-[310px] h-[310px] rounded-full pointer-events-none blur-2xl opacity-55"
+            className="absolute w-[300px] h-[300px] rounded-full pointer-events-none blur-2xl opacity-45"
             style={{
-              background: "radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 70%)",
+              background: "radial-gradient(circle, rgba(255,255,255,0.85) 0%, transparent 70%)",
             }}
           />
           <div
             key={current.id}
-            className="snax-tab-active relative w-[220px] sm:w-[275px] lg:w-[307px] h-[310px] sm:h-[390px] lg:h-[434px] rounded-2xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.45)] hover:scale-[1.04] transition-transform duration-500"
-            style={{ transform: "rotate(3deg)" }}
+            className="relative z-10 w-[230px] sm:w-[290px] lg:w-[320px] h-[320px] sm:h-[400px] lg:h-[440px] will-change-transform transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03]"
           >
             <Image
               src={current.image}
               alt={`Snaxwonders ${current.name} ${current.line}`}
               fill
-              sizes="(max-width: 768px) 240px, 310px"
-              className="object-cover"
+              sizes="(max-width: 768px) 260px, 340px"
+              className="object-contain select-none pointer-events-none"
+              style={{ filter: "drop-shadow(0 20px 24px rgba(30, 18, 16, 0.28))" }}
             />
           </div>
+          {/* Stationary Ground Shadow (Separated from hover transform so it never jitters) */}
           <div
-            className="w-[240px] sm:w-[310px] h-6 rounded-full bg-[#1E1210]/30 -mt-2 pointer-events-none"
-            style={{ filter: "blur(8px)" }}
+            aria-hidden="true"
+            className="w-[210px] sm:w-[260px] h-5 rounded-full bg-[#1E1210]/30 -mt-3 pointer-events-none"
+            style={{ filter: "blur(9px)" }}
           />
         </div>
 
@@ -190,7 +192,7 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
         </div>
       </div>
 
-      {/* Bottom Interactive Flavour Switcher with Tactile Pop & Active Indicator */}
+      {/* Bottom Interactive Flavour Switcher (Green dots removed) */}
       <div className="max-w-[1312px] w-full mx-auto relative z-20 flex flex-wrap items-center justify-center gap-2.5 pt-4">
         {PRODUCTS.map((sku, idx) => {
           const active = idx === activeIndex;
@@ -201,19 +203,14 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
               onClick={() => setActiveIndex(idx)}
               aria-pressed={active}
               aria-label={`Show ${sku.name}`}
-              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-display font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-300 active:scale-90 cursor-pointer ${
+              className={`group inline-flex items-center px-5 py-2.5 rounded-full text-xs font-display font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-300 active:scale-95 cursor-pointer ${
                 active
-                  ? "snax-tab-active bg-[#1E1210] text-[#FFF8F2] shadow-[0_10px_24px_-6px_rgba(0,0,0,0.45)] scale-105"
+                  ? "bg-[#1E1210] text-[#FFF8F2] scale-105"
                   : isLightInk
                   ? "bg-white/15 text-[#FFF8F2] border border-white/30 hover:bg-white/25 hover:-translate-y-0.5"
                   : "bg-white/55 text-[#1E1210] border border-white/80 hover:bg-white/80 hover:-translate-y-0.5"
               }`}
             >
-              <span
-                className={`w-2 h-2 rounded-full transition-transform duration-300 ${
-                  active ? "scale-125 bg-[#82D943]" : "scale-75 bg-current opacity-60"
-                }`}
-              />
               <span>
                 {idx + 1} · {sku.name.split(" ")[0]}
               </span>

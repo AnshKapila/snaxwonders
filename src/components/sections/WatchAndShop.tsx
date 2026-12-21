@@ -135,13 +135,13 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                     </span>
                   </button>
 
-                  <div className="snax-card-pouch relative z-10 w-[154px] h-[214px] rounded-2xl overflow-hidden">
+                  <div className="snax-card-pouch relative z-10 w-[176px] h-[232px]">
                     <Image
                       src={sku.image}
                       alt={`Snaxwonders ${sku.name} ${sku.line}`}
                       fill
-                      sizes="(max-width: 640px) 180px, 160px"
-                      className="object-cover"
+                      sizes="(max-width: 640px) 190px, 180px"
+                      className="object-contain"
                     />
                   </div>
                 </div>

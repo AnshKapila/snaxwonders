@@ -131,13 +131,13 @@ export default function ShopPage() {
                         </span>
                       </button>
 
-                      <div className="snax-card-pouch relative z-10 w-[150px] h-[208px] rounded-2xl overflow-hidden">
+                      <div className="snax-card-pouch relative z-10 w-[172px] h-[226px]">
                         <Image
                           src={sku.image}
                           alt={sku.name}
                           fill
-                          sizes="160px"
-                          className="object-cover"
+                          sizes="180px"
+                          className="object-contain"
                         />
                       </div>
                     </div>
@@ -232,13 +232,13 @@ export default function ShopPage() {
                     <span className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wide">
                       Tasting Pack
                     </span>
-                    <div className="snax-card-pouch relative z-10 w-[156px] h-[208px] rounded-2xl overflow-hidden">
+                    <div className="snax-card-pouch relative z-10 w-[172px] h-[226px]">
                       <Image
                         src={FIXED_COMBO.image}
                         alt={FIXED_COMBO.name}
                         fill
-                        sizes="160px"
-                        className="object-cover"
+                        sizes="180px"
+                        className="object-contain"
                       />
                     </div>
                   </div>

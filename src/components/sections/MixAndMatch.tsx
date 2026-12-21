@@ -201,13 +201,13 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
                     className="snax-tab-active rounded-[18px] p-3 flex items-center gap-3.5 min-h-[148px] shadow-lg border border-white/40"
                     style={{ background: slot.theme.cardGradient }}
                   >
-                    <div className="relative w-[88px] h-[122px] rounded-xl overflow-hidden shrink-0 shadow-md">
+                    <div className="relative w-[88px] h-[122px] shrink-0">
                       <Image
                         src={slot.image}
                         alt={slot.name}
                         fill
                         sizes="96px"
-                        className="object-cover"
+                        className="object-contain p-1 drop-shadow-[0_10px_14px_rgba(30,18,16,0.28)]"
                       />
                     </div>
                     <div

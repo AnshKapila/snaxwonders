@@ -78,7 +78,7 @@ export default function ProductDetailPage() {
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
+                  className={activePhoto === 0 ? "object-contain p-8" : "object-cover"}
                 />
                 {product.isFoundersPick && (
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[11px] uppercase tracking-wide">

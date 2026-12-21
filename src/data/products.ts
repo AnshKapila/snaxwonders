@@ -67,7 +67,7 @@ export const PRODUCTS: ProductSku[] = [
       "Open a 20 g pack for a clean afternoon or desk snack break.",
       "Share a bowl when you want a smooth, savoury everyday crunch.",
     ],
-    image: "/images/products/cream-onion.jpg",
+    image: "/images/products/cream-onion.png",
     environmentImage: "/images/editorial/env-everyday.jpg",
     isFoundersPick: true,
     pouchPrice: 15,
@@ -116,7 +116,7 @@ export const PRODUCTS: ProductSku[] = [
       "Pair with a coffee break or movie time for a savoury, herby crunch.",
       "Keep a compact 20 g pack at your desk for quick cravings.",
     ],
-    image: "/images/products/cheese-herbs.jpg",
+    image: "/images/products/cheese-herbs.png",
     environmentImage: "/images/editorial/env-desk.jpg",
     pouchPrice: 15,
     boxPrice: 150,
@@ -164,7 +164,7 @@ export const PRODUCTS: ProductSku[] = [
       "Toss a 20 g pack into your bag for travel breaks and afternoon cravings.",
       "Pour into a sharing bowl for bright, tangy, pizza-inspired crunch.",
     ],
-    image: "/images/products/tomato-oregano.jpg",
+    image: "/images/products/tomato-oregano.png",
     environmentImage: "/images/editorial/env-movie.jpg",
     pouchPrice: 15,
     boxPrice: 150,
@@ -198,7 +198,7 @@ export const FIXED_COMBO = {
   tagline: "All three launch Jowar Puff flavours (3 × 20 g packs)—Cream & Onion, Cheese & Herbs, and Tomato & Oregano.",
   price: 45,
   compareAt: 45,
-  image: "/images/products/cream-onion.jpg",
+  image: "/images/products/cream-onion.png",
 };
 
 export const WHY_JOWAR_BENEFITS = [
