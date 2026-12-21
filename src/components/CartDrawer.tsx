@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, Plus, Minus, Truck, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { X, Plus, Minus, Truck, ShieldCheck, CheckCircle2, RefreshCw } from "lucide-react";
 import { useCart } from "./CartContext";
 import { FREE_SHIPPING_THRESHOLD } from "@/data/products";
 
 export function CartDrawer() {
-  const { items, isOpen, subtotal, closeCart, updateQuantity, removeItem, showToast } = useCart();
+  const { items, isOpen, subtotal, closeCart, updateQuantity, toggleItemSubscription, removeItem, showToast } = useCart();
   const [pincode, setPincode] = useState("");
   const [pincodeStatus, setPincodeStatus] = useState<string | null>(null);
 
@@ -103,7 +103,7 @@ export function CartDrawer() {
                     alt={item.name}
                     fill
                     sizes="64px"
-                    className="object-cover"
+                    className="object-contain p-1"
                   />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -122,8 +122,20 @@ export function CartDrawer() {
                   </div>
                   <p className="text-xs text-[#5C4B44] mt-0.5">
                     {item.subtitle ?? (item.unit === "box" ? "Single-flavour box" : "Single pouch")}
-                    {item.isSubscription ? " · Monthly (15% off)" : ""}
+                    {item.isSubscription
+                      ? ` · ${item.frequency === "biweekly" ? "Every 2 weeks" : "Monthly"} (-${item.discountPct ?? 15}%)`
+                      : " · One-time"}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => toggleItemSubscription(item.key, item.frequency ?? "monthly")}
+                    className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F4DB] text-[#147A3B] font-body font-semibold text-[10px] hover:bg-[#D5ECC3] transition-colors cursor-pointer"
+                  >
+                    <RefreshCw className="w-3 h-3" />
+                    {item.isSubscription
+                      ? "Switch to one-time"
+                      : `Upgrade to Subscribe & Save ${item.discountPct ?? 15}%`}
+                  </button>
                   <div className="flex items-center justify-between mt-2.5">
                     <div className="inline-flex items-center border border-[#1E1210] rounded-full overflow-hidden">
                       <button

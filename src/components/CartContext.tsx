@@ -8,9 +8,12 @@ export interface CartItem {
   name: string;
   unit: "pouch" | "box" | "combo";
   unitPrice: number;
+  baseUnitPrice?: number;
+  discountPct?: number;
   quantity: number;
   image: string;
   isSubscription?: boolean;
+  frequency?: "monthly" | "biweekly";
   subtitle?: string;
 }
 
@@ -23,6 +26,7 @@ interface CartContextValue {
   closeCart: () => void;
   addItem: (item: Omit<CartItem, "quantity"> & { quantity?: number }) => void;
   updateQuantity: (key: string, delta: number) => void;
+  toggleItemSubscription: (key: string, frequency?: "monthly" | "biweekly") => void;
   removeItem: (key: string) => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
@@ -71,6 +75,48 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => prev.filter((i) => i.key !== key));
   }, []);
 
+  const toggleItemSubscription = useCallback(
+    (key: string, frequency: "monthly" | "biweekly" = "monthly") => {
+      setItems((prev) => {
+        const target = prev.find((i) => i.key === key);
+        if (!target) return prev;
+        const pct = target.discountPct ?? 15;
+        const base = target.baseUnitPrice ?? target.unitPrice;
+        const nextSub = !target.isSubscription;
+        const nextUnitPrice = nextSub
+          ? Math.max(1, Math.round(base * (1 - pct / 100)))
+          : base;
+        const nextKey = `${target.id}-${target.unit}-${nextSub ? `sub-${frequency}` : "once"}`;
+
+        // If an item with nextKey already exists, merge quantities cleanly
+        const existingTarget = prev.find((i) => i.key === nextKey && i.key !== key);
+        if (existingTarget) {
+          return prev
+            .filter((i) => i.key !== key)
+            .map((i) =>
+              i.key === nextKey ? { ...i, quantity: i.quantity + target.quantity } : i
+            );
+        }
+
+        return prev.map((i) =>
+          i.key === key
+            ? {
+                ...i,
+                key: nextKey,
+                baseUnitPrice: base,
+                discountPct: pct,
+                unitPrice: nextUnitPrice,
+                isSubscription: nextSub,
+                frequency: nextSub ? frequency : undefined,
+              }
+            : i
+        );
+      });
+      showToast("Updated subscription option in cart");
+    },
+    [showToast]
+  );
+
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
 
@@ -85,6 +131,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         closeCart: () => setIsOpen(false),
         addItem,
         updateQuantity,
+        toggleItemSubscription,
         removeItem,
         toastMessage,
         showToast,

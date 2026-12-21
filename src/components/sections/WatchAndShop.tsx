@@ -144,6 +144,11 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                       className="object-contain"
                     />
                   </div>
+
+                  {/* Subscribe & Save Chip */}
+                  <span className="absolute bottom-3 left-3.5 z-30 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
+                    Subscribe &amp; save 15%
+                  </span>
                 </div>
 
                 {/* Seamless Elevated Clean White Bottom Bar */}

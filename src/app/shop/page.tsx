@@ -140,6 +140,10 @@ export default function ShopPage() {
                           className="object-contain"
                         />
                       </div>
+
+                      <span className="absolute bottom-3 left-3.5 z-20 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
+                        Subscribe &amp; save 15%
+                      </span>
                     </div>
 
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4 bg-white">
