@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -7,9 +8,18 @@ export function Footer() {
       <div className="max-w-[1312px] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           <div className="lg:col-span-4 space-y-2.5">
-            <p className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#FFB86C]">
-              देसी GRAIN. GLOBAL TASTE.
-            </p>
+            <div className="flex items-center gap-3 mb-1">
+              <Image
+                src="/images/brand/ah-logo.png"
+                alt="Opa A.H. Snaxwonders Logo"
+                width={44}
+                height={44}
+                className="object-contain shrink-0"
+              />
+              <p className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#FFB86C]">
+                देसी GRAIN. GLOBAL TASTE.
+              </p>
+            </div>
             <p className="font-display font-extrabold text-[30px] sm:text-[32px] leading-[1.06] tracking-[-0.025em] text-[#FFF8F2] max-w-[340px]">
               Wonder in
               <br />

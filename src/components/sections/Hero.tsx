@@ -207,7 +207,13 @@ export function Hero() {
           isReady ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
-        <div className="text-center space-y-5 max-w-xs w-full">
+        <div className="text-center space-y-5 max-w-xs w-full flex flex-col items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/brand/ah-logo.png"
+            alt="Snaxwonders Logo"
+            className="w-16 h-16 object-contain"
+          />
           <p className="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.03em] text-[#1E1210]">
             SNAXWONDERS
           </p>
