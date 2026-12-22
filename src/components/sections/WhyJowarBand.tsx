@@ -38,21 +38,21 @@ export function WhyJowarBand() {
           </div>
         </div>
 
-        {/* 3 Clean Icon + Title Pointers Only (No descriptions, No MRP) */}
+        {/* 3 Clean Stacked Cards: Icon Above + p1 Body Text Below */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {WHY_JOWAR_BENEFITS.map((b, idx) => {
             const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
             return (
               <div
                 key={b.title}
-                className="rounded-[26px] bg-white/95 p-7 sm:p-8 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)] flex items-center gap-4"
+                className="rounded-[26px] bg-white/95 px-6 py-8 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)] flex flex-col items-center text-center gap-3.5"
               >
                 <span className="w-12 h-12 rounded-2xl bg-[#FFF2E6] flex items-center justify-center shrink-0">
                   <Icon className="w-6 h-6 text-[#C84D09]" strokeWidth={1.9} />
                 </span>
-                <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#1E1210] tracking-[-0.02em]">
+                <p className="font-body font-medium text-base sm:text-lg text-[#1E1210] leading-snug">
                   {b.title}
-                </h3>
+                </p>
               </div>
             );
           })}

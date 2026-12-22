@@ -10,6 +10,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { NutritionModal } from "@/components/NutritionModal";
+import { PuffConfettiBurst } from "@/components/PuffConfettiBurst";
 import { useCart } from "@/components/CartContext";
 
 type FilterTab = "All" | "Jowar Puffs" | "Combos";
@@ -108,7 +109,9 @@ export default function ShopPage() {
                       className="relative h-[270px] flex items-center justify-center overflow-hidden"
                       style={{ background: sku.theme.cardGradient }}
                     >
-                      <div className="w-[210px] h-[210px] rounded-full bg-white/30 blur-xl absolute pointer-events-none" />
+                      <div className="snax-card-glare z-[5]" />
+                      <div className="w-[210px] h-[210px] rounded-full bg-white/30 blur-xl absolute pointer-events-none z-[4]" />
+                      <PuffConfettiBurst />
                       {sku.isFoundersPick && (
                         <span className="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wide">
                           Founder&apos;s Pick

@@ -10,6 +10,7 @@ import { useGSAP } from "@gsap/react";
 import { Eye } from "lucide-react";
 import { PRODUCTS, ProductSku } from "@/data/products";
 import { useCart } from "@/components/CartContext";
+import { PuffConfettiBurst } from "@/components/PuffConfettiBurst";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -109,8 +110,12 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                   className="relative h-[285px] flex items-center justify-center overflow-hidden"
                   style={{ background: sku.theme.cardGradient }}
                 >
-                  <div className="snax-card-glare z-20" />
-                  <div className="w-[220px] h-[220px] rounded-full bg-white/30 blur-xl absolute pointer-events-none" />
+                  {/* Cursor Hover Glow BEHIND the packet (z-[5] < pouch z-10) */}
+                  <div className="snax-card-glare z-[5]" />
+                  <div className="w-[220px] h-[220px] rounded-full bg-white/30 blur-xl absolute pointer-events-none z-[4]" />
+
+                  {/* Real Jowar & Puff Radial Confetti Burst BEHIND packet (z-[6]) */}
+                  <PuffConfettiBurst />
 
                   {/* Simple Non-White Founder's Pick Tag */}
                   {sku.isFoundersPick && (

@@ -137,6 +137,33 @@ body {
   opacity: 1;
 }
 
+/* Radial Jowar & Puff Confetti Burst behind Product Card Pouch */
+.snax-confetti-piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(0.35) rotate(0deg);
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    opacity 0.32s ease var(--delay, 0ms);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 12px rgba(30, 18, 16, 0.24));
+}
+
+.snax-card:hover .snax-confetti-piece {
+  opacity: 1;
+  transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)), 0)
+    scale(var(--sc, 1)) rotate(var(--rot, 0deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snax-confetti-piece {
+    display: none;
+  }
+}
+
 /* Flavour selector tactile pop */
 @keyframes tabPop {
   0% {
