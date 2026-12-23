@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -104,15 +105,17 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
           <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md text-[#1E1210] border border-white/90 shadow-md font-body font-semibold text-[11px] uppercase tracking-[0.8px]">
             {current.occasion}
           </span>
-          <h2 className="font-display font-extrabold text-[44px] sm:text-[60px] xl:text-[72px] leading-[0.95] tracking-[-0.04em]">
-            {current.name}
-          </h2>
+          <Link href={`/product/${current.slug}`} className="group inline-block">
+            <h2 className="font-display font-extrabold text-[44px] sm:text-[60px] xl:text-[72px] leading-[0.95] tracking-[-0.04em] group-hover:underline underline-offset-4 decoration-2">
+              {current.name}
+            </h2>
+          </Link>
           <p className="font-body text-sm sm:text-base max-w-[300px] leading-relaxed opacity-95">
             {current.tagline}
           </p>
         </div>
 
-        {/* Center: Transparent Cutout Pouch (Smooth Hover, Stationary Ground Shadow — Zero Jitter) */}
+        {/* Center: Transparent Cutout Pouch (Links Directly to Product Page; Stationary Ground Shadow) */}
         <div className="lg:col-span-4 flex flex-col items-center justify-center relative">
           <div
             className="absolute w-[300px] h-[300px] rounded-full pointer-events-none blur-2xl opacity-45"
@@ -120,9 +123,11 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
               background: "radial-gradient(circle, rgba(255,255,255,0.85) 0%, transparent 70%)",
             }}
           />
-          <div
+          <Link
             key={current.id}
-            className="relative z-10 w-[230px] sm:w-[290px] lg:w-[320px] h-[320px] sm:h-[400px] lg:h-[440px] will-change-transform transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03]"
+            href={`/product/${current.slug}`}
+            aria-label={`View ${current.name} product details`}
+            className="relative z-10 block w-[230px] sm:w-[290px] lg:w-[320px] h-[320px] sm:h-[400px] lg:h-[440px] will-change-transform transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03] cursor-pointer"
           >
             <Image
               src={current.image}
@@ -132,7 +137,7 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
               className="object-contain select-none pointer-events-none"
               style={{ filter: "drop-shadow(0 20px 24px rgba(30, 18, 16, 0.28))" }}
             />
-          </div>
+          </Link>
           {/* Stationary Ground Shadow (Separated from hover transform so it never jitters) */}
           <div
             aria-hidden="true"
@@ -178,15 +183,25 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
                 <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />
               </button>
 
-              {/* Tertiary Small Nutrition & FSSAI Button */}
-              <button
-                type="button"
-                onClick={() => onOpenNutrition(current)}
-                className="inline-flex items-center gap-1.5 text-xs font-body font-semibold underline underline-offset-4 opacity-90 hover:opacity-100 active:scale-95 transition-all cursor-pointer py-1"
-              >
-                <Info className="w-3.5 h-3.5" />
-                <span>Nutrition &amp; FSSAI details</span>
-              </button>
+              {/* Direct Link to Product Page + Tertiary Nutrition Modal */}
+              <div className="w-full flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <Link
+                  href={`/product/${current.slug}`}
+                  className="inline-flex items-center gap-1 text-xs font-body font-semibold underline underline-offset-4 opacity-95 hover:opacity-100 py-1"
+                >
+                  <span>View full product</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenNutrition(current)}
+                  className="inline-flex items-center gap-1.5 text-xs font-body font-semibold underline underline-offset-4 opacity-90 hover:opacity-100 active:scale-95 transition-all cursor-pointer py-1"
+                >
+                  <Info className="w-3.5 h-3.5" />
+                  <span>Nutrition &amp; FSSAI</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

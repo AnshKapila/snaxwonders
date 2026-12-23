@@ -107,42 +107,62 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
 
   return (
     <div className="space-y-16 lg:space-y-20">
-      {/* 5. Quick Facts Strip: pillar chips, vegetarian mark, net quantity, shelf life */}
+      {/* 5. Redesigned Nutritional Highlights & Pack Facts Bar (Single Veg Mark Logo, Zero Duplicate Pills) */}
       <section
-        aria-label="Quick product facts"
-        className="pdp-reveal rounded-[26px] bg-white/90 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)] px-5 sm:px-7 py-5 flex flex-wrap items-center justify-between gap-4"
+        aria-label="Key nutritional highlights and pack facts"
+        className="pdp-reveal rounded-[30px] bg-white shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] overflow-hidden"
       >
-        <div className="flex flex-wrap items-center gap-2.5">
-          {product.pillarChips.map((chip) => (
-            <span
-              key={chip.value}
-              className="px-3.5 py-1.5 rounded-full bg-[#FFF2E6] text-[#1E1210] font-body font-semibold text-xs"
-            >
-              {formatConfirmable(chip)}
-            </span>
+        {/* Top Row: Lab-Tested Nutritional Headline Stats (<1% Sugar, Low Fat, Protein, Calories, Fiber, Calcium) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#1E1210]/8">
+          {product.nutritionHighlights.map((stat) => (
+            <div key={stat.label} className="p-5 sm:p-6 text-center space-y-1">
+              <p className="font-body font-semibold text-[11px] uppercase tracking-[0.1em] text-[#5C4B44]">
+                {stat.label}
+              </p>
+              <p className="font-display font-extrabold text-2xl sm:text-[26px] text-[#1E1210] tracking-[-0.03em] leading-tight">
+                {stat.value}
+              </p>
+              <p className="font-body text-[11px] text-[#147A3B] font-medium">
+                {stat.sub}
+              </p>
+            </div>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs font-body text-[#5C4B44]">
-          {product.vegetarianMark && (
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#147A3B]">
-              <span
-                aria-hidden="true"
-                className="w-4 h-4 rounded-[3px] border border-[#147A3B] flex items-center justify-center"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#147A3B]" />
+        {/* Bottom Metadata Strip: Single Official Veg Mark Logo + Net Qty + Shelf Life + Grain Tags */}
+        <div className="bg-[#FFF8F2] border-t border-[#1E1210]/8 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-body text-[#5C4B44]">
+          <div className="flex flex-wrap items-center gap-4">
+            {product.vegetarianMark && (
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#147A3B]">
+                <span
+                  aria-hidden="true"
+                  className="w-4 h-4 rounded-[3px] border border-[#147A3B] flex items-center justify-center"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#147A3B]" />
+                </span>
+                100% Vegetarian
               </span>
-              100% Veg
+            )}
+            <span className="inline-flex items-center gap-1.5">
+              <Package className="w-3.5 h-3.5 text-[#C84D09]" />
+              Net Qty: <strong className="text-[#1E1210]">{formatConfirmable(product.netQuantity)}</strong>
             </span>
-          )}
-          <span className="inline-flex items-center gap-1.5">
-            <Package className="w-3.5 h-3.5 text-[#C84D09]" />
-            Net Qty: <strong className="text-[#1E1210]">{formatConfirmable(product.netQuantity)}</strong>
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#C84D09]" />
-            Shelf Life: <strong className="text-[#1E1210]">{formatConfirmable(product.shelfLife)}</strong>
-          </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#C84D09]" />
+              Shelf Life: <strong className="text-[#1E1210]">{formatConfirmable(product.shelfLife)}</strong>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {product.pillarChips.map((chip) => (
+              <span
+                key={chip.value}
+                className="px-3 py-1 rounded-full bg-white text-[#1E1210] font-semibold text-[11px]"
+              >
+                {formatConfirmable(chip)}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 

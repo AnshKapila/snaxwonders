@@ -14,7 +14,7 @@ export const UNCONFIRMED_CONSTANTS = {
   FSSAI_NO: "13326003000420", // Verified Form C State License (Delhi Dept. of Food Safety)
   GSTIN: "07AAFCO3727L1Z6", // Verified Form GST REG-06
   CIN: "U10799DC2026PTC475054", // Verified MCA Certificate of Incorporation
-  SHELF_LIFE_TEXT: "6 months from date of manufacture",
+  SHELF_LIFE_TEXT: "5 months from date of manufacture",
   WHATSAPP_NUMBER: "919999999999",
   MANUFACTURER_ADDRESS:
     "OPA A.H FOOD & BEVERAGE PRIVATE LIMITED, Ground Floor, P No. 7/3, Kh. No. 804, Plot No. 3, Karkari Road Front, Near Ram Mandir, Gali No. 1, Vishwas Nagar, Shahdara, East Delhi — 110032, India",
@@ -45,6 +45,12 @@ export interface PdpMediaItem {
   isTransparentCutout?: boolean;
   slotHint?: string;
   durationIso?: string; // e.g. "PT10S" for VideoObject JSON-LD
+}
+
+export interface NutritionHighlight {
+  label: string;
+  value: string;
+  sub: string;
 }
 
 export interface NutritionRow {
@@ -119,6 +125,7 @@ export interface PdpProduct {
   storage: ConfirmableValue<string>;
   howToEnjoy: ConfirmableValue<string>;
   pillarChips: ConfirmableValue<string>[];
+  nutritionHighlights: NutritionHighlight[];
   whyYoullLoveIt: [string, string, string];
   nutrition: NutritionRow[];
   waysToEat: WayToEat[];
@@ -133,6 +140,51 @@ export const ALSO_AVAILABLE_PLATFORMS: MarketplacePlatform[] = [
   { name: "Zepto", url: "https://www.zeptonow.com", live: false },
   { name: "Amazon India", url: "https://www.amazon.in", live: false },
   { name: "Swiggy Instamart", url: "https://www.swiggy.com/instamart", live: false },
+];
+
+const CREAM_ONION_NUTRITION: NutritionRow[] = [
+  { nutrient: "Energy", per100g: { value: "389.06 kcal", confirmed: true }, perPack: { value: "77.81 kcal", confirmed: true } },
+  { nutrient: "Protein", per100g: { value: "10.96 g", confirmed: true }, perPack: { value: "2.19 g", confirmed: true } },
+  { nutrient: "Total Fat", per100g: { value: "2.14 g", confirmed: true }, perPack: { value: "0.43 g", confirmed: true } },
+  { nutrient: "Trans Fat", per100g: { value: "<0.01 g (BLQ)", confirmed: true }, perPack: { value: "0 g", confirmed: true }, indent: true },
+  { nutrient: "Cholesterol", per100g: { value: "<1.0 mg (BLQ)", confirmed: true }, perPack: { value: "0 mg", confirmed: true }, indent: true },
+  { nutrient: "Carbohydrates", per100g: { value: "81.49 g", confirmed: true }, perPack: { value: "16.30 g", confirmed: true } },
+  { nutrient: "Total Sugar", per100g: { value: "<1.0 g (BLQ)", confirmed: true }, perPack: { value: "<0.20 g", confirmed: true }, indent: true },
+  { nutrient: "Dietary Fiber", per100g: { value: "5.94 g", confirmed: true }, perPack: { value: "1.19 g", confirmed: true }, indent: true },
+  { nutrient: "Sodium", per100g: { value: "120.0 mg", confirmed: true }, perPack: { value: "24.0 mg", confirmed: true } },
+  { nutrient: "Total Salt", per100g: { value: "0.29 g", confirmed: true }, perPack: { value: "0.06 g", confirmed: true }, indent: true },
+  { nutrient: "Calcium (as Ca)", per100g: { value: "312.50 mg", confirmed: true }, perPack: { value: "62.50 mg", confirmed: true } },
+  { nutrient: "Iron (as Fe)", per100g: { value: "1.26 mg", confirmed: true }, perPack: { value: "0.25 mg", confirmed: true } },
+];
+
+const CHEESE_HERBS_NUTRITION: NutritionRow[] = [
+  { nutrient: "Energy", per100g: { value: "394.58 kcal", confirmed: true }, perPack: { value: "78.92 kcal", confirmed: true } },
+  { nutrient: "Protein", per100g: { value: "11.33 g", confirmed: true }, perPack: { value: "2.27 g", confirmed: true } },
+  { nutrient: "Total Fat", per100g: { value: "2.60 g", confirmed: true }, perPack: { value: "0.52 g", confirmed: true } },
+  { nutrient: "Trans Fat", per100g: { value: "<0.01 g (BLQ)", confirmed: true }, perPack: { value: "0 g", confirmed: true }, indent: true },
+  { nutrient: "Cholesterol", per100g: { value: "<1.0 mg (BLQ)", confirmed: true }, perPack: { value: "0 mg", confirmed: true }, indent: true },
+  { nutrient: "Carbohydrates", per100g: { value: "81.78 g", confirmed: true }, perPack: { value: "16.36 g", confirmed: true } },
+  { nutrient: "Total Sugar", per100g: { value: "<1.0 g (BLQ)", confirmed: true }, perPack: { value: "<0.20 g", confirmed: true }, indent: true },
+  { nutrient: "Dietary Fiber", per100g: { value: "6.14 g", confirmed: true }, perPack: { value: "1.23 g", confirmed: true }, indent: true },
+  { nutrient: "Sodium", per100g: { value: "135.0 mg", confirmed: true }, perPack: { value: "27.0 mg", confirmed: true } },
+  { nutrient: "Total Salt", per100g: { value: "0.30 g", confirmed: true }, perPack: { value: "0.06 g", confirmed: true }, indent: true },
+  { nutrient: "Calcium (as Ca)", per100g: { value: "317.52 mg", confirmed: true }, perPack: { value: "63.50 mg", confirmed: true } },
+  { nutrient: "Iron (as Fe)", per100g: { value: "1.42 mg", confirmed: true }, perPack: { value: "0.28 mg", confirmed: true } },
+];
+
+const TOMATO_OREGANO_NUTRITION: NutritionRow[] = [
+  { nutrient: "Energy", per100g: { value: "401.75 kcal", confirmed: true }, perPack: { value: "80.35 kcal", confirmed: true } },
+  { nutrient: "Protein", per100g: { value: "11.44 g", confirmed: true }, perPack: { value: "2.29 g", confirmed: true } },
+  { nutrient: "Total Fat", per100g: { value: "2.95 g", confirmed: true }, perPack: { value: "0.59 g", confirmed: true } },
+  { nutrient: "Trans Fat", per100g: { value: "<0.01 g (BLQ)", confirmed: true }, perPack: { value: "0 g", confirmed: true }, indent: true },
+  { nutrient: "Cholesterol", per100g: { value: "<1.0 mg (BLQ)", confirmed: true }, perPack: { value: "0 mg", confirmed: true }, indent: true },
+  { nutrient: "Carbohydrates", per100g: { value: "82.36 g", confirmed: true }, perPack: { value: "16.47 g", confirmed: true } },
+  { nutrient: "Total Sugar", per100g: { value: "<1.0 g (BLQ)", confirmed: true }, perPack: { value: "<0.20 g", confirmed: true }, indent: true },
+  { nutrient: "Dietary Fiber", per100g: { value: "5.65 g", confirmed: true }, perPack: { value: "1.13 g", confirmed: true }, indent: true },
+  { nutrient: "Sodium", per100g: { value: "127.0 mg", confirmed: true }, perPack: { value: "25.4 mg", confirmed: true } },
+  { nutrient: "Total Salt", per100g: { value: "0.29 g", confirmed: true }, perPack: { value: "0.06 g", confirmed: true }, indent: true },
+  { nutrient: "Calcium (as Ca)", per100g: { value: "313.46 mg", confirmed: true }, perPack: { value: "62.69 mg", confirmed: true } },
+  { nutrient: "Iron (as Fe)", per100g: { value: "1.35 mg", confirmed: true }, perPack: { value: "0.27 mg", confirmed: true } },
 ];
 
 const SHARED_NUTRITION_PLACEHOLDER: NutritionRow[] = [
@@ -299,8 +351,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     netQuantity: { value: "20 g", confirmed: true },
     mrpLabel: { value: "₹15 (incl. of all taxes)", confirmed: true },
     vegetarianMark: true,
-    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
-    bestBeforeNote: { value: "Best before 6 months from packaging date printed on pack.", confirmed: false },
+    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: true },
+    bestBeforeNote: { value: "Best before 5 months from packaging date printed on pack.", confirmed: true },
     fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
     manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
@@ -324,14 +376,21 @@ export const PDP_CATALOG: PdpProduct[] = [
       { value: "Made with Jowar", confirmed: true },
       { value: "Oven-Baked", confirmed: true },
       { value: "Airy & Crispy", confirmed: true },
-      { value: "100% Vegetarian", confirmed: true },
+    ],
+    nutritionHighlights: [
+      { label: "Total Sugar", value: "<1%", sub: "<0.2 g / pack" },
+      { label: "Total Fat", value: "2.14%", sub: "0.43 g / pack" },
+      { label: "Protein", value: "10.96 g", sub: "per 100 g" },
+      { label: "Calories", value: "77.8 kcal", sub: "per 20 g pack" },
+      { label: "Dietary Fiber", value: "5.94 g", sub: "per 100 g" },
+      { label: "Calcium", value: "312.5 mg", sub: "per 100 g" },
     ],
     whyYoullLoveIt: [
-      "Creamy, herby onion seasoning that feels instantly familiar without greasy heaviness.",
-      "Oven-baked whole jowar puffs engineered for an airy, satisfyingly crisp bite.",
-      "Compact 20 g portion at ₹15—easy to keep in your work bag, pantry, or travel pack.",
+      "Creamy, herby onion seasoning that feels instantly familiar—with just 2.14% fat and under 1% sugar.",
+      "Oven-baked whole jowar puffs delivering 10.96 g protein and 5.94 g fiber per 100 g.",
+      "Compact 20 g portion at ₹15 (only 77.8 kcal per pack)—zero detectable trans fat or cholesterol.",
     ],
-    nutrition: SHARED_NUTRITION_PLACEHOLDER,
+    nutrition: CREAM_ONION_NUTRITION,
     waysToEat: [
       {
         id: "co-desk",
@@ -390,8 +449,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     netQuantity: { value: "20 g", confirmed: true },
     mrpLabel: { value: "₹15 (incl. of all taxes)", confirmed: true },
     vegetarianMark: true,
-    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
-    bestBeforeNote: { value: "Best before 6 months from packaging date printed on pack.", confirmed: false },
+    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: true },
+    bestBeforeNote: { value: "Best before 5 months from packaging date printed on pack.", confirmed: true },
     fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
     manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
@@ -415,14 +474,21 @@ export const PDP_CATALOG: PdpProduct[] = [
       { value: "Made with Jowar", confirmed: true },
       { value: "Oven-Baked", confirmed: true },
       { value: "Airy & Crispy", confirmed: true },
-      { value: "100% Vegetarian", confirmed: true },
+    ],
+    nutritionHighlights: [
+      { label: "Total Sugar", value: "<1%", sub: "<0.2 g / pack" },
+      { label: "Total Fat", value: "2.95%", sub: "0.59 g / pack" },
+      { label: "Protein", value: "11.44 g", sub: "per 100 g" },
+      { label: "Calories", value: "80.4 kcal", sub: "per 20 g pack" },
+      { label: "Dietary Fiber", value: "5.65 g", sub: "per 100 g" },
+      { label: "Calcium", value: "313.5 mg", sub: "per 100 g" },
     ],
     whyYoullLoveIt: [
-      "Lively, sun-ripened tomato tang balanced with warm Italian oregano notes.",
-      "Light baked texture that keeps every handful crisp from first puff to last.",
-      "Zero deep-frying—built for guilt-free movie nights and spontaneous snack cravings.",
+      "Lively, sun-ripened tomato tang and aromatic oregano—with under 1% sugar and only 2.95% fat.",
+      "Oven-baked whole jowar puffs packing 11.44 g protein and 5.65 g dietary fiber per 100 g.",
+      "Zero deep-frying and zero detectable trans fat—just 80.4 kcal per 20 g launch pack.",
     ],
-    nutrition: SHARED_NUTRITION_PLACEHOLDER,
+    nutrition: TOMATO_OREGANO_NUTRITION,
     waysToEat: [
       {
         id: "to-movie",
@@ -475,8 +541,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     netQuantity: { value: "20 g", confirmed: true },
     mrpLabel: { value: "₹15 (incl. of all taxes)", confirmed: true },
     vegetarianMark: true,
-    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
-    bestBeforeNote: { value: "Best before 6 months from packaging date printed on pack.", confirmed: false },
+    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: true },
+    bestBeforeNote: { value: "Best before 5 months from packaging date printed on pack.", confirmed: true },
     fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
     manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
@@ -500,14 +566,21 @@ export const PDP_CATALOG: PdpProduct[] = [
       { value: "Made with Jowar", confirmed: true },
       { value: "Oven-Baked", confirmed: true },
       { value: "Airy & Crispy", confirmed: true },
-      { value: "100% Vegetarian", confirmed: true },
+    ],
+    nutritionHighlights: [
+      { label: "Total Sugar", value: "<1%", sub: "<0.2 g / pack" },
+      { label: "Total Fat", value: "2.60%", sub: "0.52 g / pack" },
+      { label: "Protein", value: "11.33 g", sub: "per 100 g" },
+      { label: "Calories", value: "78.9 kcal", sub: "per 20 g pack" },
+      { label: "Dietary Fiber", value: "6.14 g", sub: "per 100 g" },
+      { label: "Calcium", value: "317.5 mg", sub: "per 100 g" },
     ],
     whyYoullLoveIt: [
-      "Mellow, rounded cheese flavour with a fresh herb lift—rich without feeling heavy.",
-      "Oven-baked jowar puffs that stay crisp and airy down to the last bite.",
-      "Crowd-pleasing flavour loved by both adults at work and kids after school.",
+      "Mellow, rounded cheese flavour with a fresh herb lift—only 2.60% fat and under 1% sugar.",
+      "Oven-baked jowar puffs delivering 11.33 g protein, 6.14 g fiber, and 317.5 mg calcium per 100 g.",
+      "Just 78.9 kcal per 20 g pack with zero detectable trans fat or cholesterol.",
     ],
-    nutrition: SHARED_NUTRITION_PLACEHOLDER,
+    nutrition: CHEESE_HERBS_NUTRITION,
     waysToEat: [
       {
         id: "ch-soup",
@@ -588,7 +661,12 @@ export const PDP_CATALOG: PdpProduct[] = [
       { value: "Whole Grain Oats", confirmed: false },
       { value: "Oven-Baked", confirmed: true },
       { value: "Light Sweet Crunch", confirmed: false },
-      { value: "100% Vegetarian", confirmed: true },
+    ],
+    nutritionHighlights: [
+      { label: "Total Sugar", value: "TBD", sub: "lab test pending" },
+      { label: "Total Fat", value: "TBD", sub: "oven-baked" },
+      { label: "Protein", value: "TBD", sub: "whole oats" },
+      { label: "Calories", value: "TBD", sub: "per 20 g pack" },
     ],
     whyYoullLoveIt: [
       "Satisfies sweet cravings with real cocoa and bright strawberry notes.",
@@ -648,8 +726,8 @@ export const PDP_CATALOG: PdpProduct[] = [
     netQuantity: { value: "60 g (3 × 20 g packs)", confirmed: true },
     mrpLabel: { value: "₹45 (incl. of all taxes)", confirmed: true },
     vegetarianMark: true,
-    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: false },
-    bestBeforeNote: { value: "Best before 6 months from packaging date printed on individual packs.", confirmed: false },
+    shelfLife: { value: UNCONFIRMED_CONSTANTS.SHELF_LIFE_TEXT, confirmed: true },
+    bestBeforeNote: { value: "Best before 5 months from packaging date printed on individual packs.", confirmed: true },
     fssaiLicence: { value: UNCONFIRMED_CONSTANTS.FSSAI_NO, confirmed: true },
     manufacturerDetails: { value: UNCONFIRMED_CONSTANTS.MANUFACTURER_ADDRESS, confirmed: true },
     ingredients: {
@@ -673,14 +751,21 @@ export const PDP_CATALOG: PdpProduct[] = [
       { value: "All 3 Flavours", confirmed: true },
       { value: "Made with Jowar", confirmed: true },
       { value: "Oven-Baked", confirmed: true },
-      { value: "100% Vegetarian", confirmed: true },
+    ],
+    nutritionHighlights: [
+      { label: "Total Sugar", value: "<1%", sub: "<0.2 g / pack" },
+      { label: "Total Fat", value: "2.1–2.9%", sub: "<0.6 g / pack" },
+      { label: "Protein", value: "~11 g", sub: "per 100 g" },
+      { label: "Calories", value: "78–80 kcal", sub: "per 20 g pack" },
+      { label: "Dietary Fiber", value: "5.7–6.1 g", sub: "per 100 g" },
+      { label: "Calcium", value: "312+ mg", sub: "per 100 g" },
     ],
     whyYoullLoveIt: [
       "The easiest first order: taste Cream & Onion, Tomato & Oregano, and Cheese & Herbs together.",
-      "Each flavour stays sealed in its own whole single-flavour pouch for maximum freshness.",
+      "Every flavour is oven-baked with under 1% sugar, under 3% fat, and ~11 g protein per 100 g.",
       "Upgrade to the 3-Box Family Bundle (30 packs total) or subscribe to save 15%.",
     ],
-    nutrition: SHARED_NUTRITION_PLACEHOLDER,
+    nutrition: CREAM_ONION_NUTRITION,
     waysToEat: [
       {
         id: "cb-taste",
