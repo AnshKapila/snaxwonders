@@ -5,12 +5,11 @@ import { Plus, Minus } from "lucide-react";
 import { HOME_FAQS } from "@/data/products";
 
 export function FaqSection() {
-  const [openIndices, setOpenIndices] = useState<number[]>([0, 1]);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [clickedIdx, setClickedIdx] = useState<number | null>(null);
 
   const toggleIndex = (idx: number) => {
-    setOpenIndices((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
+    setClickedIdx((prev) => (prev === idx ? null : idx));
   };
 
   return (
@@ -43,13 +42,15 @@ export function FaqSection() {
           </a>
         </div>
 
-        {/* Right Borderless Morphing FAQ Cards */}
+        {/* Right Hover-to-Open Morphing FAQ Cards */}
         <div className="lg:col-span-7 space-y-3.5">
           {HOME_FAQS.map((item, idx) => {
-            const isOpen = openIndices.includes(idx);
+            const isOpen = hoveredIdx === idx || clickedIdx === idx;
             return (
               <div
                 key={item.q}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseLeave={() => setHoveredIdx((curr) => (curr === idx ? null : curr))}
                 className={`rounded-[24px] p-5 sm:p-6 transition-all duration-300 border ${
                   isOpen
                     ? "bg-gradient-to-br from-[#FFF6EE] to-[#FFE8D6] border-white shadow-[0_18px_40px_-16px_rgba(90,48,29,0.18)]"
@@ -68,18 +69,24 @@ export function FaqSection() {
                   <span
                     className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                       isOpen
-                        ? "bg-gradient-to-br from-[#9CF05B] to-[#6EC732] text-[#1E1210] rotate-180 shadow-md"
+                        ? "bg-gradient-to-br from-[#9CF05B] to-[#6EC732] text-[#1E1210] rotate-180"
                         : "bg-[#FFF4EA] text-[#1E1210]"
                     }`}
                   >
                     {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                   </span>
                 </button>
-                {isOpen && (
-                  <p className="font-body text-sm leading-[1.7] text-[#5C4B44] mt-3.5 pr-10 max-w-[690px]">
-                    {item.a}
-                  </p>
-                )}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="font-body text-sm leading-[1.7] text-[#5C4B44] mt-3.5 pr-10 max-w-[690px]">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

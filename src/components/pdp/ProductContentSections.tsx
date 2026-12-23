@@ -17,6 +17,8 @@ import {
   Package,
   Calendar,
   ArrowRight,
+  Wheat,
+  Flame,
 } from "lucide-react";
 import type { PdpProduct } from "@/data/pdp-catalog";
 import {
@@ -33,15 +35,42 @@ interface ProductContentSectionsProps {
   product: PdpProduct;
 }
 
+const WHY_LOVE_IMAGES = [
+  {
+    src: "/images/editorial/pdp-indian-snacking.jpg",
+    alt: "Smiling Indian snacker enjoying light baked jowar puffs",
+  },
+  {
+    src: "/images/editorial/craft-jowar.jpg",
+    alt: "Golden whole jowar grain stalks in sunlight",
+  },
+  {
+    src: "/images/editorial/pdp-elderly-laughing.jpg",
+    alt: "Joyful elderly Indian man laughing warmly",
+  },
+];
+
+const WAYS_TO_EAT_IMAGES = [
+  "/images/editorial/env-desk.jpg",
+  "/images/editorial/people-sharing.jpg",
+  "/images/editorial/craft-kids-snacks.jpg",
+  "/images/editorial/env-movie.jpg",
+];
+
 export function ProductContentSections({ product }: ProductContentSectionsProps) {
   const { subtotal } = useCart();
 
   // Nutrition table open by default per spec
   const [nutritionOpen, setNutritionOpen] = useState(true);
-  // Details accordion (Ingredients open by default)
-  const [openDetailIds, setOpenDetailIds] = useState<string[]>(["ingredients"]);
-  // Curated Q&A accordion
-  const [openFaqIds, setOpenFaqIds] = useState<string[]>([product.questions[0]?.id ?? ""]);
+
+  // Hover-to-open Details accordion (+ click fallback for mobile/touch)
+  const [hoveredDetailId, setHoveredDetailId] = useState<string | null>(null);
+  const [clickedDetailId, setClickedDetailId] = useState<string | null>(null);
+
+  // Hover-to-open Curated Q&A accordion (+ click fallback for mobile/touch)
+  const [hoveredFaqId, setHoveredFaqId] = useState<string | null>(null);
+  const [clickedFaqId, setClickedFaqId] = useState<string | null>(null);
+
   // Write-review UI form state
   const [reviewFormOpen, setReviewFormOpen] = useState(false);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
@@ -49,21 +78,18 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
   const [reviewName, setReviewName] = useState("");
   const [reviewCity, setReviewCity] = useState("");
   const [reviewText, setReviewText] = useState("");
+
   // Back-in-stock UI form state
   const [notifyEmail, setNotifyEmail] = useState("");
   const [notifySubmitted, setNotifySubmitted] = useState(false);
 
-  const toggleDetail = (id: string) => {
-    setOpenDetailIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const toggleDetailClick = (id: string) => {
+    setClickedDetailId((prev) => (prev === id ? null : id));
   };
 
-  const toggleFaq = (id: string, question: string) => {
-    const willOpen = !openFaqIds.includes(id);
-    setOpenFaqIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const toggleFaqClick = (id: string, question: string) => {
+    const willOpen = clickedFaqId !== id;
+    setClickedFaqId((prev) => (prev === id ? null : id));
     if (willOpen) {
       trackEvent("faq_open", { item_id: product.id, question });
     }
@@ -90,59 +116,95 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
     },
   ];
 
-  const otherFlavours = PDP_CATALOG.filter(
-    (p) => p.id !== product.id && p.inStock
-  ).slice(0, 3);
-
+  const otherFlavours = PDP_CATALOG.filter((p) => p.id !== product.id && p.inStock).slice(0, 3);
   const livePlatforms = ALSO_AVAILABLE_PLATFORMS.filter((p) => p.live);
   const hasRealReviews = product.reviews.length > 0;
   const avgRating = hasRealReviews
-    ? (
-        product.reviews.reduce((sum, r) => sum + r.rating, 0) / product.reviews.length
-      ).toFixed(1)
+    ? (product.reviews.reduce((sum, r) => sum + r.rating, 0) / product.reviews.length).toFixed(1)
     : null;
 
   const shippingPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const shippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
+  // Pull verified headline metrics for the compact nutrition bar
+  const sugarStat = product.nutritionHighlights.find((h) => h.label === "Total Sugar");
+  const fatStat = product.nutritionHighlights.find((h) => h.label === "Total Fat");
+  const proteinStat = product.nutritionHighlights.find((h) => h.label === "Protein");
+  const calStat = product.nutritionHighlights.find((h) => h.label === "Calories");
+
   return (
     <div className="space-y-16 lg:space-y-20">
-      {/* 5. Redesigned Nutritional Highlights & Pack Facts Bar (Single Veg Mark Logo, Zero Duplicate Pills) */}
+      {/* 5. Clean 4-Pointer Top Benefits Bar (100% Vegetarian Logo + Made with Jowar + Oven-Baked + Airy & Crispy) */}
       <section
-        aria-label="Key nutritional highlights and pack facts"
-        className="pdp-reveal rounded-[30px] bg-white shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] overflow-hidden"
+        aria-label="Key product highlights"
+        className="pdp-reveal rounded-[28px] bg-white shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] overflow-hidden"
       >
-        {/* Top Row: Lab-Tested Nutritional Headline Stats (<1% Sugar, Low Fat, Protein, Calories, Fiber, Calcium) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#1E1210]/8">
-          {product.nutritionHighlights.map((stat) => (
-            <div key={stat.label} className="p-5 sm:p-6 text-center space-y-1">
-              <p className="font-body font-semibold text-[11px] uppercase tracking-[0.1em] text-[#5C4B44]">
-                {stat.label}
-              </p>
-              <p className="font-display font-extrabold text-2xl sm:text-[26px] text-[#1E1210] tracking-[-0.03em] leading-tight">
-                {stat.value}
-              </p>
-              <p className="font-body text-[11px] text-[#147A3B] font-medium">
-                {stat.sub}
-              </p>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1E1210]/8">
+          {/* Pointer 1: Single 100% Vegetarian with official green Veg mark */}
+          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
+            <span
+              aria-hidden="true"
+              className="w-7 h-7 rounded-[6px] border-2 border-[#147A3B] flex items-center justify-center bg-[#E6F4DB]/50"
+            >
+              <span className="w-3 h-3 rounded-full bg-[#147A3B]" />
+            </span>
+            <p className="font-body font-semibold text-sm text-[#1E1210]">100% Vegetarian</p>
+          </div>
+
+          {/* Pointer 2: Made with Jowar */}
+          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-[#FFF2E6] flex items-center justify-center">
+              <Wheat className="w-4 h-4 text-[#C84D09]" />
+            </span>
+            <p className="font-body font-semibold text-sm text-[#1E1210]">
+              {product.line === "oats" ? "Whole Grain Oats" : "Made with Jowar"}
+            </p>
+          </div>
+
+          {/* Pointer 3: Oven-Baked */}
+          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-[#FFF2E6] flex items-center justify-center">
+              <Flame className="w-4 h-4 text-[#C84D09]" />
+            </span>
+            <p className="font-body font-semibold text-sm text-[#1E1210]">Oven-Baked</p>
+          </div>
+
+          {/* Pointer 4: Airy & Crispy */}
+          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-[#FFF2E6] flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-[#C84D09]" />
+            </span>
+            <p className="font-body font-semibold text-sm text-[#1E1210]">Airy &amp; Crispy</p>
+          </div>
         </div>
 
-        {/* Bottom Metadata Strip: Single Official Veg Mark Logo + Net Qty + Shelf Life + Grain Tags */}
-        <div className="bg-[#FFF8F2] border-t border-[#1E1210]/8 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-body text-[#5C4B44]">
-          <div className="flex flex-wrap items-center gap-4">
-            {product.vegetarianMark && (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#147A3B]">
-                <span
-                  aria-hidden="true"
-                  className="w-4 h-4 rounded-[3px] border border-[#147A3B] flex items-center justify-center"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[#147A3B]" />
-                </span>
-                100% Vegetarian
+        {/* Slim Lab-Verified Nutrition & Pack Meta Bar */}
+        <div className="bg-[#FFF8F2] border-t border-[#1E1210]/8 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-body text-[#5C4B44]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            {sugarStat && (
+              <span>
+                Sugar: <strong className="text-[#147A3B]">{sugarStat.value}</strong>
               </span>
             )}
+            {fatStat && (
+              <span>
+                Fat: <strong className="text-[#1E1210]">{fatStat.value}</strong>
+              </span>
+            )}
+            {proteinStat && (
+              <span>
+                Protein: <strong className="text-[#1E1210]">{proteinStat.value}</strong>{" "}
+                <span className="opacity-75">({proteinStat.sub})</span>
+              </span>
+            )}
+            {calStat && (
+              <span>
+                Calories: <strong className="text-[#1E1210]">{calStat.value}</strong>
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5 text-[#C84D09]" />
               Net Qty: <strong className="text-[#1E1210]">{formatConfirmable(product.netQuantity)}</strong>
@@ -152,48 +214,176 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
               Shelf Life: <strong className="text-[#1E1210]">{formatConfirmable(product.shelfLife)}</strong>
             </span>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {product.pillarChips.map((chip) => (
-              <span
-                key={chip.value}
-                className="px-3 py-1 rounded-full bg-white text-[#1E1210] font-semibold text-[11px]"
-              >
-                {formatConfirmable(chip)}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* 6. Why You'll Love It (3 short lines) */}
-      <section aria-labelledby="why-love-heading" className="pdp-reveal space-y-5">
+      {/* 6. Why You'll Love It — 3 Image-Backed Editorial Cards */}
+      <section aria-labelledby="why-love-heading" className="pdp-reveal space-y-6">
         <h2
           id="why-love-heading"
           className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-[#1E1210]"
         >
           Why you&apos;ll love it.
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {product.whyYoullLoveIt.map((line, idx) => (
-            <div
-              key={line}
-              className="rounded-[24px] bg-white p-6 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)] space-y-2.5"
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {product.whyYoullLoveIt.map((line, idx) => {
+            const bgImg = WHY_LOVE_IMAGES[idx % WHY_LOVE_IMAGES.length];
+            return (
+              <article
+                key={line}
+                className="group relative min-h-[300px] sm:min-h-[330px] rounded-[28px] overflow-hidden p-6 sm:p-7 flex flex-col justify-between text-[#FFF8F2] shadow-[0_22px_50px_-18px_rgba(30,18,16,0.28)]"
+              >
+                <Image
+                  src={bgImg.src}
+                  alt={bgImg.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(20,12,10,0.22) 0%, rgba(20,12,10,0.36) 40%, rgba(20,12,10,0.88) 100%)",
+                  }}
+                />
+                <span className="relative z-10 inline-flex w-9 h-9 rounded-full bg-white/20 backdrop-blur-md text-[#FFF8F2] font-display font-extrabold text-xs items-center justify-center">
+                  0{idx + 1}
+                </span>
+                <p className="relative z-10 font-body text-sm sm:text-[15px] text-[#FFF8F2] leading-relaxed font-medium">
+                  {line}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 7. Ways to Eat It (Moved HIGHER than Full Pack Transparency + Image-Backed Cards) */}
+      <section aria-labelledby="ways-to-eat-heading" className="pdp-reveal space-y-6">
+        <div>
+          <p className="font-body font-semibold text-[11px] uppercase tracking-[0.12em] text-[#C84D09]">
+            Snack occasions
+          </p>
+          <h2
+            id="ways-to-eat-heading"
+            className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-[#1E1210]"
+          >
+            Ways to eat it.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {product.waysToEat.map((way, idx) => {
+            const bgSrc = WAYS_TO_EAT_IMAGES[idx % WAYS_TO_EAT_IMAGES.length];
+            return (
+              <article
+                key={way.id}
+                className="group relative min-h-[260px] rounded-[26px] overflow-hidden p-6 flex flex-col justify-between text-[#FFF8F2] shadow-[0_18px_40px_-18px_rgba(30,18,16,0.26)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:-rotate-[0.6deg]"
+              >
+                <Image
+                  src={bgSrc}
+                  alt={way.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(20,12,10,0.32) 0%, rgba(20,12,10,0.42) 38%, rgba(20,12,10,0.90) 100%)",
+                  }}
+                />
+                <span className="relative z-10 w-fit px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wider">
+                  {way.occasion}
+                </span>
+                <div className="relative z-10 space-y-1.5">
+                  <h3 className="font-display font-bold text-xl text-[#FFF8F2] leading-snug">
+                    {way.title}
+                  </h3>
+                  <p className="font-body text-xs sm:text-sm text-[#FFF8F2]/85 leading-relaxed">
+                    {way.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 8. Subscribe & Save (Moved ABOVE Full Pack Transparency + BLACK #1E1210 Background) */}
+      <section
+        aria-labelledby="sub-explainer-heading"
+        className="pdp-reveal rounded-[32px] bg-[#1E1210] text-[#FFF8F2] p-7 sm:p-10 space-y-7 shadow-[0_28px_60px_-22px_rgba(30,18,16,0.45)]"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="font-body font-semibold text-[11px] uppercase tracking-[0.14em] text-[#FFB86C] flex items-center gap-1.5">
+              <RefreshCw className="w-3.5 h-3.5" />
+              Subscribe &amp; Save {product.subscriptionDiscountPct.value}%
+            </p>
+            <h2
+              id="sub-explainer-heading"
+              className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-[#FFF8F2] mt-1"
             >
-              <span className="inline-flex w-8 h-8 rounded-full bg-[#FFEBD9] text-[#C84D09] font-display font-extrabold text-xs items-center justify-center">
-                0{idx + 1}
+              Freshly baked puffs, right on schedule.
+            </h2>
+          </div>
+          <Link
+            href="/subscribe"
+            onClick={() =>
+              trackEvent("subscribe_click", {
+                item_id: product.id,
+                source: "pdp_explainer",
+              })
+            }
+            className="snax-btn inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#FFF8F2] text-[#1E1210] font-body font-semibold text-xs sm:text-sm hover:bg-[#FFE8D6] shrink-0"
+          >
+            <span>Explore Subscriptions</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              step: "01",
+              title: "Pick your flavours & units",
+              desc: "Choose single pouches or whole boxes of your favourite baked flavours.",
+            },
+            {
+              step: "02",
+              title: "Set your cadence",
+              desc: "Monthly (most popular) or every 2 weeks—always with 15% off automatically.",
+            },
+            {
+              step: "03",
+              title: "Stay in total control",
+              desc: "Swap flavours, skip a delivery, pause, or cancel anytime with one tap.",
+            },
+          ].map((s) => (
+            <div
+              key={s.step}
+              className="rounded-[22px] bg-white/[0.07] border border-white/10 p-5 space-y-2"
+            >
+              <span className="font-display font-extrabold text-sm text-[#FFB86C]">
+                STEP {s.step}
               </span>
-              <p className="font-body text-sm sm:text-[15px] text-[#1E1210] leading-relaxed">
-                {line}
+              <h3 className="font-display font-bold text-lg text-[#FFF8F2]">{s.title}</h3>
+              <p className="font-body text-xs sm:text-sm text-[#FFF8F2]/75 leading-relaxed">
+                {s.desc}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 7. What's Inside (Real HTML Nutrition Table, Open by Default) & 8. Details Accordion */}
+      {/* 9. Full Pack Transparency: What's Inside Nutrition Table + Hover-to-Open Details Accordion */}
       <section className="pdp-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* 7. What's Inside — Nutrition Table */}
+        {/* Nutrition Table (Real HTML, Open by Default) */}
         <div className="lg:col-span-5 rounded-[28px] bg-white shadow-[0_18px_40px_-18px_rgba(90,48,29,0.14)] overflow-hidden">
           <button
             type="button"
@@ -217,11 +407,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
             />
           </button>
 
-          <div
-            id="pdp-nutrition-table"
-            hidden={!nutritionOpen}
-            className="px-6 pb-6"
-          >
+          <div id="pdp-nutrition-table" hidden={!nutritionOpen} className="px-6 pb-6">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse font-body text-xs sm:text-sm">
                 <thead>
@@ -262,16 +448,16 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
               </table>
             </div>
             <p className="font-body text-[11px] text-[#5C4B44] mt-3 leading-relaxed">
-              Approximate values. Always refer to the printed nutrition panel on your physical pack for batch-verified figures.
+              Approximate lab-tested values. Always refer to the printed nutrition panel on your physical pack for batch-verified figures.
             </p>
           </div>
         </div>
 
-        {/* 8. Details & Legal Compliance Accordion */}
+        {/* Hover-to-Open Details & Legal Compliance Accordion */}
         <div className="lg:col-span-7 space-y-3">
           <div className="mb-2">
             <p className="font-body font-semibold text-[11px] uppercase tracking-[0.12em] text-[#C84D09]">
-              Full pack transparency
+              Full pack transparency · Hover to expand
             </p>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#1E1210]">
               Ingredients, Allergens &amp; Pack Details
@@ -279,35 +465,48 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
           </div>
 
           {detailItems.map((item) => {
-            const isOpen = openDetailIds.includes(item.id);
+            const isOpen = hoveredDetailId === item.id || clickedDetailId === item.id;
             const panelId = `detail-panel-${item.id}`;
             return (
               <div
                 key={item.id}
-                className="rounded-[22px] bg-white shadow-[0_12px_28px_-16px_rgba(90,48,29,0.12)] overflow-hidden"
+                onMouseEnter={() => setHoveredDetailId(item.id)}
+                onMouseLeave={() =>
+                  setHoveredDetailId((curr) => (curr === item.id ? null : curr))
+                }
+                className={`rounded-[22px] transition-all duration-300 overflow-hidden ${
+                  isOpen
+                    ? "bg-[#FFF8F2] shadow-[0_16px_34px_-16px_rgba(90,48,29,0.16)]"
+                    : "bg-white shadow-[0_10px_24px_-16px_rgba(90,48,29,0.1)]"
+                }`}
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  onClick={() => toggleDetail(item.id)}
-                  className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#FFF8F2]/60 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E1210]"
+                  onClick={() => toggleDetailClick(item.id)}
+                  className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E1210]"
                 >
                   <span className="font-display font-bold text-base sm:text-lg text-[#1E1210]">
                     {item.title}
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 text-[#5C4B44] shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
+                      isOpen ? "rotate-180 text-[#C84D09]" : ""
                     }`}
                   />
                 </button>
                 <div
                   id={panelId}
-                  hidden={!isOpen}
-                  className="px-5 sm:px-6 pb-5 pt-1 font-body text-sm text-[#5C4B44] leading-relaxed"
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
-                  {item.body}
+                  <div className="overflow-hidden">
+                    <div className="px-5 sm:px-6 pb-5 pt-0.5 font-body text-sm text-[#5C4B44] leading-relaxed">
+                      {item.body}
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -315,108 +514,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
         </div>
       </section>
 
-      {/* 9. Ways to Eat It (3–4 cards from config) */}
-      <section aria-labelledby="ways-to-eat-heading" className="pdp-reveal space-y-6">
-        <div>
-          <p className="font-body font-semibold text-[11px] uppercase tracking-[0.12em] text-[#C84D09]">
-            Snack occasions
-          </p>
-          <h2
-            id="ways-to-eat-heading"
-            className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-[#1E1210]"
-          >
-            Ways to eat it.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {product.waysToEat.map((way) => (
-            <div
-              key={way.id}
-              className="rounded-[24px] bg-white p-6 shadow-[0_16px_36px_-18px_rgba(90,48,29,0.14)] space-y-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:-rotate-[0.6deg]"
-            >
-              <span className="inline-block px-3 py-1 rounded-full bg-[#FFF2E6] text-[#C84D09] font-body font-semibold text-[11px] uppercase tracking-wide">
-                {way.occasion}
-              </span>
-              <h3 className="font-display font-bold text-xl text-[#1E1210] leading-snug">
-                {way.title}
-              </h3>
-              <p className="font-body text-sm text-[#5C4B44] leading-relaxed">
-                {way.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 10. Subscription Explainer (3 steps + link to /subscribe) */}
-      <section
-        aria-labelledby="sub-explainer-heading"
-        className="pdp-reveal rounded-[32px] p-7 sm:p-10 space-y-7"
-        style={{
-          background: "linear-gradient(135deg, #FFE8D2 0%, #FFF6EE 60%, #FFE4C8 100%)",
-        }}
-      >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="font-body font-semibold text-[11px] uppercase tracking-[0.12em] text-[#147A3B] flex items-center gap-1.5">
-              <RefreshCw className="w-3.5 h-3.5" />
-              Subscribe &amp; Save {product.subscriptionDiscountPct.value}%
-            </p>
-            <h2
-              id="sub-explainer-heading"
-              className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-[#1E1210] mt-1"
-            >
-              Freshly baked puffs, right on schedule.
-            </h2>
-          </div>
-          <Link
-            href="/subscribe"
-            onClick={() =>
-              trackEvent("subscribe_click", {
-                item_id: product.id,
-                source: "pdp_explainer",
-              })
-            }
-            className="snax-btn inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-xs sm:text-sm shrink-0"
-          >
-            <span>Explore Subscriptions</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            {
-              step: "01",
-              title: "Pick your flavours & units",
-              desc: "Choose single pouches or whole boxes of your favourite baked flavours.",
-            },
-            {
-              step: "02",
-              title: "Set your cadence",
-              desc: "Monthly (most popular) or every 2 weeks—always with 15% off automatically.",
-            },
-            {
-              step: "03",
-              title: "Stay in total control",
-              desc: "Swap flavours, skip a delivery, pause, or cancel anytime with one tap.",
-            },
-          ].map((s) => (
-            <div key={s.step} className="rounded-[22px] bg-white/90 p-5 space-y-2">
-              <span className="font-display font-extrabold text-sm text-[#C84D09]">
-                STEP {s.step}
-              </span>
-              <h3 className="font-display font-bold text-lg text-[#1E1210]">{s.title}</h3>
-              <p className="font-body text-xs sm:text-sm text-[#5C4B44] leading-relaxed">
-                {s.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 11. Complete Your Order (Other Flavours + Mix & Match Teaser with Progress Bar) */}
+      {/* 10. Complete Your Order (Other Flavours + Warm Amber-Peach Mix & Match Teaser) */}
       <section aria-labelledby="complete-order-heading" className="pdp-reveal space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -490,21 +588,26 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
           ))}
         </div>
 
-        {/* Mix & Match Teaser with Free-Shipping Progress Bar */}
-        <div className="rounded-[26px] bg-[#1E1210] text-[#FFF8F2] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Mix & Match Teaser — Warm Sunlit Amber-Peach Background (Distinct from Black Subscribe) */}
+        <div
+          className="rounded-[28px] text-[#1E1210] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_20px_48px_-18px_rgba(200,120,40,0.25)]"
+          style={{
+            background: "linear-gradient(135deg, #FFE6CE 0%, #FFD4AB 55%, #F8BC84 100%)",
+          }}
+        >
           <div className="space-y-2 max-w-xl">
-            <p className="font-body font-semibold text-[11px] uppercase tracking-[0.14em] text-[#FFB86C]">
+            <p className="font-body font-semibold text-[11px] uppercase tracking-[0.14em] text-[#9A3A08]">
               Mix &amp; Match Combo Maker
             </p>
-            <h3 className="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl leading-tight text-[#1E1210]">
               Build your own multi-flavour snack bundle.
             </h3>
-            <p className="font-body text-xs sm:text-sm text-[#FFF8F2]/80">
+            <p className="font-body text-xs sm:text-sm text-[#3D2B24]">
               Combine whole single-flavour pouches or boxes to unlock free shipping at ₹
               {FREE_SHIPPING_THRESHOLD}.
             </p>
             <div className="pt-2 space-y-1.5 max-w-md">
-              <div className="flex items-center justify-between text-[11px] font-body">
+              <div className="flex items-center justify-between text-[11px] font-body text-[#1E1210]">
                 <span>
                   {shippingRemaining === 0
                     ? "Free shipping unlocked in your cart!"
@@ -512,9 +615,9 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
                 </span>
                 <span className="font-display font-bold">{shippingPct}%</span>
               </div>
-              <div className="h-2 rounded-full bg-white/15 overflow-hidden">
+              <div className="h-2 rounded-full bg-white/60 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#82D943] transition-all duration-500"
+                  className="h-full rounded-full bg-[#147A3B] transition-all duration-500"
                   style={{ width: `${Math.max(6, shippingPct)}%` }}
                 />
               </div>
@@ -523,7 +626,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
 
           <Link
             href="/mix-and-match"
-            className="snax-btn inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[#FFF8F2] text-[#1E1210] font-body font-semibold text-sm hover:bg-[#FFE8D6] shrink-0"
+            className="snax-btn inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm hover:bg-[#3A231E] shrink-0"
           >
             <span>Build a Mix &amp; Match</span>
             <ArrowRight className="w-4 h-4" />
@@ -531,7 +634,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
         </div>
       </section>
 
-      {/* 12. Reviews & Tasters' Notes (No Fake Reviews; Real Empty State + Write-Review UI) */}
+      {/* 11. Reviews & Tasters' Notes (Honest Placeholder Empty State + Write-Review UI) */}
       <section id="reviews" aria-labelledby="reviews-heading" className="pdp-reveal space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -558,7 +661,6 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
           </button>
         </div>
 
-        {/* Summary & Reviews List OR Honest Empty State */}
         {hasRealReviews ? (
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-sm font-body text-[#1E1210]">
@@ -622,7 +724,6 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
           </div>
         )}
 
-        {/* Write-Review Form (UI only) */}
         {reviewFormOpen && (
           <form
             onSubmit={(e) => {
@@ -712,12 +813,12 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
         )}
       </section>
 
-      {/* 13. Curated Q&A Accordion + Ask Us on WhatsApp (No open comment box) */}
+      {/* 12. Curated Q&A — Hover-to-Open Accordion + Ask Us on WhatsApp */}
       <section aria-labelledby="pdp-qa-heading" className="pdp-reveal space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="font-body font-semibold text-[11px] uppercase tracking-[0.12em] text-[#C84D09]">
-              Common questions
+              Common questions · Hover to read
             </p>
             <h2
               id="pdp-qa-heading"
@@ -747,35 +848,51 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
 
         <div className="space-y-3">
           {product.questions.map((faq) => {
-            const isOpen = openFaqIds.includes(faq.id);
+            const isOpen = hoveredFaqId === faq.id || clickedFaqId === faq.id;
             const panelId = `pdp-faq-${faq.id}`;
             return (
               <div
                 key={faq.id}
-                className="rounded-[22px] bg-white shadow-[0_12px_28px_-16px_rgba(90,48,29,0.12)] overflow-hidden"
+                onMouseEnter={() => {
+                  setHoveredFaqId(faq.id);
+                  trackEvent("faq_open", { item_id: product.id, question: faq.question });
+                }}
+                onMouseLeave={() =>
+                  setHoveredFaqId((curr) => (curr === faq.id ? null : curr))
+                }
+                className={`rounded-[22px] transition-all duration-300 overflow-hidden ${
+                  isOpen
+                    ? "bg-[#FFF8F2] shadow-[0_16px_34px_-16px_rgba(90,48,29,0.16)]"
+                    : "bg-white shadow-[0_10px_24px_-16px_rgba(90,48,29,0.1)]"
+                }`}
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  onClick={() => toggleFaq(faq.id, faq.question)}
-                  className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#FFF8F2]/60 transition-colors"
+                  onClick={() => toggleFaqClick(faq.id, faq.question)}
+                  className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
                   <span className="font-display font-bold text-base sm:text-lg text-[#1E1210]">
                     {faq.question}
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 text-[#5C4B44] shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
+                      isOpen ? "rotate-180 text-[#C84D09]" : ""
                     }`}
                   />
                 </button>
                 <div
                   id={panelId}
-                  hidden={!isOpen}
-                  className="px-6 pb-5 pt-1 font-body text-sm text-[#5C4B44] leading-relaxed"
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
-                  {faq.answer}
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-5 pt-0.5 font-body text-sm text-[#5C4B44] leading-relaxed">
+                      {faq.answer}
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -783,7 +900,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
         </div>
       </section>
 
-      {/* 14. Conditional "Also Available On" — renders ONLY when >= 1 platform is flagged live */}
+      {/* 13. Conditional "Also Available On" */}
       {livePlatforms.length > 0 && (
         <section
           aria-labelledby="also-available-heading"
@@ -811,7 +928,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
         </section>
       )}
 
-      {/* 15. Delivery, Returns & Support Summary */}
+      {/* 14. Delivery, Returns & Support Summary */}
       <section
         aria-labelledby="delivery-summary-heading"
         className="pdp-reveal grid grid-cols-1 md:grid-cols-3 gap-4"
@@ -848,7 +965,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
         </div>
       </section>
 
-      {/* 16. Back-in-Stock Email Sign-Up (UI only, shown ONLY when product is marked out of stock) */}
+      {/* 15. Back-in-Stock Email Sign-Up (UI only, shown ONLY when out of stock) */}
       {!product.inStock && (
         <section
           id="back-in-stock"
