@@ -14,8 +14,6 @@ import {
   Sparkles,
   RefreshCw,
   Bell,
-  Package,
-  Calendar,
   ArrowRight,
   Wheat,
   Flame,
@@ -134,86 +132,56 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
 
   return (
     <div className="space-y-16 lg:space-y-20">
-      {/* 5. Clean 4-Pointer Top Benefits Bar (100% Vegetarian Logo + Made with Jowar + Oven-Baked + Airy & Crispy) */}
+      {/* 5. Top Nutrition Highlights (Upper Level: Sugar, Fat, Protein, Calories) + Lower Benefits Strip */}
       <section
-        aria-label="Key product highlights"
+        aria-label="Key nutritional highlights and pack facts"
         className="pdp-reveal rounded-[28px] bg-white shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] overflow-hidden"
       >
+        {/* Upper Level: 4 Major Nutritional Highlights (Sugar <1%, Fat, Protein, Calories) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1E1210]/8">
-          {/* Pointer 1: Single 100% Vegetarian with official green Veg mark */}
-          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
-            <span
-              aria-hidden="true"
-              className="w-7 h-7 rounded-[6px] border-2 border-[#147A3B] flex items-center justify-center bg-[#E6F4DB]/50"
+          {[sugarStat, fatStat, proteinStat, calStat].filter(Boolean).map((stat) => (
+            <div
+              key={stat!.label}
+              className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-1"
             >
-              <span className="w-3 h-3 rounded-full bg-[#147A3B]" />
-            </span>
-            <p className="font-body font-semibold text-sm text-[#1E1210]">100% Vegetarian</p>
-          </div>
-
-          {/* Pointer 2: Made with Jowar */}
-          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-[#FFF2E6] flex items-center justify-center">
-              <Wheat className="w-4 h-4 text-[#C84D09]" />
-            </span>
-            <p className="font-body font-semibold text-sm text-[#1E1210]">
-              {product.line === "oats" ? "Whole Grain Oats" : "Made with Jowar"}
-            </p>
-          </div>
-
-          {/* Pointer 3: Oven-Baked */}
-          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-[#FFF2E6] flex items-center justify-center">
-              <Flame className="w-4 h-4 text-[#C84D09]" />
-            </span>
-            <p className="font-body font-semibold text-sm text-[#1E1210]">Oven-Baked</p>
-          </div>
-
-          {/* Pointer 4: Airy & Crispy */}
-          <div className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-[#FFF2E6] flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-[#C84D09]" />
-            </span>
-            <p className="font-body font-semibold text-sm text-[#1E1210]">Airy &amp; Crispy</p>
-          </div>
+              <p className="font-body font-semibold text-[11px] uppercase tracking-[0.1em] text-[#5C4B44]">
+                {stat!.label}
+              </p>
+              <p className="font-display font-extrabold text-2xl sm:text-[28px] text-[#1E1210] tracking-[-0.03em] leading-tight">
+                {stat!.value}
+              </p>
+              <p className="font-body text-[11px] text-[#147A3B] font-medium">
+                {stat!.sub}
+              </p>
+            </div>
+          ))}
         </div>
 
-        {/* Slim Lab-Verified Nutrition & Pack Meta Bar */}
-        <div className="bg-[#FFF8F2] border-t border-[#1E1210]/8 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-body text-[#5C4B44]">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-            {sugarStat && (
-              <span>
-                Sugar: <strong className="text-[#147A3B]">{sugarStat.value}</strong>
+        {/* Lower Level: 100% Vegetarian Logo + Made with Jowar + Oven-Baked + Airy & Crispy (No Net Qty, No Shelf Life) */}
+        <div className="bg-[#FFF8F2] border-t border-[#1E1210]/8 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-xs font-body text-[#1E1210]">
+          {product.vegetarianMark && (
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#147A3B]">
+              <span
+                aria-hidden="true"
+                className="w-4 h-4 rounded-[3px] border border-[#147A3B] flex items-center justify-center"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#147A3B]" />
               </span>
-            )}
-            {fatStat && (
-              <span>
-                Fat: <strong className="text-[#1E1210]">{fatStat.value}</strong>
-              </span>
-            )}
-            {proteinStat && (
-              <span>
-                Protein: <strong className="text-[#1E1210]">{proteinStat.value}</strong>{" "}
-                <span className="opacity-75">({proteinStat.sub})</span>
-              </span>
-            )}
-            {calStat && (
-              <span>
-                Calories: <strong className="text-[#1E1210]">{calStat.value}</strong>
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5 text-[#C84D09]" />
-              Net Qty: <strong className="text-[#1E1210]">{formatConfirmable(product.netQuantity)}</strong>
+              100% Vegetarian
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#C84D09]" />
-              Shelf Life: <strong className="text-[#1E1210]">{formatConfirmable(product.shelfLife)}</strong>
-            </span>
-          </div>
+          )}
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Wheat className="w-3.5 h-3.5 text-[#C84D09]" />
+            {product.line === "oats" ? "Whole Grain Oats" : "Made with Jowar"}
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Flame className="w-3.5 h-3.5 text-[#C84D09]" />
+            Oven-Baked
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Sparkles className="w-3.5 h-3.5 text-[#C84D09]" />
+            Airy &amp; Crispy
+          </span>
         </div>
       </section>
 
@@ -448,7 +416,7 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
               </table>
             </div>
             <p className="font-body text-[11px] text-[#5C4B44] mt-3 leading-relaxed">
-              Approximate lab-tested values. Always refer to the printed nutrition panel on your physical pack for batch-verified figures.
+              *BLQ = Below Limit of Quantification (figure in brackets indicates limit of quantification). Always refer to the printed nutrition panel on your physical pack for batch-verified figures.
             </p>
           </div>
         </div>
