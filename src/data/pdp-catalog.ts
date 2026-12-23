@@ -708,8 +708,15 @@ export const PDP_CATALOG: PdpProduct[] = [
   },
 ];
 
+const SLUG_ALIASES: Record<string, string> = {
+  "cream-and-onion": "cream-onion",
+  "cheese-and-herbs": "cheese-herbs",
+  "tomato-and-oregano": "tomato-oregano",
+};
+
 export function getPdpProductBySlug(slug: string): PdpProduct | undefined {
-  return PDP_CATALOG.find((p) => p.slug === slug);
+  const normalized = SLUG_ALIASES[slug] ?? slug;
+  return PDP_CATALOG.find((p) => p.slug === normalized);
 }
 
 export function getWhatsAppUrl(message: string): string {

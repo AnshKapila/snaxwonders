@@ -226,7 +226,7 @@ export default function ShopPage() {
               {/* Fixed Combo Pack Card */}
               {showCombo && (
                 <article
-                  onClick={() => router.push("/mix-and-match")}
+                  onClick={() => router.push(`/product/${FIXED_COMBO.slug}`)}
                   className="snax-card bg-white rounded-[28px] overflow-hidden flex flex-col cursor-pointer"
                 >
                   <div

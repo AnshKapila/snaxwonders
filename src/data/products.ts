@@ -46,7 +46,7 @@ export const FREE_SHIPPING_THRESHOLD = 499;
 export const PRODUCTS: ProductSku[] = [
   {
     id: "cream-onion",
-    slug: "cream-and-onion",
+    slug: "cream-onion",
     index: "01",
     line: "Jowar Puffs",
     name: "Cream & Onion",
@@ -95,7 +95,7 @@ export const PRODUCTS: ProductSku[] = [
   },
   {
     id: "cheese-herbs",
-    slug: "cheese-and-herbs",
+    slug: "cheese-herbs",
     index: "02",
     line: "Jowar Puffs",
     name: "Cheese & Herbs",
@@ -143,7 +143,7 @@ export const PRODUCTS: ProductSku[] = [
   },
   {
     id: "tomato-oregano",
-    slug: "tomato-and-oregano",
+    slug: "tomato-oregano",
     index: "03",
     line: "Jowar Puffs",
     name: "Tomato & Oregano",
