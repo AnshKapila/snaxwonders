@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Flame, ShieldCheck, Sparkles, Wheat } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Sparkles, Wheat } from "lucide-react";
 
 interface LabFlavourStats {
   slug: string;
@@ -93,10 +93,10 @@ export function NutritionOverviewBand() {
               Lab-Tested Nutrition · Real Numbers
             </p>
             <h2 className="font-display font-extrabold text-[38px] sm:text-[52px] lg:text-[60px] leading-[0.98] tracking-[-0.04em] text-[#1E1210]">
-              Under 1% sugar. Under 3% fat. Over 11% protein.
+              &lt; 1% sugar. &lt; 3% fat. Over 11% protein.
             </h2>
             <p className="font-body text-sm sm:text-base text-[#5C4B44] leading-relaxed max-w-xl">
-              Because our jowar puffs are oven-baked—not deep-fried—every 20 g pack delivers crisp, bold crunch at under 81 kcal with virtually no sugar or trans fat.
+              Because our jowar puffs are oven-baked—not deep-fried—every 20 g pack packs dietary fiber and protein with &lt; 1% sugar (BLQ 1.0), &lt; 3% fat, and under 81 kcal.
             </p>
           </div>
 
@@ -128,8 +128,23 @@ export function NutritionOverviewBand() {
           </div>
         </div>
 
-        {/* 4 Headline Lab-Tested Metric Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 3 Primary Focus Cards: Dietary Fiber, Total Sugar (< 1%), and Protein */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="rounded-[26px] bg-white p-6 sm:p-7 shadow-[0_18px_40px_-18px_rgba(90,48,29,0.14)] space-y-2">
+            <span className="inline-flex w-10 h-10 rounded-xl bg-[#E6F4DB] items-center justify-center">
+              <Wheat className="w-5 h-5 text-[#147A3B]" />
+            </span>
+            <p className="font-body font-semibold text-xs uppercase tracking-[0.12em] text-[#5C4B44] pt-1">
+              Dietary Fiber
+            </p>
+            <p className="font-display font-extrabold text-4xl text-[#1E1210] tracking-[-0.03em]">
+              {current.fiber100}
+            </p>
+            <p className="font-body text-xs text-[#5C4B44]">
+              per 100 g · wholesome baked jowar grain
+            </p>
+          </div>
+
           <div className="rounded-[26px] bg-white p-6 sm:p-7 shadow-[0_18px_40px_-18px_rgba(90,48,29,0.14)] space-y-2">
             <span className="inline-flex w-10 h-10 rounded-xl bg-[#E6F4DB] items-center justify-center">
               <Sparkles className="w-5 h-5 text-[#147A3B]" />
@@ -138,40 +153,10 @@ export function NutritionOverviewBand() {
               Total Sugar
             </p>
             <p className="font-display font-extrabold text-4xl text-[#1E1210] tracking-[-0.03em]">
-              &lt;1%
+              &lt; 1%
             </p>
             <p className="font-body text-xs text-[#5C4B44]">
-              {current.sugar100} per 100 g · <strong>{current.sugarPack}</strong> per 20 g pack
-            </p>
-          </div>
-
-          <div className="rounded-[26px] bg-white p-6 sm:p-7 shadow-[0_18px_40px_-18px_rgba(90,48,29,0.14)] space-y-2">
-            <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF0E2] items-center justify-center">
-              <Flame className="w-5 h-5 text-[#C84D09]" />
-            </span>
-            <p className="font-body font-semibold text-xs uppercase tracking-[0.12em] text-[#5C4B44] pt-1">
-              Total Fat
-            </p>
-            <p className="font-display font-extrabold text-4xl text-[#1E1210] tracking-[-0.03em]">
-              {current.fat100}
-            </p>
-            <p className="font-body text-xs text-[#5C4B44]">
-              per 100 g · just <strong>{current.fatPack}</strong> per 20 g pack
-            </p>
-          </div>
-
-          <div className="rounded-[26px] bg-white p-6 sm:p-7 shadow-[0_18px_40px_-18px_rgba(90,48,29,0.14)] space-y-2">
-            <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF0E2] items-center justify-center">
-              <Wheat className="w-5 h-5 text-[#C84D09]" />
-            </span>
-            <p className="font-body font-semibold text-xs uppercase tracking-[0.12em] text-[#5C4B44] pt-1">
-              Protein
-            </p>
-            <p className="font-display font-extrabold text-4xl text-[#1E1210] tracking-[-0.03em]">
-              {current.protein100}
-            </p>
-            <p className="font-body text-xs text-[#5C4B44]">
-              per 100 g · <strong>{current.proteinPack}</strong> per 20 g pack
+              BLQ (1.0)* per 100 g · <strong>{current.sugarPack}</strong> per 20 g pack
             </p>
           </div>
 
@@ -180,26 +165,34 @@ export function NutritionOverviewBand() {
               <ShieldCheck className="w-5 h-5 text-[#FFB86C]" />
             </span>
             <p className="font-body font-semibold text-xs uppercase tracking-[0.12em] text-[#FFB86C] pt-1">
-              Calories / Pack
+              Protein
             </p>
             <p className="font-display font-extrabold text-4xl text-[#FFF8F2] tracking-[-0.03em]">
-              {current.energyPack}
+              {current.protein100}
             </p>
             <p className="font-body text-xs text-[#FFF8F2]/75">
-              per 20 g launch pack ({current.energy100} / 100 g)
+              per 100 g · <strong>{current.proteinPack}</strong> per 20 g pack
             </p>
           </div>
         </div>
 
-        {/* Supporting Micronutrients & Clean-Label Strip + Direct PDP Link */}
+        {/* Supporting Metrics Strip (Low Fat < 3%, Calories, Calcium, Sodium, Trans Fat) + Direct PDP Link */}
         <div className="rounded-[26px] bg-white/95 px-6 py-5 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.1)] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 flex-1">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-6 flex-1">
             <div>
               <p className="font-body text-[11px] uppercase tracking-wider text-[#5C4B44]">
-                Dietary Fiber
+                Total Fat (&lt; 3%)
               </p>
               <p className="font-display font-bold text-lg text-[#1E1210]">
-                {current.fiber100} <span className="font-body font-normal text-xs text-[#5C4B44]">/ 100g</span>
+                {current.fat100} <span className="font-body font-normal text-xs text-[#5C4B44]">/ 100g</span>
+              </p>
+            </div>
+            <div>
+              <p className="font-body text-[11px] uppercase tracking-wider text-[#5C4B44]">
+                Calories / Pack
+              </p>
+              <p className="font-display font-bold text-lg text-[#1E1210]">
+                {current.energyPack} <span className="font-body font-normal text-xs text-[#5C4B44]">/ 20g</span>
               </p>
             </div>
             <div>
@@ -220,10 +213,10 @@ export function NutritionOverviewBand() {
             </div>
             <div>
               <p className="font-body text-[11px] uppercase tracking-wider text-[#5C4B44]">
-                Trans Fat &amp; Cholesterol
+                Trans Fat &amp; Chol.
               </p>
               <p className="font-display font-bold text-lg text-[#147A3B]">
-                0 g <span className="font-body font-normal text-xs text-[#5C4B44]">(BLQ)</span>
+                BLQ <span className="font-body font-normal text-xs text-[#5C4B44]">(0.01 / 1.0)</span>
               </p>
             </div>
           </div>
@@ -236,6 +229,10 @@ export function NutritionOverviewBand() {
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
+
+        <p className="font-body text-[11px] text-[#5C4B44]">
+          *BLQ = Below Limit of Quantification (figure in brackets indicates limit of quantification).
+        </p>
       </div>
     </section>
   );

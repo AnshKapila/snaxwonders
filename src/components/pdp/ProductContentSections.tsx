@@ -124,11 +124,18 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
   const shippingPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const shippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
-  // Pull verified headline metrics for the compact nutrition bar
-  const sugarStat = product.nutritionHighlights.find((h) => h.label === "Total Sugar");
+  // Pull verified headline metrics for PDP upper bar: Calcium, Low Fat, Dietary Fiber, Protein
+  const calciumStat = product.nutritionHighlights.find((h) => h.label === "Calcium");
   const fatStat = product.nutritionHighlights.find((h) => h.label === "Total Fat");
+  const fiberStat = product.nutritionHighlights.find((h) => h.label === "Dietary Fiber");
   const proteinStat = product.nutritionHighlights.find((h) => h.label === "Protein");
-  const calStat = product.nutritionHighlights.find((h) => h.label === "Calories");
+
+  const pdpUpperStats = [
+    calciumStat ? { ...calciumStat, displayLabel: "Calcium" } : null,
+    fatStat ? { ...fatStat, displayLabel: "Low Fat" } : null,
+    fiberStat ? { ...fiberStat, displayLabel: "Fiber" } : null,
+    proteinStat ? { ...proteinStat, displayLabel: "Protein" } : null,
+  ].filter((s): s is { label: string; displayLabel: string; value: string; sub: string } => Boolean(s));
 
   return (
     <div className="space-y-16 lg:space-y-20">
@@ -137,21 +144,21 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
         aria-label="Key nutritional highlights and pack facts"
         className="pdp-reveal rounded-[28px] bg-white shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] overflow-hidden"
       >
-        {/* Upper Level: 4 Major Nutritional Highlights (Sugar <1%, Fat, Protein, Calories) */}
+        {/* Upper Level: 4 Major Nutritional Highlights (Calcium, Low Fat, Fiber, Protein) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1E1210]/8">
-          {[sugarStat, fatStat, proteinStat, calStat].filter(Boolean).map((stat) => (
+          {pdpUpperStats.map((stat) => (
             <div
-              key={stat!.label}
+              key={stat.displayLabel}
               className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-1"
             >
               <p className="font-body font-semibold text-[11px] uppercase tracking-[0.1em] text-[#5C4B44]">
-                {stat!.label}
+                {stat.displayLabel}
               </p>
               <p className="font-display font-extrabold text-2xl sm:text-[28px] text-[#1E1210] tracking-[-0.03em] leading-tight">
-                {stat!.value}
+                {stat.value}
               </p>
               <p className="font-body text-[11px] text-[#147A3B] font-medium">
-                {stat!.sub}
+                {stat.sub}
               </p>
             </div>
           ))}
