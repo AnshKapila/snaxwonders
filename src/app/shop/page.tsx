@@ -116,7 +116,7 @@ export default function ShopPage() {
                     >
                       <div className="snax-card-glare z-[5]" />
                       <div className="w-[210px] h-[210px] rounded-full bg-white/30 blur-xl absolute pointer-events-none z-[4]" />
-                      <PuffConfettiBurst />
+                      <PuffConfettiBurst flavourId={sku.id} />
                       {sku.isFoundersPick && (
                         <span className="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wide">
                           Founder&apos;s Pick
@@ -237,17 +237,40 @@ export default function ShopPage() {
                         "radial-gradient(circle at 50% 40%, #FFF3E2 0%, #FFD4AE 65%, #F2A86B 100%)",
                     }}
                   >
-                    <span className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wide">
+                    <span className="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-md bg-[#1E1210]/85 text-[#FFF8F2] font-body font-semibold text-[10px] uppercase tracking-wide">
                       Tasting Pack
                     </span>
-                    <div className="snax-card-pouch relative z-10 w-[172px] h-[226px]">
-                      <Image
-                        src={FIXED_COMBO.image}
-                        alt={FIXED_COMBO.name}
-                        fill
-                        sizes="180px"
-                        className="object-contain"
-                      />
+                    <div className="snax-card-pouch relative z-10 w-[236px] h-[226px] flex items-center justify-center">
+                      {/* Left: Tomato & Oregano */}
+                      <div className="absolute left-0 top-6 w-[112px] h-[158px] -rotate-[13deg] drop-shadow-[0_14px_18px_rgba(30,18,16,0.28)]">
+                        <Image
+                          src="/images/products/tomato-oregano.png"
+                          alt="Tomato & Oregano Jowar Puffs"
+                          fill
+                          sizes="120px"
+                          className="object-contain"
+                        />
+                      </div>
+                      {/* Right: Cheese & Herbs */}
+                      <div className="absolute right-0 top-6 w-[112px] h-[158px] rotate-[13deg] drop-shadow-[0_14px_18px_rgba(30,18,16,0.28)]">
+                        <Image
+                          src="/images/products/cheese-herbs.png"
+                          alt="Cheese & Herbs Jowar Puffs"
+                          fill
+                          sizes="120px"
+                          className="object-contain"
+                        />
+                      </div>
+                      {/* Center Front: Cream & Onion */}
+                      <div className="relative z-10 w-[132px] h-[186px] drop-shadow-[0_18px_22px_rgba(30,18,16,0.34)]">
+                        <Image
+                          src="/images/products/cream-onion.png"
+                          alt="Cream & Onion Jowar Puffs"
+                          fill
+                          sizes="140px"
+                          className="object-contain"
+                        />
+                      </div>
                     </div>
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4 bg-white">

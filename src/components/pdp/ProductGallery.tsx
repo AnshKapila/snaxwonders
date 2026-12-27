@@ -87,19 +87,54 @@ export function ProductGallery({
             </div>
           )
         ) : activeItem.src ? (
-          <Image
-            key={activeItem.id}
-            src={activeItem.src}
-            alt={activeItem.alt}
-            fill
-            priority={activeIndex === 0}
-            sizes="(max-width: 1024px) 100vw, 48vw"
-            className={
-              activeItem.isTransparentCutout
-                ? "object-contain p-7 sm:p-10 drop-shadow-[0_22px_28px_rgba(30,18,16,0.28)]"
-                : "object-cover"
-            }
-          />
+          activeItem.id === "combo-pack-hero" ? (
+            <div className="relative w-[300px] sm:w-[390px] h-[290px] sm:h-[360px] flex items-center justify-center">
+              <div className="absolute left-0 sm:left-2 top-8 w-[142px] sm:w-[186px] h-[200px] sm:h-[262px] -rotate-[13deg] drop-shadow-[0_18px_24px_rgba(30,18,16,0.3)]">
+                <Image
+                  src="/images/products/tomato-oregano.png"
+                  alt="Tomato & Oregano Jowar Puffs"
+                  fill
+                  priority
+                  sizes="200px"
+                  className="object-contain"
+                />
+              </div>
+              <div className="absolute right-0 sm:right-2 top-8 w-[142px] sm:w-[186px] h-[200px] sm:h-[262px] rotate-[13deg] drop-shadow-[0_18px_24px_rgba(30,18,16,0.3)]">
+                <Image
+                  src="/images/products/cheese-herbs.png"
+                  alt="Cheese & Herbs Jowar Puffs"
+                  fill
+                  priority
+                  sizes="200px"
+                  className="object-contain"
+                />
+              </div>
+              <div className="relative z-10 w-[166px] sm:w-[218px] h-[236px] sm:h-[308px] drop-shadow-[0_24px_30px_rgba(30,18,16,0.36)]">
+                <Image
+                  src="/images/products/cream-onion.png"
+                  alt="Cream & Onion Jowar Puffs"
+                  fill
+                  priority
+                  sizes="220px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+          ) : (
+            <Image
+              key={activeItem.id}
+              src={activeItem.src}
+              alt={activeItem.alt}
+              fill
+              priority={activeIndex === 0}
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className={
+                activeItem.isTransparentCutout
+                  ? "object-contain p-7 sm:p-10 drop-shadow-[0_22px_28px_rgba(30,18,16,0.28)]"
+                  : "object-cover"
+              }
+            />
+          )
         ) : (
           <div className="w-full h-full bg-[#FFF6EE]/90 text-[#1E1210] flex flex-col items-center justify-center text-center p-8 gap-2.5">
             <div className="w-14 h-14 rounded-2xl bg-[#1E1210]/8 flex items-center justify-center">

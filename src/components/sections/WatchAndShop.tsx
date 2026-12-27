@@ -118,8 +118,8 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                   <div className="snax-card-glare z-[5]" />
                   <div className="w-[220px] h-[220px] rounded-full bg-white/30 blur-xl absolute pointer-events-none z-[4]" />
 
-                  {/* Real Jowar & Puff Radial Confetti Burst BEHIND packet (z-[6]) */}
-                  <PuffConfettiBurst />
+                  {/* Flavour-Specific Ingredient Burst BEHIND packet (z-[6]) */}
+                  <PuffConfettiBurst flavourId={sku.id} />
 
                   {/* Simple Non-White Founder's Pick Tag */}
                   {sku.isFoundersPick && (
