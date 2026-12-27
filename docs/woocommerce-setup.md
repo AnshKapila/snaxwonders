@@ -42,10 +42,9 @@ If LiteSpeed Cache or another cache plugin is active, turn off REST API caching,
 Open `https://store.snaxwonders.com/wp-json/wc/store/v1/products` in a browser. You should see your products as text.
 
 ## 6. Connect the website
-The frontend is its own Hostinger website, separate from the store. Pushing to the `deploy` branch publishes it through `.github/workflows/deploy.yml`, which needs two settings in GitHub under **Settings → Secrets and variables → Actions**:
+The frontend is its own Hostinger website, separate from the store. Pushing to the `deploy` branch publishes it through `.github/workflows/deploy.yml`, which needs one setting in GitHub under **Settings → Secrets and variables → Actions**:
 
 - Secret `HOSTINGER_API_TOKEN`: the API token from hPanel.
-- Variable `HOSTINGER_DOMAIN`: the frontend's domain. **Never the store's**, because a deploy replaces everything on that website.
 
 Production builds read `https://store.snaxwonders.com` by default. For local work, copy `.env.example` to `.env.local`.
 
