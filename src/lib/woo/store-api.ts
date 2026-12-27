@@ -5,6 +5,9 @@ import type { Cart, CartItem, LiveCatalog } from "./types";
 
 const TIMEOUT_MS = 10_000;
 
+/** Used by production builds unless WOO_STORE_URL says otherwise. It is a public address, not a secret. */
+const LIVE_STORE_URL = "https://store.snaxwonders.com";
+
 export class StoreError extends Error {
   constructor(message: string, readonly status: number) {
     super(message);
@@ -37,7 +40,10 @@ interface WooCart {
 }
 
 function apiBase(): string | null {
-  const url = process.env.WOO_STORE_URL?.trim().replace(/\/+$/, "");
+  const configured =
+    process.env.WOO_STORE_URL ??
+    (process.env.NODE_ENV === "production" ? LIVE_STORE_URL : undefined);
+  const url = configured?.trim().replace(/\/+$/, "");
   return url ? `${url}/wp-json/wc/store/v1` : null;
 }
 

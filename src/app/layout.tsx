@@ -1,31 +1,10 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Noto_Sans_Devanagari, Poppins } from "next/font/google";
+import "./fonts/fonts.css";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CartProvider } from "@/components/CartContext";
 import { CatalogProvider } from "@/components/CatalogContext";
 import { getLiveCatalog } from "@/lib/woo/store-api";
-
-const bricolageGrotesque = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["600", "700", "800"],
-  variable: "--font-devanagari",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin", "devanagari"],
-  weight: ["400", "500", "600"],
-  variable: "--font-poppins",
-  display: "swap",
-});
 
 // Pages refresh WooCommerce prices and stock at most once a minute.
 export const revalidate = 60;
@@ -50,7 +29,7 @@ export default async function RootLayout({
   const catalog = await getLiveCatalog();
 
   return (
-    <html lang="en" className={`${bricolageGrotesque.variable} ${notoDevanagari.variable} ${poppins.variable}`}>
+    <html lang="en">
       <body className="bg-[#FFF4EA] text-[#1E1210] font-body antialiased">
         <SmoothScrollProvider>
           <CatalogProvider catalog={catalog}>

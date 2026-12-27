@@ -1,0 +1,64 @@
+# Every push to the deploy branch builds the site and publishes it to Hostinger.
+# Needs a repository secret HOSTINGER_API_TOKEN and a repository variable HOSTINGER_DOMAIN.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [deploy]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+env:
+  CLI_VERSION: 11.1.1
+  CLI_INSTALLER_SHA256: 16d1041e068286251d9025af646b2895d1467e1fcff8b4b97d95254c632c9175
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # A deploy replaces everything on the target website, so never let it reach WordPress.
+      - name: Check the target website
+        env:
+          TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          DOMAIN: ${{ vars.HOSTINGER_DOMAIN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::error::Add the HOSTINGER_API_TOKEN secret first."; exit 1; fi
+          if [ -z "$DOMAIN" ]; then echo "::error::Add the HOSTINGER_DOMAIN variable first."; exit 1; fi
+          if ! printf '%s' "$DOMAIN" | grep -qxE '[a-z0-9-]+(\.[a-z0-9-]+)+'; then
+            echo "::error::HOSTINGER_DOMAIN must be a bare lowercase domain, without https:// or slashes."; exit 1
+          fi
+          case "$DOMAIN" in
+            store.*) echo "::error::HOSTINGER_DOMAIN is the WordPress store. Refusing to overwrite it."; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Catch a broken build here, before the live site is touched.
+      - run: npm ci
+      - run: npm run build
+
+      - name: Install the Hostinger CLI
+        run: |
+          curl -fsSL -o /tmp/install.sh "https://github.com/hostinger/api-cli/releases/download/v${CLI_VERSION}/install.sh"
+          echo "${CLI_INSTALLER_SHA256}  /tmp/install.sh" | sha256sum --check
+          HOSTINGER_VERSION="$CLI_VERSION" sh /tmp/install.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Deploy
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          DOMAIN: ${{ vars.HOSTINGER_DOMAIN }}
+        run: >
+          hostinger up . --domain "$DOMAIN" --type nodejs --app-type next
+          --node-version 22 --source upload --message "Commit ${GITHUB_SHA::7}" --yes
