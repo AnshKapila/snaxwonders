@@ -94,16 +94,29 @@ export default function OurStoryPage() {
           }}
         >
           <div className="max-w-[1312px] mx-auto space-y-10">
-            <div className="rounded-[28px] bg-white p-7 sm:p-10 shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] space-y-3">
-              <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
-                Meet Our Founders
-              </p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1E1210]">
-                Shiva Pawar &amp; Shama Pawar
-              </h2>
-              <p className="font-body text-sm sm:text-base text-[#5C4B44] max-w-2xl leading-relaxed">
-                Founders and Directors, Opa A.H. Food &amp; Beverage Pvt. Ltd. Together, Shiva and Shama share an ambition to make familiar Indian grains appealing in fresh, flavourful snack formats.
-              </p>
+            <div className="rounded-[28px] bg-white p-7 sm:p-10 shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-5">
+                <div className="relative w-full aspect-[4/3] rounded-[22px] overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/editorial/founders-couple.jpg"
+                    alt="Shiva Pawar and Shama Pawar — Founders and Directors of Opa A.H. Food & Beverage Pvt. Ltd."
+                    fill
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              <div className="md:col-span-7 space-y-3">
+                <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
+                  Meet Our Founders
+                </p>
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1E1210]">
+                  Shiva Pawar &amp; Shama Pawar
+                </h2>
+                <p className="font-body text-sm sm:text-base text-[#5C4B44] max-w-2xl leading-relaxed">
+                  Founders and Directors, Opa A.H. Food &amp; Beverage Pvt. Ltd. Together, Shiva and Shama share an ambition to make familiar Indian grains appealing in fresh, flavourful snack formats.
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
