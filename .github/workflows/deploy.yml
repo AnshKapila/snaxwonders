@@ -5,6 +5,7 @@ name: Deploy to Hostinger
 on:
   push:
     branches: [deploy]
+  workflow_dispatch: # "Run workflow" button on GitHub: choose the deploy branch to redeploy it.
 
 permissions:
   contents: read
@@ -21,6 +22,7 @@ env:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/deploy'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -51,13 +53,19 @@ jobs:
       - name: Deploy
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
-        run: >
-          hostinger up . --domain "$DOMAIN" --type nodejs --app-type next
-          --node-version 22 --source upload --message "Commit ${GITHUB_SHA::7}" --yes
+        run: |
+          echo "$GITHUB_SHA" > public/version.txt
+          hostinger up . --domain "$DOMAIN" --type nodejs --app-type next \
+            --node-version 22 --source upload --message "Commit ${GITHUB_SHA::7}" --yes
 
       - name: Check the live site
         run: |
           get() { curl -fsS --retry 6 --retry-delay 10 --retry-all-errors --max-time 20 "https://$DOMAIN$1"; }
+          for i in {1..30}; do
+            [ "$(curl -fsS --max-time 20 "https://$DOMAIN/version.txt?v=$GITHUB_SHA-$i")" = "$GITHUB_SHA" ] && live=1 && break
+            sleep 10
+          done
+          if [ -z "$live" ]; then echo "::error::The site is not serving this version yet."; exit 1; fi
           get / > /dev/null
           get /checkout > /dev/null
           get /api/cart | jq -e '.cart.items' > /dev/null
