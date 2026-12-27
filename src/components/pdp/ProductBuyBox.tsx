@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { Plus, Minus, Truck, ShieldCheck, RotateCcw, MessageCircle, MapPin } from "lucide-react";
+import type { LivePdpProduct } from "@/lib/woo/overlay";
+import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
 import type {
-  PdpProduct,
   PurchaseType,
   SubscriptionFrequency,
 } from "@/data/pdp-catalog";
@@ -12,7 +13,7 @@ import { PurchaseTypeSelector } from "@/components/PurchaseTypeSelector";
 import { trackEvent } from "@/lib/analytics";
 
 export interface ProductBuyBoxProps {
-  product: PdpProduct;
+  product: LivePdpProduct;
   unit: "pouch" | "box";
   purchaseType: PurchaseType;
   frequency: SubscriptionFrequency;
@@ -160,17 +161,19 @@ export function ProductBuyBox({
       </div>
 
       {/* Reusable Purchase Type Selector (Defaults to One-time purchase) */}
-      <PurchaseTypeSelector
-        basePrice={basePrice}
-        discountPct={discountPct}
-        purchaseType={purchaseType}
-        frequency={frequency}
-        onPurchaseTypeChange={onPurchaseTypeChange}
-        onFrequencyChange={onFrequencyChange}
-      />
+      {SUBSCRIPTIONS_ENABLED && (
+        <PurchaseTypeSelector
+          basePrice={basePrice}
+          discountPct={discountPct}
+          purchaseType={purchaseType}
+          frequency={frequency}
+          onPurchaseTypeChange={onPurchaseTypeChange}
+          onFrequencyChange={onFrequencyChange}
+        />
+      )}
 
       {/* Quantity Stepper + Full-Width Add to Cart (or Out-of-Stock Notice) */}
-      {product.inStock ? (
+      {product.stock[unit] ? (
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="inline-flex items-center justify-between h-[54px] rounded-full bg-[#FFF4EA] px-2.5 shrink-0">
             <button

@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import type { PdpProduct, PurchaseType } from "@/data/pdp-catalog";
+import type { PurchaseType } from "@/data/pdp-catalog";
+import type { LivePdpProduct } from "@/lib/woo/overlay";
 
 interface StickyMobileBarProps {
-  product: PdpProduct;
+  product: LivePdpProduct;
   unit: "pouch" | "box";
   purchaseType: PurchaseType;
   qty: number;
@@ -62,7 +63,7 @@ export function StickyMobileBar({
           </p>
         </div>
 
-        {product.inStock ? (
+        {product.stock[unit] ? (
           <button
             type="button"
             onClick={onAddToCart}

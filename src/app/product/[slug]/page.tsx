@@ -2,6 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PDP_CATALOG, getPdpProductBySlug } from "@/data/pdp-catalog";
+import { getLiveCatalog } from "@/lib/woo/store-api";
+import { withLiveOffers } from "@/lib/woo/overlay";
 import { ProductPageClient } from "@/components/pdp/ProductPageClient";
 
 const SITE_URL = "https://snaxwonders.com";
@@ -55,11 +57,13 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getPdpProductBySlug(slug);
+  const catalogProduct = getPdpProductBySlug(slug);
 
-  if (!product) {
+  if (!catalogProduct) {
     notFound();
   }
+
+  const product = withLiveOffers(catalogProduct, await getLiveCatalog());
 
   const productUrl = `${SITE_URL}/product/${product.slug}/`;
   const imageUrls = product.media

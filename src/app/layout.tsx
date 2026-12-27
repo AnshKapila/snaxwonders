@@ -3,6 +3,8 @@ import { Bricolage_Grotesque, Noto_Sans_Devanagari, Poppins } from "next/font/go
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CartProvider } from "@/components/CartContext";
+import { CatalogProvider } from "@/components/CatalogContext";
+import { getLiveCatalog } from "@/lib/woo/store-api";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -25,6 +27,9 @@ const poppins = Poppins({
   display: "swap",
 });
 
+// Pages refresh WooCommerce prices and stock at most once a minute.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Snaxwonders Jowar Puffs | Desi Grain. Global Taste.",
   description:
@@ -37,16 +42,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const catalog = await getLiveCatalog();
+
   return (
     <html lang="en" className={`${bricolageGrotesque.variable} ${notoDevanagari.variable} ${poppins.variable}`}>
       <body className="bg-[#FFF4EA] text-[#1E1210] font-body antialiased">
         <SmoothScrollProvider>
-          <CartProvider>{children}</CartProvider>
+          <CatalogProvider catalog={catalog}>
+            <CartProvider>{children}</CartProvider>
+          </CatalogProvider>
         </SmoothScrollProvider>
       </body>
     </html>

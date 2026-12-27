@@ -1,0 +1,8 @@
+Type,SKU,Name,Published,Visibility in catalog,Short description,Tax status,In stock?,Regular price
+simple,SW-JW-CO-BOX10,"Cream & Onion, box of 10",1,visible,10 × 20 g pouches of one flavour.,taxable,1,150
+simple,SW-JW-TO-20G,"Tomato & Oregano, pouch",1,visible,20 g pouch.,taxable,1,15
+simple,SW-JW-TO-BOX10,"Tomato & Oregano, box of 10",1,visible,10 × 20 g pouches of one flavour.,taxable,1,150
+simple,SW-JW-CH-20G,"Cheese & Herbs, pouch",1,visible,20 g pouch.,taxable,1,15
+simple,SW-JW-CH-BOX10,"Cheese & Herbs, box of 10",1,visible,10 × 20 g pouches of one flavour.,taxable,1,150
+simple,SW-JW-COMBO-3X20G,3-flavour tasting pack,1,visible,One 20 g pouch of each flavour.,taxable,1,45
+simple,SW-JW-COMBO-3BOX,3-box family bundle,1,visible,One box of 10 pouches in each flavour.,taxable,1,450

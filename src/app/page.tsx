@@ -13,6 +13,7 @@ import { CompareSnacksBand } from "@/components/sections/CompareSnacksBand";
 import { CraftBento } from "@/components/sections/CraftBento";
 import { FoundersBento } from "@/components/sections/FoundersBento";
 import { MixAndMatch } from "@/components/sections/MixAndMatch";
+import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
 import { SubscribeSection } from "@/components/sections/SubscribeSection";
 import { WholesaleBand } from "@/components/sections/WholesaleBand";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -37,7 +38,7 @@ export default function HomePage() {
         <CraftBento />
         <FoundersBento />
         <MixAndMatch />
-        <SubscribeSection />
+        {SUBSCRIPTIONS_ENABLED && <SubscribeSection />}
         <WholesaleBand />
         <FaqSection />
       </main>

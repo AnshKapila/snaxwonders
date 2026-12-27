@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
 
 export function Footer() {
   return (
@@ -40,7 +41,9 @@ export function Footer() {
               <li><Link href="/shop" className="hover:text-[#FFB86C]">Shop All</Link></li>
               <li><Link href="/why-jowar" className="hover:text-[#FFB86C]">Why Jowar</Link></li>
               <li><Link href="/mix-and-match" className="hover:text-[#FFB86C]">Mix &amp; Match</Link></li>
-              <li><Link href="/subscribe" className="hover:text-[#FFB86C]">Subscribe</Link></li>
+              {SUBSCRIPTIONS_ENABLED && (
+                <li><Link href="/subscribe" className="hover:text-[#FFB86C]">Subscribe</Link></li>
+              )}
             </ul>
           </div>
 

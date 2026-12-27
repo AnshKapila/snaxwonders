@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { notFound } from "next/navigation";
+import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
 import { Check, X } from "lucide-react";
 import { Navbar } from "@/components/sections/Navbar";
 import { SubscribeSection } from "@/components/sections/SubscribeSection";
@@ -17,6 +19,8 @@ const COMPARISON_ROWS = [
 ];
 
 export default function SubscribePage() {
+  if (!SUBSCRIPTIONS_ENABLED) notFound();
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF4EA] text-[#1E1210]">
       <Navbar />

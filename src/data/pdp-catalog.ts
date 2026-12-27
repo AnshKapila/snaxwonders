@@ -4,6 +4,8 @@
  * Unconfirmed commercial/label values use typed constants and render `[confirm]` in dev only.
  */
 
+import { SUBSCRIPTIONS_ENABLED } from "./features";
+
 export const IS_DEV = process.env.NODE_ENV !== "production";
 
 export const UNCONFIRMED_CONSTANTS = {
@@ -93,7 +95,7 @@ export interface MarketplacePlatform {
 
 export interface PdpProduct {
   id: string;
-  skuCode: string; // WooCommerce SKU placeholder
+  skuCode: string; // Pouch SKU; keep in step with data/skus.ts
   slug: string;
   name: string;
   line: ProductLine;
@@ -244,7 +246,7 @@ const SHARED_NUTRITION_PLACEHOLDER: NutritionRow[] = [
   },
 ];
 
-const SHARED_FAQS: PdpFaqItem[] = [
+const ALL_SHARED_FAQS: PdpFaqItem[] = [
   {
     id: "baked-or-fried",
     question: "Are Snaxwonders Jowar Puffs baked or fried?",
@@ -270,6 +272,10 @@ const SHARED_FAQS: PdpFaqItem[] = [
       "We are launching first across East Delhi and expanding quickly. Use the pincode checker above to see estimated delivery timelines and COD eligibility for your area.",
   },
 ];
+
+const SHARED_FAQS = ALL_SHARED_FAQS.filter(
+  (faq) => SUBSCRIPTIONS_ENABLED || faq.id !== "subscription-flex"
+);
 
 function buildGallerySlots(
   slug: string,
@@ -763,7 +769,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     whyYoullLoveIt: [
       "The easiest first order: taste Cream & Onion, Tomato & Oregano, and Cheese & Herbs together.",
       "Every flavour is oven-baked with under 1% sugar, under 3% fat, and ~11 g protein per 100 g.",
-      "Upgrade to the 3-Box Family Bundle (30 packs total) or subscribe to save 15%.",
+      "Upgrade to the 3-Box Family Bundle (30 packs total) to stock the whole pantry.",
     ],
     nutrition: CREAM_ONION_NUTRITION,
     waysToEat: [

@@ -4,18 +4,20 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PRODUCTS, FREE_SHIPPING_THRESHOLD } from "@/data/products";
+import { FREE_SHIPPING_THRESHOLD } from "@/data/products";
 import { useCart } from "@/components/CartContext";
+import { useProducts } from "@/components/CatalogContext";
 
 const MAX_SLOTS = 4;
 
 export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: boolean }) {
-  const { addItem, showToast } = useCart();
-  const [counts, setCounts] = useState<Record<string, number>>({
-    "cream-onion": 2,
-    "tomato-oregano": 1,
-    "cheese-herbs": 1,
-  });
+  const { addItems, showToast } = useCart();
+  const products = useProducts();
+  const [counts, setCounts] = useState<Record<string, number>>(() =>
+    Object.fromEntries(
+      products.map((p) => [p.id, !p.stock.box ? 0 : p.id === "cream-onion" ? 2 : 1])
+    )
+  );
 
   const totalBoxes = Object.values(counts).reduce((a, b) => a + b, 0);
 
@@ -31,12 +33,13 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
     });
   };
 
-  const finalTotal = PRODUCTS.reduce((sum, p) => sum + (counts[p.id] ?? 0) * p.boxPrice, 0);
+  const finalTotal = products.reduce((sum, p) => sum + (counts[p.id] ?? 0) * p.boxPrice, 0);
+  const samePrice = products.every((p) => p.boxPrice === products[0].boxPrice);
   const shippingPct = Math.min(100, Math.round((finalTotal / FREE_SHIPPING_THRESHOLD) * 100));
   const unlockedShipping = finalTotal >= FREE_SHIPPING_THRESHOLD;
 
-  const traySlots: Array<(typeof PRODUCTS)[number] | null> = [];
-  PRODUCTS.forEach((p) => {
+  const traySlots: Array<(typeof products)[number] | null> = [];
+  products.forEach((p) => {
     const qty = counts[p.id] ?? 0;
     for (let i = 0; i < qty; i++) {
       traySlots.push(p);
@@ -51,19 +54,12 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
       showToast("Pick at least 1 whole box to add");
       return;
     }
-    const summary = PRODUCTS.filter((p) => (counts[p.id] ?? 0) > 0)
-      .map((p) => `${counts[p.id]}× ${p.name.split(" ")[0]}`)
-      .join(", ");
-
-    addItem({
-      key: `combo-${summary}`,
-      id: "mix-and-match-bundle",
-      name: `Mix & Match (${totalBoxes} Boxes)`,
-      unit: "combo",
-      unitPrice: finalTotal,
-      image: PRODUCTS[0].image,
-      subtitle: summary,
-    });
+    void addItems(
+      products
+        .filter((p) => (counts[p.id] ?? 0) > 0)
+        .map((p) => ({ id: p.id, unit: "box" as const, quantity: counts[p.id] })),
+      `${totalBoxes} ${totalBoxes === 1 ? "box" : "boxes"}`
+    );
   };
 
   return (
@@ -104,11 +100,11 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
                 <span className="font-body font-semibold text-xs uppercase tracking-[1.35px] text-[#5C4B44]">
                   CHOOSE WHOLE BOXES
                 </span>
-                <span className="font-display font-extrabold text-[14px]">₹150 / 10-PACK BOX</span>
+                <span className="font-display font-extrabold text-[14px]">{samePrice ? `₹${products[0].boxPrice} / 10-PACK BOX` : "10-PACK BOX"}</span>
               </div>
 
               <div className="divide-y divide-[#1E1210]/10">
-                {PRODUCTS.map((sku) => {
+                {products.map((sku) => {
                   const qty = counts[sku.id] ?? 0;
                   return (
                     <div key={sku.id} className="flex items-center justify-between py-4 gap-3">
@@ -119,6 +115,7 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
                         />
                         <span className="font-display font-bold text-base truncate">
                           {sku.name}
+                          {!sku.stock.box && " · Sold out"}
                         </span>
                       </div>
 
@@ -137,6 +134,7 @@ export function MixAndMatch({ showFullPageLink = true }: { showFullPageLink?: bo
                         <button
                           type="button"
                           onClick={() => adjustBox(sku.id, 1)}
+                          disabled={!sku.stock.box}
                           aria-label={`Add one box of ${sku.name}`}
                           className="w-9 h-full font-display font-bold text-lg hover:bg-white active:scale-90 transition-all cursor-pointer"
                         >

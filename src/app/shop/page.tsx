@@ -12,12 +12,16 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { NutritionModal } from "@/components/NutritionModal";
 import { PuffConfettiBurst } from "@/components/PuffConfettiBurst";
 import { useCart } from "@/components/CartContext";
+import { useCombo, useProducts } from "@/components/CatalogContext";
+import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
 
 type FilterTab = "All" | "Jowar Puffs" | "Combos";
 
 export default function ShopPage() {
   const router = useRouter();
-  const { addItem } = useCart();
+  const { addItems } = useCart();
+  const products = useProducts();
+  const combo = useCombo();
   const [filter, setFilter] = useState<FilterTab>("All");
   const [nutritionProduct, setNutritionProduct] = useState<ProductSku | null>(null);
   const [units, setUnits] = useState<Record<string, "pouch" | "box">>(() =>
@@ -26,10 +30,10 @@ export default function ShopPage() {
 
   const visibleProducts =
     filter === "All"
-      ? PRODUCTS
+      ? products
       : filter === "Combos"
       ? []
-      : PRODUCTS.filter((p) => p.line === filter);
+      : products.filter((p) => p.line === filter);
 
   const showCombo = filter === "All" || filter === "Combos";
 
@@ -99,6 +103,7 @@ export default function ShopPage() {
               {visibleProducts.map((sku) => {
                 const unit = units[sku.id] ?? "pouch";
                 const price = unit === "pouch" ? sku.pouchPrice : sku.boxPrice;
+                const inStock = sku.stock[unit];
                 return (
                   <article
                     key={sku.id}
@@ -144,9 +149,11 @@ export default function ShopPage() {
                         />
                       </div>
 
-                      <span className="absolute bottom-3 left-3.5 z-20 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
-                        Subscribe &amp; save 15%
-                      </span>
+                      {SUBSCRIPTIONS_ENABLED && (
+                        <span className="absolute bottom-3 left-3.5 z-20 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
+                          Subscribe &amp; save 15%
+                        </span>
+                      )}
                     </div>
 
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4 bg-white">
@@ -205,18 +212,12 @@ export default function ShopPage() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          addItem({
-                            key: `${sku.id}-${unit}`,
-                            id: sku.id,
-                            name: sku.name,
-                            unit,
-                            unitPrice: price,
-                            image: sku.image,
-                          });
+                          void addItems([{ id: sku.id, unit }], sku.name);
                         }}
-                        className="snax-btn w-full h-11 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-xs flex items-center justify-center hover:bg-[#3A231E] cursor-pointer"
+                        disabled={!inStock}
+                        className="snax-btn w-full h-11 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-xs flex items-center justify-center hover:bg-[#3A231E] cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
                       >
-                        Add to Cart
+                        {inStock ? "Add to Cart" : "Sold Out"}
                       </button>
                     </div>
                   </article>
@@ -261,30 +262,25 @@ export default function ShopPage() {
 
                     <div className="flex items-baseline gap-2">
                       <span className="font-display font-extrabold text-[22px] text-[#1E1210]">
-                        ₹{FIXED_COMBO.price}
+                        ₹{combo.price}
                       </span>
-                      <span className="text-xs text-[#5C4B44] line-through">
-                        ₹{FIXED_COMBO.compareAt}
-                      </span>
+                      {FIXED_COMBO.compareAt > combo.price && (
+                        <span className="text-xs text-[#5C4B44] line-through">
+                          ₹{FIXED_COMBO.compareAt}
+                        </span>
+                      )}
                     </div>
 
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        addItem({
-                          key: FIXED_COMBO.id,
-                          id: FIXED_COMBO.id,
-                          name: FIXED_COMBO.name,
-                          unit: "combo",
-                          unitPrice: FIXED_COMBO.price,
-                          image: FIXED_COMBO.image,
-                          subtitle: "Fixed 3-flavour tasting pack",
-                        });
+                        void addItems([{ id: FIXED_COMBO.id, unit: "pouch" }], FIXED_COMBO.name);
                       }}
-                      className="snax-btn w-full h-11 rounded-full bg-[#1E1210] text-[#FFF8F2] text-xs font-body font-semibold flex items-center justify-center hover:bg-[#3A231E] cursor-pointer"
+                      disabled={!combo.inStock}
+                      className="snax-btn w-full h-11 rounded-full bg-[#1E1210] text-[#FFF8F2] text-xs font-body font-semibold flex items-center justify-center hover:bg-[#3A231E] cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
                     >
-                      Add to Cart
+                      {combo.inStock ? "Add to Cart" : "Sold Out"}
                     </button>
                   </div>
                 </article>
@@ -292,7 +288,7 @@ export default function ShopPage() {
             </div>
 
             {/* Bottom Cross-Sell Gradient Banners (Zero Button Glows) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8">
+            <div className={`grid grid-cols-1 gap-6 pt-8 ${SUBSCRIPTIONS_ENABLED ? "md:grid-cols-2" : ""}`}>
               <div
                 className="rounded-[30px] text-[#FFF8F2] p-8 flex flex-col justify-between gap-5"
                 style={{
@@ -314,26 +310,28 @@ export default function ShopPage() {
                 </Link>
               </div>
 
-              <div
-                className="rounded-[30px] text-[#FFF8F2] p-8 flex flex-col justify-between gap-5"
-                style={{
-                  background:
-                    "radial-gradient(circle at 85% 20%, rgba(255, 160, 72, 0.38) 0%, transparent 55%), linear-gradient(135deg, #3D2016 0%, #1E1210 60%, #4A2314 100%)",
-                }}
-              >
-                <div>
-                  <h3 className="font-display font-extrabold text-3xl">Subscribe &amp; Save 15%</h3>
-                  <p className="font-body text-sm text-[#FFF8F2]/85 mt-1.5 leading-relaxed">
-                    Put your favourite oven-baked puffs on monthly autopilot. Pause or cancel anytime.
-                  </p>
-                </div>
-                <Link
-                  href="/subscribe"
-                  className="snax-btn w-fit px-7 py-3.5 rounded-full bg-[#FFB86C] text-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider"
+              {SUBSCRIPTIONS_ENABLED && (
+                <div
+                  className="rounded-[30px] text-[#FFF8F2] p-8 flex flex-col justify-between gap-5"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 85% 20%, rgba(255, 160, 72, 0.38) 0%, transparent 55%), linear-gradient(135deg, #3D2016 0%, #1E1210 60%, #4A2314 100%)",
+                  }}
                 >
-                  Explore Subscriptions
-                </Link>
-              </div>
+                  <div>
+                    <h3 className="font-display font-extrabold text-3xl">Subscribe &amp; Save 15%</h3>
+                    <p className="font-body text-sm text-[#FFF8F2]/85 mt-1.5 leading-relaxed">
+                      Put your favourite oven-baked puffs on monthly autopilot. Pause or cancel anytime.
+                    </p>
+                  </div>
+                  <Link
+                    href="/subscribe"
+                    className="snax-btn w-fit px-7 py-3.5 rounded-full bg-[#FFB86C] text-[#1E1210] font-body font-semibold text-xs uppercase tracking-wider"
+                  >
+                    Explore Subscriptions
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </section>

@@ -10,6 +10,8 @@ import { useGSAP } from "@gsap/react";
 import { Eye } from "lucide-react";
 import { PRODUCTS, ProductSku } from "@/data/products";
 import { useCart } from "@/components/CartContext";
+import { useProducts } from "@/components/CatalogContext";
+import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
 import { PuffConfettiBurst } from "@/components/PuffConfettiBurst";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -21,7 +23,8 @@ interface WatchAndShopProps {
 export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const router = useRouter();
-  const { addItem } = useCart();
+  const { addItems } = useCart();
+  const products = useProducts();
   const [units, setUnits] = useState<Record<string, "pouch" | "box">>(() =>
     Object.fromEntries(PRODUCTS.map((p) => [p.id, "pouch"]))
   );
@@ -93,9 +96,10 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
 
         {/* 3-Column Dimensional 3D Tilt Product Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
-          {PRODUCTS.map((sku) => {
+          {products.map((sku) => {
             const unit = units[sku.id] ?? "pouch";
             const price = unit === "pouch" ? sku.pouchPrice : sku.boxPrice;
+            const inStock = sku.stock[unit];
 
             return (
               <article
@@ -151,9 +155,11 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                   </div>
 
                   {/* Subscribe & Save Chip */}
-                  <span className="absolute bottom-3 left-3.5 z-30 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
-                    Subscribe &amp; save 15%
-                  </span>
+                  {SUBSCRIPTIONS_ENABLED && (
+                    <span className="absolute bottom-3 left-3.5 z-30 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
+                      Subscribe &amp; save 15%
+                    </span>
+                  )}
                 </div>
 
                 {/* Seamless Elevated Clean White Bottom Bar */}
@@ -213,22 +219,12 @@ export function WatchAndShop({ onOpenNutrition }: WatchAndShopProps) {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      addItem({
-                        key: `${sku.id}-${unit}`,
-                        id: sku.id,
-                        name: sku.name,
-                        unit,
-                        unitPrice: price,
-                        image: sku.image,
-                        subtitle:
-                          unit === "box"
-                            ? `Single-flavour box (${sku.pouchesPerBox} pouches)`
-                            : `Single pouch (${sku.weightGrams}g)`,
-                      });
+                      void addItems([{ id: sku.id, unit }], sku.name);
                     }}
-                    className="snax-btn w-full h-12 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center hover:bg-[#3A231E] cursor-pointer"
+                    disabled={!inStock}
+                    className="snax-btn w-full h-12 rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center hover:bg-[#3A231E] cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
                   >
-                    Add to Cart
+                    {inStock ? "Add to Cart" : "Sold Out"}
                   </button>
                 </div>
               </article>

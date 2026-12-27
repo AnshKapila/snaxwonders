@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { LivePdpProduct } from "@/lib/woo/overlay";
 import type {
-  PdpProduct,
   PurchaseType,
   SubscriptionFrequency,
 } from "@/data/pdp-catalog";
@@ -23,16 +23,18 @@ import { trackEvent } from "@/lib/analytics";
 gsap.registerPlugin(ScrollTrigger);
 
 interface ProductPageClientProps {
-  product: PdpProduct;
+  product: LivePdpProduct;
 }
 
 export function ProductPageClient({ product }: ProductPageClientProps) {
-  const { addItem } = useCart();
+  const { addItems } = useCart();
   const pageRef = useRef<HTMLDivElement>(null);
   const buyBoxRef = useRef<HTMLDivElement>(null);
 
   // Default purchase type to One-time purchase per spec
-  const [unit, setUnit] = useState<"pouch" | "box">("pouch");
+  const [unit, setUnit] = useState<"pouch" | "box">(
+    !product.stock.pouch && product.stock.box ? "box" : "pouch"
+  );
   const [purchaseType, setPurchaseType] = useState<PurchaseType>("one-time");
   const [frequency, setFrequency] = useState<SubscriptionFrequency>("monthly");
   const [qty, setQty] = useState(1);
@@ -95,7 +97,7 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
     });
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     const basePrice = unit === "pouch" ? product.pouchPrice.value : product.boxPrice.value;
     const discountPct = product.subscriptionDiscountPct.value;
     const isSub = purchaseType === "subscribe";
@@ -103,23 +105,8 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
       ? Math.max(1, Math.round(basePrice * (1 - discountPct / 100)))
       : basePrice;
 
-    addItem({
-      key: `${product.id}-${unit}-${isSub ? `sub-${frequency}` : "once"}`,
-      id: product.id,
-      name: product.name,
-      unit: product.line === "combo" ? "combo" : unit,
-      unitPrice: finalPrice,
-      baseUnitPrice: basePrice,
-      discountPct,
-      quantity: qty,
-      image: product.media[0]?.src ?? "/images/products/cream-onion.png",
-      isSubscription: isSub,
-      frequency: isSub ? frequency : undefined,
-      subtitle:
-        unit === "pouch"
-          ? `${product.netQuantity.value} pack`
-          : `Box (${product.boxSizeN.value} × ${product.netQuantity.value})`,
-    });
+    const added = await addItems([{ id: product.id, unit, quantity: qty }], product.name);
+    if (!added) return;
 
     trackEvent("add_to_cart", {
       item_id: product.id,

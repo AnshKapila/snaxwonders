@@ -1,32 +1,28 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import type { SellUnit } from "@/data/skus";
+import type { Cart, CartItem, CartRequest, CartResponse } from "@/lib/woo/types";
 
-export interface CartItem {
-  key: string;
-  id: string;
-  name: string;
-  unit: "pouch" | "box" | "combo";
-  unitPrice: number;
-  baseUnitPrice?: number;
-  discountPct?: number;
-  quantity: number;
-  image: string;
-  isSubscription?: boolean;
-  frequency?: "monthly" | "biweekly";
-  subtitle?: string;
-}
+export type { CartItem };
+
+const EMPTY_CART: Cart = { items: [], subtotal: 0 };
+const OFFLINE = "Could not reach the shop. Please try again.";
 
 interface CartContextValue {
   items: CartItem[];
   isOpen: boolean;
+  isBusy: boolean;
   totalCount: number;
   subtotal: number;
   openCart: () => void;
   closeCart: () => void;
-  addItem: (item: Omit<CartItem, "quantity"> & { quantity?: number }) => void;
+  /** Resolves to true once WooCommerce has accepted everything. */
+  addItems: (
+    items: { id: string; unit: SellUnit; quantity?: number }[],
+    label: string
+  ) => Promise<boolean>;
   updateQuantity: (key: string, delta: number) => void;
-  toggleItemSubscription: (key: string, frequency?: "monthly" | "biweekly") => void;
   removeItem: (key: string) => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
@@ -35,9 +31,12 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<Cart>(EMPTY_CART);
   const [isOpen, setIsOpen] = useState(false);
+  const [pending, setPending] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const cartRef = useRef<Cart>(EMPTY_CART);
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -46,92 +45,102 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }, 2400);
   }, []);
 
-  const addItem = useCallback(
-    (incoming: Omit<CartItem, "quantity"> & { quantity?: number }) => {
-      const qtyToAdd = incoming.quantity ?? 1;
-      setItems((prev) => {
-        const existing = prev.find((i) => i.key === incoming.key);
-        if (existing) {
-          return prev.map((i) =>
-            i.key === incoming.key ? { ...i, quantity: i.quantity + qtyToAdd } : i
-          );
+  /**
+   * Sends one cart request at a time, so quick clicks can't start two carts or overwrite each other.
+   * `build` runs when its turn comes and sees the latest cart; returning null skips the request.
+   */
+  const send = useCallback(
+    (build: (current: Cart) => CartRequest | null): Promise<boolean> => {
+      setPending((n) => n + 1);
+      const run = async () => {
+        try {
+          const body = build(cartRef.current);
+          if (!body) return true;
+          const res = await fetch("/api/cart", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const data = (await res.json()) as CartResponse;
+          if (data.cart) {
+            cartRef.current = data.cart;
+            setCart(data.cart);
+          }
+          if (data.error) showToast(data.error);
+          return !data.error;
+        } catch {
+          showToast(OFFLINE);
+          return false;
+        } finally {
+          setPending((n) => n - 1);
         }
-        return [...prev, { ...incoming, quantity: qtyToAdd }];
-      });
-      showToast(`Added ${incoming.name} to cart`);
+      };
+      const result = queue.current.then(run);
+      queue.current = result;
+      return result;
     },
     [showToast]
   );
 
-  const updateQuantity = useCallback((key: string, delta: number) => {
-    setItems((prev) =>
-      prev
-        .map((i) => (i.key === key ? { ...i, quantity: i.quantity + delta } : i))
-        .filter((i) => i.quantity > 0)
-    );
-  }, []);
-
-  const removeItem = useCallback((key: string) => {
-    setItems((prev) => prev.filter((i) => i.key !== key));
-  }, []);
-
-  const toggleItemSubscription = useCallback(
-    (key: string, frequency: "monthly" | "biweekly" = "monthly") => {
-      setItems((prev) => {
-        const target = prev.find((i) => i.key === key);
-        if (!target) return prev;
-        const pct = target.discountPct ?? 15;
-        const base = target.baseUnitPrice ?? target.unitPrice;
-        const nextSub = !target.isSubscription;
-        const nextUnitPrice = nextSub
-          ? Math.max(1, Math.round(base * (1 - pct / 100)))
-          : base;
-        const nextKey = `${target.id}-${target.unit}-${nextSub ? `sub-${frequency}` : "once"}`;
-
-        // If an item with nextKey already exists, merge quantities cleanly
-        const existingTarget = prev.find((i) => i.key === nextKey && i.key !== key);
-        if (existingTarget) {
-          return prev
-            .filter((i) => i.key !== key)
-            .map((i) =>
-              i.key === nextKey ? { ...i, quantity: i.quantity + target.quantity } : i
-            );
+  // Restore the saved cart. It goes through the queue so it can't overwrite a newer change.
+  useEffect(() => {
+    queue.current = queue.current.then(async () => {
+      try {
+        const res = await fetch("/api/cart");
+        const data = (await res.json()) as CartResponse;
+        if (data.cart) {
+          cartRef.current = data.cart;
+          setCart(data.cart);
         }
+      } catch {
+        // Nothing to restore; the next cart action reports any connection problem.
+      }
+    });
+  }, []);
 
-        return prev.map((i) =>
-          i.key === key
-            ? {
-                ...i,
-                key: nextKey,
-                baseUnitPrice: base,
-                discountPct: pct,
-                unitPrice: nextUnitPrice,
-                isSubscription: nextSub,
-                frequency: nextSub ? frequency : undefined,
-              }
-            : i
-        );
-      });
-      showToast("Updated subscription option in cart");
+  const addItems = useCallback<CartContextValue["addItems"]>(
+    async (items, label) => {
+      const ok = await send(() => ({
+        action: "add",
+        items: items.map((i) => ({ id: i.id, unit: i.unit, quantity: i.quantity ?? 1 })),
+      }));
+      if (ok) showToast(`Added ${label} to cart`);
+      return ok;
     },
-    [showToast]
+    [send, showToast]
   );
 
-  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+  const updateQuantity = useCallback(
+    (key: string, delta: number) => {
+      void send((current) => {
+        const item = current.items.find((i) => i.key === key);
+        if (!item) return null;
+        const quantity = item.quantity + delta;
+        return quantity < 1 ? { action: "remove", key } : { action: "update", key, quantity };
+      });
+    },
+    [send]
+  );
+
+  const removeItem = useCallback(
+    (key: string) => {
+      void send(() => ({ action: "remove", key }));
+    },
+    [send]
+  );
 
   return (
     <CartContext.Provider
       value={{
-        items,
+        items: cart.items,
         isOpen,
-        totalCount,
-        subtotal,
+        isBusy: pending > 0,
+        totalCount: cart.items.reduce((sum, item) => sum + item.quantity, 0),
+        subtotal: cart.subtotal,
         openCart: () => setIsOpen(true),
         closeCart: () => setIsOpen(false),
-        addItem,
+        addItems,
         updateQuantity,
-        toggleItemSubscription,
         removeItem,
         toastMessage,
         showToast,

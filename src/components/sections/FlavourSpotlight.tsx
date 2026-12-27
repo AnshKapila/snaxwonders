@@ -9,6 +9,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Info } from "lucide-react";
 import { PRODUCTS, ProductSku } from "@/data/products";
 import { useCart } from "@/components/CartContext";
+import { useProducts } from "@/components/CatalogContext";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -19,7 +20,8 @@ interface FlavourSpotlightProps {
 export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const { addItem } = useCart();
+  const { addItems } = useCart();
+  const products = useProducts();
 
   useGSAP(
     () => {
@@ -41,7 +43,7 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
     { scope: sectionRef }
   );
 
-  const current = PRODUCTS[activeIndex];
+  const current = products[activeIndex];
   const isLightInk = current.theme.ink === "#FFF6EE";
 
   return (
@@ -167,19 +169,11 @@ export function FlavourSpotlight({ onOpenNutrition }: FlavourSpotlightProps) {
               {/* Primary Style Add to Cart Button */}
               <button
                 type="button"
-                onClick={() =>
-                  addItem({
-                    key: `${current.id}-pouch`,
-                    id: current.id,
-                    name: current.name,
-                    unit: "pouch",
-                    unitPrice: current.pouchPrice,
-                    image: current.image,
-                  })
-                }
-                className="snax-btn w-full h-[54px] rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white hover:text-[#1E1210] cursor-pointer"
+                onClick={() => void addItems([{ id: current.id, unit: "pouch" }], current.name)}
+                disabled={!current.stock.pouch}
+                className="snax-btn w-full h-[54px] rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white hover:text-[#1E1210] cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
               >
-                <span>Add to Cart — ₹{current.pouchPrice}</span>
+                <span>{current.stock.pouch ? `Add to Cart — ₹${current.pouchPrice}` : "Sold Out"}</span>
                 <ArrowUpRight className="w-4 h-4 snax-btn-icon-diag" />
               </button>
 

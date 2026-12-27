@@ -27,6 +27,9 @@ import {
 } from "@/data/pdp-catalog";
 import { FREE_SHIPPING_THRESHOLD } from "@/data/products";
 import { useCart } from "@/components/CartContext";
+import { useCatalog } from "@/components/CatalogContext";
+import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
+import { withLiveOffers } from "@/lib/woo/overlay";
 import { trackEvent } from "@/lib/analytics";
 
 interface ProductContentSectionsProps {
@@ -57,6 +60,7 @@ const WAYS_TO_EAT_IMAGES = [
 
 export function ProductContentSections({ product }: ProductContentSectionsProps) {
   const { subtotal } = useCart();
+  const catalog = useCatalog();
 
   // Nutrition table open by default per spec
   const [nutritionOpen, setNutritionOpen] = useState(true);
@@ -114,7 +118,9 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
     },
   ];
 
-  const otherFlavours = PDP_CATALOG.filter((p) => p.id !== product.id && p.inStock).slice(0, 3);
+  const otherFlavours = PDP_CATALOG.map((p) => withLiveOffers(p, catalog))
+    .filter((p) => p.id !== product.id && p.inStock)
+    .slice(0, 3);
   const livePlatforms = ALSO_AVAILABLE_PLATFORMS.filter((p) => p.live);
   const hasRealReviews = product.reviews.length > 0;
   const avgRating = hasRealReviews
@@ -290,71 +296,73 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
       </section>
 
       {/* 8. Subscribe & Save (Moved ABOVE Full Pack Transparency + BLACK #1E1210 Background) */}
-      <section
-        aria-labelledby="sub-explainer-heading"
-        className="pdp-reveal rounded-[32px] bg-[#1E1210] text-[#FFF8F2] p-7 sm:p-10 space-y-7 shadow-[0_28px_60px_-22px_rgba(30,18,16,0.45)]"
-      >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="font-body font-semibold text-[11px] uppercase tracking-[0.14em] text-[#FFB86C] flex items-center gap-1.5">
-              <RefreshCw className="w-3.5 h-3.5" />
-              Subscribe &amp; Save {product.subscriptionDiscountPct.value}%
-            </p>
-            <h2
-              id="sub-explainer-heading"
-              className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-[#FFF8F2] mt-1"
-            >
-              Freshly baked puffs, right on schedule.
-            </h2>
-          </div>
-          <Link
-            href="/subscribe"
-            onClick={() =>
-              trackEvent("subscribe_click", {
-                item_id: product.id,
-                source: "pdp_explainer",
-              })
-            }
-            className="snax-btn inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#FFF8F2] text-[#1E1210] font-body font-semibold text-xs sm:text-sm hover:bg-[#FFE8D6] shrink-0"
-          >
-            <span>Explore Subscriptions</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            {
-              step: "01",
-              title: "Pick your flavours & units",
-              desc: "Choose single pouches or whole boxes of your favourite baked flavours.",
-            },
-            {
-              step: "02",
-              title: "Set your cadence",
-              desc: "Monthly (most popular) or every 2 weeks—always with 15% off automatically.",
-            },
-            {
-              step: "03",
-              title: "Stay in total control",
-              desc: "Swap flavours, skip a delivery, pause, or cancel anytime with one tap.",
-            },
-          ].map((s) => (
-            <div
-              key={s.step}
-              className="rounded-[22px] bg-white/[0.07] border border-white/10 p-5 space-y-2"
-            >
-              <span className="font-display font-extrabold text-sm text-[#FFB86C]">
-                STEP {s.step}
-              </span>
-              <h3 className="font-display font-bold text-lg text-[#FFF8F2]">{s.title}</h3>
-              <p className="font-body text-xs sm:text-sm text-[#FFF8F2]/75 leading-relaxed">
-                {s.desc}
+      {SUBSCRIPTIONS_ENABLED && (
+        <section
+          aria-labelledby="sub-explainer-heading"
+          className="pdp-reveal rounded-[32px] bg-[#1E1210] text-[#FFF8F2] p-7 sm:p-10 space-y-7 shadow-[0_28px_60px_-22px_rgba(30,18,16,0.45)]"
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p className="font-body font-semibold text-[11px] uppercase tracking-[0.14em] text-[#FFB86C] flex items-center gap-1.5">
+                <RefreshCw className="w-3.5 h-3.5" />
+                Subscribe &amp; Save {product.subscriptionDiscountPct.value}%
               </p>
+              <h2
+                id="sub-explainer-heading"
+                className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-[#FFF8F2] mt-1"
+              >
+                Freshly baked puffs, right on schedule.
+              </h2>
             </div>
-          ))}
-        </div>
-      </section>
+            <Link
+              href="/subscribe"
+              onClick={() =>
+                trackEvent("subscribe_click", {
+                  item_id: product.id,
+                  source: "pdp_explainer",
+                })
+              }
+              className="snax-btn inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#FFF8F2] text-[#1E1210] font-body font-semibold text-xs sm:text-sm hover:bg-[#FFE8D6] shrink-0"
+            >
+              <span>Explore Subscriptions</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                step: "01",
+                title: "Pick your flavours & units",
+                desc: "Choose single pouches or whole boxes of your favourite baked flavours.",
+              },
+              {
+                step: "02",
+                title: "Set your cadence",
+                desc: "Monthly (most popular) or every 2 weeks—always with 15% off automatically.",
+              },
+              {
+                step: "03",
+                title: "Stay in total control",
+                desc: "Swap flavours, skip a delivery, pause, or cancel anytime with one tap.",
+              },
+            ].map((s) => (
+              <div
+                key={s.step}
+                className="rounded-[22px] bg-white/[0.07] border border-white/10 p-5 space-y-2"
+              >
+                <span className="font-display font-extrabold text-sm text-[#FFB86C]">
+                  STEP {s.step}
+                </span>
+                <h3 className="font-display font-bold text-lg text-[#FFF8F2]">{s.title}</h3>
+                <p className="font-body text-xs sm:text-sm text-[#FFF8F2]/75 leading-relaxed">
+                  {s.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 9. Full Pack Transparency: What's Inside Nutrition Table + Hover-to-Open Details Accordion */}
       <section className="pdp-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -537,9 +545,11 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
                     {other.name}
                   </span>
                 )}
-                <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
-                  Subscribe &amp; save {other.subscriptionDiscountPct.value}%
-                </span>
+                {SUBSCRIPTIONS_ENABLED && (
+                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#147A3B] font-body font-semibold text-[10px]">
+                    Subscribe &amp; save {other.subscriptionDiscountPct.value}%
+                  </span>
+                )}
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between gap-2">
                 <div>

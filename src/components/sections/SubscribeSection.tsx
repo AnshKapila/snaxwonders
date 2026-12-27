@@ -4,10 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Check, ArrowUpRight } from "lucide-react";
 import { SUBSCRIPTION_PLANS, PRODUCTS } from "@/data/products";
-import { useCart } from "@/components/CartContext";
 
 export function SubscribeSection() {
-  const { addItem } = useCart();
   const [frequency, setFrequency] = useState<"monthly" | "biweekly">("monthly");
 
   return (
@@ -133,18 +131,8 @@ export function SubscribeSection() {
 
               <button
                 type="button"
-                onClick={() =>
-                  addItem({
-                    key: `${plan.id}-${frequency}`,
-                    id: plan.id,
-                    name: `${plan.name} Subscription`,
-                    unit: "combo",
-                    unitPrice: plan.monthlyPrice,
-                    image: PRODUCTS[0].image,
-                    isSubscription: true,
-                    subtitle: `${plan.boxes} boxes · ${frequency === "monthly" ? "Monthly" : "Every 2 weeks"}`,
-                  })
-                }
+                // TODO: add the plan to the cart once WooCommerce sells subscriptions (see data/features.ts).
+                disabled
                 className="snax-btn w-full h-[54px] rounded-full bg-[#1E1210] text-[#FFF8F2] font-body font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#3A231E] cursor-pointer"
               >
                 <span>Choose {plan.name}</span>

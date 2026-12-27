@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, Plus, Minus, Truck, ShieldCheck, CheckCircle2, RefreshCw } from "lucide-react";
+import { X, Plus, Minus, Truck, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { useCart } from "./CartContext";
 import { FREE_SHIPPING_THRESHOLD } from "@/data/products";
 
 export function CartDrawer() {
-  const { items, isOpen, subtotal, closeCart, updateQuantity, toggleItemSubscription, removeItem, showToast } = useCart();
+  const { items, isOpen, isBusy, subtotal, closeCart, updateQuantity, removeItem, showToast } = useCart();
   const [pincode, setPincode] = useState("");
   const [pincodeStatus, setPincodeStatus] = useState<string | null>(null);
 
@@ -121,21 +121,8 @@ export function CartDrawer() {
                     </button>
                   </div>
                   <p className="text-xs text-[#5C4B44] mt-0.5">
-                    {item.subtitle ?? (item.unit === "box" ? "Single-flavour box" : "Single pouch")}
-                    {item.isSubscription
-                      ? ` · ${item.frequency === "biweekly" ? "Every 2 weeks" : "Monthly"} (-${item.discountPct ?? 15}%)`
-                      : " · One-time"}
+                    {item.subtitle}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => toggleItemSubscription(item.key, item.frequency ?? "monthly")}
-                    className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F4DB] text-[#147A3B] font-body font-semibold text-[10px] hover:bg-[#D5ECC3] transition-colors cursor-pointer"
-                  >
-                    <RefreshCw className="w-3 h-3" />
-                    {item.isSubscription
-                      ? "Switch to one-time"
-                      : `Upgrade to Subscribe & Save ${item.discountPct ?? 15}%`}
-                  </button>
                   <div className="flex items-center justify-between mt-2.5">
                     <div className="inline-flex items-center border border-[#1E1210] rounded-full overflow-hidden">
                       <button
@@ -152,6 +139,7 @@ export function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.key, 1)}
+                        disabled={item.quantity >= item.maxQuantity}
                         className="w-7 h-7 flex items-center justify-center hover:bg-[#FFE8D6] cursor-pointer"
                         aria-label="Increase quantity"
                       >
@@ -159,7 +147,7 @@ export function CartDrawer() {
                       </button>
                     </div>
                     <span className="font-display font-bold text-base text-[#1E1210]">
-                      ₹{item.unitPrice * item.quantity}
+                      ₹{item.lineTotal}
                     </span>
                   </div>
                 </div>
@@ -202,16 +190,16 @@ export function CartDrawer() {
 
           <div className="flex items-center justify-between pt-2 border-t border-[#1E1210]/15">
             <div>
-              <p className="text-xs text-[#5C4B44]">Estimated Subtotal</p>
-              <p className="text-[11px] text-[#5C4B44]">Illustrative Phase 1 preview pricing</p>
+              <p className="text-xs text-[#5C4B44]">Subtotal</p>
+              <p className="text-[11px] text-[#5C4B44]">Shipping calculated at checkout</p>
             </div>
             <span className="font-display font-bold text-2xl text-[#1E1210]">₹{subtotal}</span>
           </div>
 
           <button
             type="button"
-            disabled={items.length === 0}
-            onClick={() => showToast("Checkout connects to WooCommerce + Razorpay/Cashfree in Phase 2")}
+            disabled={items.length === 0 || isBusy}
+            onClick={() => showToast("Online checkout opens soon")}
             className="w-full py-3.5 rounded-full bg-[#82D943] border border-[#1E1210] text-[#1E1210] font-body font-semibold text-sm hover:bg-[#1E1210] hover:text-[#FFF6EE] disabled:opacity-45 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             Proceed to Checkout →
