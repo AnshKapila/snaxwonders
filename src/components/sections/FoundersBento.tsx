@@ -198,11 +198,11 @@ export function FoundersBento() {
                 className="snax-btn relative rounded-[30px] overflow-hidden min-h-[260px] p-6 sm:p-7 flex flex-col justify-between group"
               >
                 <Image
-                  src="/images/editorial/founders-kitchen.jpg"
-                  alt="Golden countryside grain horizon inspiring Snaxwonders"
+                  src="/images/editorial/opa-axel-2d.jpg"
+                  alt="2D illustration of Opa Axel holding golden jowar grain stalks"
                   fill
                   sizes="(max-width: 1024px) 100vw, 28vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
                 <div
                   className="absolute inset-0"

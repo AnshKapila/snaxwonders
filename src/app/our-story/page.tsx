@@ -74,12 +74,12 @@ export default function OurStoryPage() {
             <div className="lg:col-span-6">
               <div className="relative h-[380px] sm:h-[460px] rounded-[32px] overflow-hidden shadow-[0_28px_60px_-20px_rgba(90,48,29,0.28)]">
                 <Image
-                  src="/images/editorial/founders-kitchen.jpg"
-                  alt="Golden international countryside grain fields inspiring Opa A.H. Food & Beverage"
+                  src="/images/editorial/opa-axel-2d.jpg"
+                  alt="2D illustration of Opa Axel holding golden jowar grain stalks in front of countryside fields"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
             </div>

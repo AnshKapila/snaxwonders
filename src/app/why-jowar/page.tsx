@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import Image from "next/image";
 import { Wheat, Flame, Sparkles } from "lucide-react";
 import { WHY_JOWAR_BENEFITS } from "@/data/products";
 import { Navbar } from "@/components/sections/Navbar";
@@ -29,16 +30,30 @@ export default function WhyJowarPage() {
           }}
         >
           <div className="max-w-[1312px] mx-auto space-y-10">
-            <div className="space-y-4">
-              <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
-                Why Jowar · Indian Grain, Wonderful Crunch
-              </p>
-              <h1 className="font-display font-extrabold text-[42px] sm:text-[54px] xl:text-[64px] leading-[0.96] tracking-[-0.04em] max-w-3xl">
-                A grain you know, in a bite you&apos;ll discover.
-              </h1>
-              <p className="font-body text-base sm:text-lg text-[#5C4B44] max-w-2xl leading-relaxed">
-                Jowar, also known as sorghum, has long been used in Indian cooking. At Snaxwonders, we transform it into an airy oven-baked puff that carries our three distinctive seasonings.
-              </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-6 space-y-4">
+                <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
+                  Why Jowar · Indian Grain, Wonderful Crunch
+                </p>
+                <h1 className="font-display font-extrabold text-[42px] sm:text-[54px] xl:text-[64px] leading-[0.96] tracking-[-0.04em] max-w-3xl">
+                  A grain you know, in a bite you&apos;ll discover.
+                </h1>
+                <p className="font-body text-base sm:text-lg text-[#5C4B44] max-w-2xl leading-relaxed">
+                  Jowar, also known as sorghum, has long been used in Indian cooking. At Snaxwonders, we transform it into an airy oven-baked puff that carries our three distinctive seasonings.
+                </p>
+              </div>
+              <div className="lg:col-span-6">
+                <div className="relative w-full aspect-[4/3] rounded-[30px] overflow-hidden shadow-[0_24px_56px_-18px_rgba(90,48,29,0.24)]">
+                  <Image
+                    src="/images/editorial/jowar-field-2d.jpg"
+                    alt="2D illustration of golden jowar grain stalks swaying in warm sunlight"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* 3 Clean Icon + Title Pointers Only */}
