@@ -15,8 +15,6 @@ import {
   RefreshCw,
   Bell,
   ArrowRight,
-  Wheat,
-  Flame,
 } from "lucide-react";
 import type { PdpProduct } from "@/data/pdp-catalog";
 import {
@@ -130,75 +128,9 @@ export function ProductContentSections({ product }: ProductContentSectionsProps)
   const shippingPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const shippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
-  // Pull verified headline metrics for PDP upper bar: Calcium, Low Fat, Dietary Fiber, Protein
-  const calciumStat = product.nutritionHighlights.find((h) => h.label === "Calcium");
-  const fatStat = product.nutritionHighlights.find((h) => h.label === "Total Fat");
-  const fiberStat = product.nutritionHighlights.find((h) => h.label === "Dietary Fiber");
-  const proteinStat = product.nutritionHighlights.find((h) => h.label === "Protein");
-
-  const pdpUpperStats = [
-    calciumStat ? { ...calciumStat, displayLabel: "Calcium" } : null,
-    fatStat ? { ...fatStat, displayLabel: "Low Fat" } : null,
-    fiberStat ? { ...fiberStat, displayLabel: "Fiber" } : null,
-    proteinStat ? { ...proteinStat, displayLabel: "Protein" } : null,
-  ].filter((s): s is { label: string; displayLabel: string; value: string; sub: string } => Boolean(s));
-
   return (
     <div className="space-y-16 lg:space-y-20">
-      {/* 5. Top Nutrition Highlights (Upper Level: Sugar, Fat, Protein, Calories) + Lower Benefits Strip */}
-      <section
-        aria-label="Key nutritional highlights and pack facts"
-        className="pdp-reveal rounded-[28px] bg-white shadow-[0_18px_42px_-18px_rgba(90,48,29,0.14)] overflow-hidden"
-      >
-        {/* Upper Level: 4 Major Nutritional Highlights (Calcium, Low Fat, Fiber, Protein) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1E1210]/8">
-          {pdpUpperStats.map((stat) => (
-            <div
-              key={stat.displayLabel}
-              className="p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-1"
-            >
-              <p className="font-body font-semibold text-[11px] uppercase tracking-[0.1em] text-[#5C4B44]">
-                {stat.displayLabel}
-              </p>
-              <p className="font-display font-extrabold text-2xl sm:text-[28px] text-[#1E1210] tracking-[-0.03em] leading-tight">
-                {stat.value}
-              </p>
-              <p className="font-body text-[11px] text-[#147A3B] font-medium">
-                {stat.sub}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Lower Level: 100% Vegetarian Logo + Made with Jowar + Oven-Baked + Airy & Crispy (No Net Qty, No Shelf Life) */}
-        <div className="bg-[#FFF8F2] border-t border-[#1E1210]/8 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-xs font-body text-[#1E1210]">
-          {product.vegetarianMark && (
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#147A3B]">
-              <span
-                aria-hidden="true"
-                className="w-4 h-4 rounded-[3px] border border-[#147A3B] flex items-center justify-center"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#147A3B]" />
-              </span>
-              100% Vegetarian
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <Wheat className="w-3.5 h-3.5 text-[#C84D09]" />
-            {product.line === "oats" ? "Whole Grain Oats" : "Made with Jowar"}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <Flame className="w-3.5 h-3.5 text-[#C84D09]" />
-            Oven-Baked
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#C84D09]" />
-            Airy &amp; Crispy
-          </span>
-        </div>
-      </section>
-
-      {/* 6. Why You'll Love It — 3 Image-Backed Editorial Cards */}
+      {/* 5. Why You'll Love It — 3 Image-Backed Editorial Cards */}
       <section aria-labelledby="why-love-heading" className="pdp-reveal space-y-6">
         <h2
           id="why-love-heading"

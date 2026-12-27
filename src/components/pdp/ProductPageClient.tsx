@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Star } from "lucide-react";
+import { Star, Wheat, Flame, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { LivePdpProduct } from "@/lib/woo/overlay";
@@ -125,6 +125,20 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
     ? (product.reviews.reduce((s, r) => s + r.rating, 0) / product.reviews.length).toFixed(1)
     : null;
 
+  const calciumStat = product.nutritionHighlights.find((h) => h.label === "Calcium");
+  const fatStat = product.nutritionHighlights.find((h) => h.label === "Total Fat");
+  const fiberStat = product.nutritionHighlights.find((h) => h.label === "Dietary Fiber");
+  const proteinStat = product.nutritionHighlights.find((h) => h.label === "Protein");
+
+  const compactUpperStats = [
+    calciumStat ? { ...calciumStat, displayLabel: "Calcium" } : null,
+    fatStat ? { ...fatStat, displayLabel: "Low Fat" } : null,
+    fiberStat ? { ...fiberStat, displayLabel: "Fiber" } : null,
+    proteinStat ? { ...proteinStat, displayLabel: "Protein" } : null,
+  ].filter(
+    (s): s is { label: string; displayLabel: string; value: string; sub: string } => Boolean(s)
+  );
+
   return (
     <div ref={pageRef} className="min-h-screen flex flex-col bg-[#FFF4EA] text-[#1E1210]">
       <Navbar />
@@ -187,7 +201,7 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
               />
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 space-y-4">
               <ProductBuyBox
                 product={product}
                 unit={unit}
@@ -201,6 +215,57 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
                 onAddToCart={handleAddToCart}
                 buyBoxRef={buyBoxRef}
               />
+
+              {/* Integrated Nutrition & Benefits Card — Aligns Desktop Height with Gallery */}
+              <div
+                aria-label="Key nutritional highlights and pack facts"
+                className="rounded-[24px] bg-white/95 shadow-[0_14px_34px_-16px_rgba(90,48,29,0.12)] overflow-hidden"
+              >
+                <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-[#1E1210]/8">
+                  {compactUpperStats.map((stat) => (
+                    <div
+                      key={stat.displayLabel}
+                      className="px-3 py-3.5 flex flex-col items-center justify-center text-center gap-0.5"
+                    >
+                      <p className="font-body font-semibold text-[10px] uppercase tracking-[0.08em] text-[#5C4B44]">
+                        {stat.displayLabel}
+                      </p>
+                      <p className="font-display font-extrabold text-lg sm:text-xl text-[#1E1210] tracking-[-0.02em] leading-tight">
+                        {stat.value}
+                      </p>
+                      <p className="font-body text-[10px] text-[#147A3B] font-medium">
+                        {stat.sub}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="bg-[#FFF8F2] border-t border-[#1E1210]/8 px-4 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1.5 text-[11px] font-body text-[#1E1210]">
+                  {product.vegetarianMark && (
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#147A3B]">
+                      <span
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 rounded-[3px] border border-[#147A3B] flex items-center justify-center"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#147A3B]" />
+                      </span>
+                      100% Veg
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1 font-medium">
+                    <Wheat className="w-3.5 h-3.5 text-[#C84D09]" />
+                    {product.line === "oats" ? "Whole Grain Oats" : "Made with Jowar"}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-medium">
+                    <Flame className="w-3.5 h-3.5 text-[#C84D09]" />
+                    Oven-Baked
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-medium">
+                    <Sparkles className="w-3.5 h-3.5 text-[#C84D09]" />
+                    Airy &amp; Crispy
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
