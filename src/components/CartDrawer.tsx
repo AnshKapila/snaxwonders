@@ -1,29 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { X, Plus, Minus, Truck, ShieldCheck, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { X, Plus, Minus, Truck, ShieldCheck } from "lucide-react";
 import { useCart } from "./CartContext";
 import { FREE_SHIPPING_THRESHOLD } from "@/data/products";
 
 export function CartDrawer() {
-  const { items, isOpen, isBusy, subtotal, closeCart, updateQuantity, removeItem, showToast } = useCart();
-  const [pincode, setPincode] = useState("");
-  const [pincodeStatus, setPincodeStatus] = useState<string | null>(null);
+  const { items, isOpen, isBusy, subtotal, closeCart, updateQuantity, removeItem } = useCart();
 
   if (!isOpen) return null;
 
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
 
-  const handlePincodeCheck = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (/^\d{6}$/.test(pincode.trim())) {
-      setPincodeStatus("Serviceable via Shiprocket · Est. delivery 2–4 days · COD available");
-    } else {
-      setPincodeStatus("Please enter a valid 6-digit Indian pincode.");
-    }
-  };
 
   return (
     <div
@@ -156,39 +147,9 @@ export function CartDrawer() {
           )}
         </div>
 
-        {/* Pincode Checker + Footer Checkout */}
+        {/* Footer Checkout */}
         <div className="p-5 border-t border-[#1E1210] bg-[#FFF6EE] space-y-4">
-          <form onSubmit={handlePincodeCheck} className="space-y-1.5">
-            <label htmlFor="cart-pincode" className="text-[11px] font-body font-semibold uppercase tracking-wider text-[#5C4B44]">
-              Check Delivery Pincode (Shiprocket)
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="cart-pincode"
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                value={pincode}
-                onChange={(e) => setPincode(e.target.value)}
-                placeholder="e.g. 110032"
-                className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#1E1210] text-sm focus:outline-none focus:ring-2 focus:ring-[#147A3B]"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-full bg-[#1E1210] text-[#FFF6EE] text-xs font-body font-semibold uppercase tracking-wider hover:bg-[#147A3B] transition-colors cursor-pointer"
-              >
-                Check
-              </button>
-            </div>
-            {pincodeStatus && (
-              <p className="text-xs text-[#147A3B] font-medium flex items-center gap-1 pt-0.5">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                {pincodeStatus}
-              </p>
-            )}
-          </form>
-
-          <div className="flex items-center justify-between pt-2 border-t border-[#1E1210]/15">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-xs text-[#5C4B44]">Subtotal</p>
               <p className="text-[11px] text-[#5C4B44]">Shipping calculated at checkout</p>
@@ -196,21 +157,20 @@ export function CartDrawer() {
             <span className="font-display font-bold text-2xl text-[#1E1210]">₹{subtotal}</span>
           </div>
 
-          <button
-            type="button"
-            disabled={items.length === 0 || isBusy}
-            onClick={() => showToast("Online checkout opens soon")}
-            className="w-full py-3.5 rounded-full bg-[#82D943] border border-[#1E1210] text-[#1E1210] font-body font-semibold text-sm hover:bg-[#1E1210] hover:text-[#FFF6EE] disabled:opacity-45 disabled:pointer-events-none transition-colors cursor-pointer"
+          <Link
+            href="/checkout"
+            onClick={closeCart}
+            aria-disabled={items.length === 0 || isBusy}
+            tabIndex={items.length === 0 || isBusy ? -1 : undefined}
+            className="block text-center w-full py-3.5 rounded-full bg-[#82D943] border border-[#1E1210] text-[#1E1210] font-body font-semibold text-sm hover:bg-[#1E1210] hover:text-[#FFF6EE] aria-disabled:opacity-45 aria-disabled:pointer-events-none transition-colors cursor-pointer"
           >
             Proceed to Checkout →
-          </button>
+          </Link>
 
           <div className="flex items-center justify-center gap-4 text-[11px] text-[#5C4B44] font-medium">
             <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#147A3B]" /> UPI &amp; Cards
+              <ShieldCheck className="w-3.5 h-3.5 text-[#147A3B]" /> Cash on Delivery
             </span>
-            <span>·</span>
-            <span>COD Available</span>
             <span>·</span>
             <span>GST Invoice</span>
           </div>

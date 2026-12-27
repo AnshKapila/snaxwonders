@@ -13,9 +13,22 @@ const PRODUCTS = [
 
 const money = { currency_code: "INR", currency_minor_unit: 2 };
 const paise = (rupees) => String(rupees * 100);
-const carts = new Map();
+const carts = new Map(); // token -> Map(product id -> quantity)
+const addresses = new Map(); // token -> { state, free: true once free delivery is picked }
+let nextOrder = 1001;
 
-function cartJson(cart) {
+// For testing: Ladakh has no delivery, Goa raises the Cream & Onion price every time, and an order note of "lost reply" or
+// "declined" acts out that problem.
+function ratesFor(address, subtotal) {
+  if (!address || address.state === "LA") return [];
+  const flat = { rate_id: "flat_rate:2", price: "3000", taxes: "0", selected: true };
+  if (subtotal < 49900) return [flat];
+  // The dearer rate starts selected, so the site has to pick the free one itself.
+  const free = { rate_id: "free_shipping:1", price: "0", taxes: "0", selected: !!address.free };
+  return [{ ...flat, selected: !address.free }, free];
+}
+
+function cartJson(cart, address) {
   const items = [...cart].map(([id, quantity]) => {
     const p = PRODUCTS.find((x) => x.id === id);
     return {
@@ -25,7 +38,18 @@ function cartJson(cart) {
     };
   });
   const total = items.reduce((sum, i) => sum + Number(i.totals.line_subtotal), 0);
-  return { items, totals: { ...money, total_items: String(total), total_items_tax: "0" } };
+  const rates = ratesFor(address, total);
+  const shipping = Number(rates.find((r) => r.selected)?.price ?? 0);
+  return {
+    items,
+    shipping_rates: address ? [{ package_id: 0, shipping_rates: rates }] : [],
+    payment_methods: ["cod"],
+    totals: {
+      ...money, total_items: String(total), total_items_tax: "0", total_discount: "0",
+      total_discount_tax: "0", total_shipping: String(shipping), total_shipping_tax: "0",
+      total_tax: "0", total_price: String(total + shipping),
+    },
+  };
 }
 
 createServer(async (req, res) => {
@@ -51,12 +75,37 @@ createServer(async (req, res) => {
   }
   if (!carts.has(token)) carts.set((token = randomUUID()), new Map());
   const cart = carts.get(token);
-  const ok = () => send(200, cartJson(cart), { "Cart-Token": token });
+  const ok = () => send(200, cartJson(cart, addresses.get(token)), { "Cart-Token": token });
   if (path === "cart") return ok();
 
   let raw = "";
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw || "{}");
+  if (path === "cart/update-customer") {
+    if (body.shipping_address.state === "GA") PRODUCTS[0].price += 1; // Goa: prices keep rising.
+    addresses.set(token, { state: body.shipping_address.state });
+    return ok();
+  }
+  if (path === "cart/select-shipping-rate") {
+    addresses.get(token).free = body.rate_id === "free_shipping:1";
+    return ok();
+  }
+  if (path === "checkout") {
+    if (!cart.size) {
+      return fail(409, "woocommerce_rest_cart_empty", "Cannot place an order, your cart is empty.");
+    }
+    const { total_price } = cartJson(cart, addresses.get(token)).totals;
+    const result = (status) =>
+      send(200, { order_id: nextOrder, order_number: String(nextOrder), status: "processing",
+        payment_result: { payment_status: status } }, { "Cart-Token": token });
+    if (body.customer_note === "declined") return result("failure");
+    cart.clear();
+    console.log(`Order ${nextOrder}: ₹${total_price / 100}`, JSON.stringify(body));
+    if (body.customer_note === "lost reply") return req.socket.destroy();
+    result("success");
+    nextOrder += 1;
+    return;
+  }
   const id = body.id ?? Number(String(body.key).replace("line-", ""));
   const product = PRODUCTS.find((p) => p.id === id);
   if (!product) return fail(404, "woocommerce_rest_cart_invalid_key", "Cart item does not exist.");

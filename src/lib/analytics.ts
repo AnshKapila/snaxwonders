@@ -10,7 +10,8 @@ export type SnaxAnalyticsEvent =
   | "select_unit"
   | "add_to_cart"
   | "subscribe_click"
-  | "pincode_check"
+  | "begin_checkout"
+  | "purchase"
   | "faq_open"
   | "whatsapp_click";
 
@@ -24,8 +25,8 @@ export interface AnalyticsPayload {
   purchase_type?: "one-time" | "subscribe";
   frequency?: "monthly" | "biweekly";
   unit?: "pouch" | "box" | "combo";
-  pincode?: string;
-  serviceable?: boolean;
+  value?: number;
+  transaction_id?: string;
   question?: string;
   source?: string;
 }

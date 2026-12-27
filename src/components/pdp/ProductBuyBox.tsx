@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { Plus, Minus, Truck, ShieldCheck, RotateCcw, MessageCircle, MapPin } from "lucide-react";
+import React from "react";
+import { Plus, Minus, Truck, ShieldCheck, RotateCcw, MessageCircle } from "lucide-react";
 import type { LivePdpProduct } from "@/lib/woo/overlay";
 import { SUBSCRIPTIONS_ENABLED } from "@/data/features";
+import { FREE_SHIPPING_THRESHOLD } from "@/data/products";
 import type {
   PurchaseType,
   SubscriptionFrequency,
@@ -39,12 +40,6 @@ export function ProductBuyBox({
   onAddToCart,
   buyBoxRef,
 }: ProductBuyBoxProps) {
-  const [pincode, setPincode] = useState("");
-  const [pincodeResult, setPincodeResult] = useState<{
-    ok: boolean;
-    message: string;
-  } | null>(null);
-
   const basePrice = unit === "pouch" ? product.pouchPrice.value : product.boxPrice.value;
   const discountPct = product.subscriptionDiscountPct.value;
   const isSubscribe = purchaseType === "subscribe";
@@ -52,33 +47,6 @@ export function ProductBuyBox({
     ? Math.max(1, Math.round(basePrice * (1 - discountPct / 100)))
     : basePrice;
   const lineTotal = finalUnitPrice * qty;
-
-  const handlePincodeSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleaned = pincode.trim();
-    const isValid = /^\d{6}$/.test(cleaned);
-    trackEvent("pincode_check", {
-      item_id: product.id,
-      pincode: cleaned,
-      serviceable: isValid,
-    });
-
-    if (!isValid) {
-      setPincodeResult({
-        ok: false,
-        message: "Please enter a valid 6-digit Indian pincode.",
-      });
-      return;
-    }
-
-    const isDelhiNcr = /^(110|122|201)/.test(cleaned);
-    setPincodeResult({
-      ok: true,
-      message: isDelhiNcr
-        ? `Serviceable (${cleaned}) · Est. delivery 1–2 days in Delhi NCR · COD available`
-        : `Serviceable (${cleaned}) · Est. delivery 3–5 business days · COD available`,
-    });
-  };
 
   const whatsappHref = getWhatsAppUrl(
     `Hi Snaxwonders! I have a question about ${product.name} (${product.lineLabel}).`
@@ -226,55 +194,16 @@ export function ProductBuyBox({
         </div>
       )}
 
-      {/* Pincode Checker (Mock) */}
-      <form onSubmit={handlePincodeSubmit} className="space-y-2 pt-2 border-t border-[#1E1210]/10">
-        <label
-          htmlFor="pdp-pincode"
-          className="font-body font-semibold text-xs text-[#5C4B44] flex items-center gap-1.5"
-        >
-          <MapPin className="w-3.5 h-3.5 text-[#C84D09]" />
-          Check delivery &amp; COD availability
-        </label>
-        <div className="flex gap-2">
-          <input
-            id="pdp-pincode"
-            type="text"
-            inputMode="numeric"
-            maxLength={6}
-            value={pincode}
-            onChange={(e) => setPincode(e.target.value.replace(/\D/g, ""))}
-            placeholder="Enter 6-digit pincode (e.g. 110032)"
-            className="flex-1 h-11 rounded-full bg-[#FFF8F2] px-4 font-body text-xs text-[#1E1210] ring-1 ring-[#1E1210]/15 focus:outline-none focus:ring-2 focus:ring-[#1E1210]"
-          />
-          <button
-            type="submit"
-            className="h-11 px-5 rounded-full bg-[#FFEBD9] text-[#1E1210] font-body font-semibold text-xs hover:bg-[#FFD8B8] transition-colors cursor-pointer"
-          >
-            Check
-          </button>
-        </div>
-        {pincodeResult && (
-          <p
-            role="status"
-            className={`font-body text-xs ${
-              pincodeResult.ok ? "text-[#147A3B] font-medium" : "text-[#D91E2A]"
-            }`}
-          >
-            {pincodeResult.message}
-          </p>
-        )}
-      </form>
-
       {/* Reassurance Line + WhatsApp Link */}
       <div className="pt-3 border-t border-[#1E1210]/10 space-y-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-body text-[#5C4B44]">
           <span className="inline-flex items-center gap-1.5">
             <Truck className="w-3.5 h-3.5 text-[#C84D09]" />
-            Est. 2–4 day delivery
+            Free delivery above ₹{FREE_SHIPPING_THRESHOLD}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#C84D09]" />
-            COD &amp; UPI available
+            Cash on delivery available
           </span>
           <span className="inline-flex items-center gap-1.5">
             <RotateCcw className="w-3.5 h-3.5 text-[#C84D09]" />

@@ -3,14 +3,17 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { SellUnit } from "@/data/skus";
 import type { Cart, CartItem, CartRequest, CartResponse } from "@/lib/woo/types";
+import { EMPTY_CART } from "@/lib/woo/types";
 
 export type { CartItem };
 
-const EMPTY_CART: Cart = { items: [], subtotal: 0 };
 const OFFLINE = "Could not reach the shop. Please try again.";
 
 interface CartContextValue {
+  cart: Cart;
   items: CartItem[];
+  /** False until the saved cart has been fetched. */
+  isLoaded: boolean;
   isOpen: boolean;
   isBusy: boolean;
   totalCount: number;
@@ -24,6 +27,8 @@ interface CartContextValue {
   ) => Promise<boolean>;
   updateQuantity: (key: string, delta: number) => void;
   removeItem: (key: string) => void;
+  /** Sends a checkout request in turn with cart changes. Errors are returned, not shown. */
+  checkout: (body: Record<string, unknown>) => Promise<CartResponse>;
   toastMessage: string | null;
   showToast: (msg: string) => void;
 }
@@ -32,6 +37,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<Cart>(EMPTY_CART);
+  const [isLoaded, setIsLoaded] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [pending, setPending] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -49,14 +55,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
    * Sends one cart request at a time, so quick clicks can't start two carts or overwrite each other.
    * `build` runs when its turn comes and sees the latest cart; returning null skips the request.
    */
-  const send = useCallback(
-    (build: (current: Cart) => CartRequest | null): Promise<boolean> => {
+  const request = useCallback(
+    (url: string, build: (current: Cart) => object | null): Promise<CartResponse> => {
       setPending((n) => n + 1);
       const run = async () => {
         try {
           const body = build(cartRef.current);
-          if (!body) return true;
-          const res = await fetch("/api/cart", {
+          if (!body) return {};
+          const res = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
@@ -66,11 +72,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             cartRef.current = data.cart;
             setCart(data.cart);
           }
-          if (data.error) showToast(data.error);
-          return !data.error;
+          return data;
         } catch {
-          showToast(OFFLINE);
-          return false;
+          return { error: OFFLINE };
         } finally {
           setPending((n) => n - 1);
         }
@@ -79,7 +83,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       queue.current = result;
       return result;
     },
-    [showToast]
+    []
+  );
+
+  const send = useCallback(
+    async (build: (current: Cart) => CartRequest | null): Promise<boolean> => {
+      const { error } = await request("/api/cart", build);
+      if (error) showToast(error);
+      return !error;
+    },
+    [request, showToast]
+  );
+
+  const checkout = useCallback(
+    (body: Record<string, unknown>) => request("/api/checkout", () => body),
+    [request]
   );
 
   // Restore the saved cart. It goes through the queue so it can't overwrite a newer change.
@@ -94,6 +112,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         }
       } catch {
         // Nothing to restore; the next cart action reports any connection problem.
+      } finally {
+        setIsLoaded(true);
       }
     });
   }, []);
@@ -132,7 +152,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return (
     <CartContext.Provider
       value={{
+        cart,
         items: cart.items,
+        isLoaded,
         isOpen,
         isBusy: pending > 0,
         totalCount: cart.items.reduce((sum, item) => sum + item.quantity, 0),
@@ -142,6 +164,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         addItems,
         updateQuantity,
         removeItem,
+        checkout,
         toastMessage,
         showToast,
       }}

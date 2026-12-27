@@ -1,9 +1,10 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { CartSession, getLiveCatalog, StoreError } from "@/lib/woo/store-api";
+import { CART_COOKIE, respond } from "@/lib/woo/respond";
+import { getLiveCatalog, StoreError } from "@/lib/woo/store-api";
 import type { Cart, CartRequest, CartResponse } from "@/lib/woo/types";
+import { EMPTY_CART } from "@/lib/woo/types";
 
-const COOKIE = "snax_cart";
 const MAX_QUANTITY = 999;
 
 function isQuantity(value: unknown): value is number {
@@ -29,35 +30,10 @@ function parse(body: unknown): CartRequest | null {
   return null;
 }
 
-async function respond(run: (session: CartSession) => Promise<CartResponse>) {
-  const jar = await cookies();
-  const session = new CartSession(jar.get(COOKIE)?.value);
-  let result: CartResponse;
-  let status = 200;
-  try {
-    result = await run(session);
-  } catch (error) {
-    if (!(error instanceof StoreError)) throw error;
-    result = { error: error.message };
-    status = error.status;
-  }
-  const res = NextResponse.json(result, { status, headers: { "Cache-Control": "no-store" } });
-  if (session.token) {
-    res.cookies.set(COOKIE, session.token, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: 60 * 60 * 48, // WooCommerce keeps a guest cart for 48 hours after its last use.
-    });
-  }
-  return res;
-}
-
 export async function GET() {
   // Visitors without a cart don't need a WooCommerce session.
-  if (!(await cookies()).has(COOKIE)) {
-    return NextResponse.json({ cart: { items: [], subtotal: 0 } } satisfies CartResponse, {
+  if (!(await cookies()).has(CART_COOKIE)) {
+    return NextResponse.json({ cart: EMPTY_CART } satisfies CartResponse, {
       headers: { "Cache-Control": "no-store" },
     });
   }

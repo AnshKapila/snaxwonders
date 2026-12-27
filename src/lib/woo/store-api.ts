@@ -1,9 +1,12 @@
 import "server-only";
 import { findBySku, WOO_SKUS } from "@/data/skus";
 import { PDP_CATALOG } from "@/data/pdp-catalog";
-import type { Cart, CartItem, LiveCatalog } from "./types";
+import type { Cart, CartItem, CheckoutDetails, LiveCatalog, PlacedOrder } from "./types";
+import { EMPTY_CART } from "./types";
 
 const TIMEOUT_MS = 10_000;
+/** Placing an order also sends emails, which can be slow. */
+const ORDER_TIMEOUT_MS = 45_000;
 
 /** Used by production builds unless WOO_STORE_URL says otherwise. It is a public address, not a secret. */
 const LIVE_STORE_URL = "https://store.snaxwonders.com";
@@ -36,7 +39,27 @@ interface WooCart {
     images?: { src: string }[];
     totals: WooMoney & { line_subtotal: string; line_subtotal_tax: string };
   }[];
-  totals: WooMoney & { total_items: string; total_items_tax: string };
+  shipping_rates?: {
+    package_id: number | string;
+    shipping_rates: { rate_id: string; price: string; taxes: string; selected: boolean }[];
+  }[];
+  payment_methods?: string[];
+  totals: WooMoney & {
+    total_items: string;
+    total_items_tax: string;
+    total_discount: string;
+    total_discount_tax: string;
+    total_shipping: string | null;
+    total_shipping_tax: string | null;
+    total_tax: string;
+    total_price: string;
+  };
+}
+
+interface WooOrder {
+  order_id: number;
+  order_number?: string;
+  payment_result?: { payment_status?: string };
 }
 
 function apiBase(): string | null {
@@ -119,12 +142,20 @@ function toCart(raw: WooCart): Cart {
             : `Box (${product.boxSizeN.value} × ${product.netQuantity.value})`,
     };
   });
+  const t = raw.totals;
+  const canShip = raw.shipping_rates?.length
+    ? raw.shipping_rates.every((p) => p.shipping_rates.length > 0)
+    : false;
   return {
     items,
-    subtotal: toRupees(
-      Number(raw.totals.total_items) + Number(raw.totals.total_items_tax),
-      raw.totals
-    ),
+    subtotal: toRupees(Number(t.total_items) + Number(t.total_items_tax), t),
+    discount: toRupees(Number(t.total_discount) + Number(t.total_discount_tax), t),
+    shipping: canShip
+      ? toRupees(Number(t.total_shipping ?? 0) + Number(t.total_shipping_tax ?? 0), t)
+      : null,
+    tax: toRupees(Number(t.total_tax), t),
+    total: toRupees(Number(t.total_price), t),
+    codAvailable: raw.payment_methods?.includes("cod") ?? false,
   };
 }
 
@@ -148,13 +179,83 @@ export class CartSession {
     return this.change("remove-item", { key });
   }
 
-  private async change(action: string, body: object): Promise<Cart> {
-    // Changes are only accepted with a token, and loading the cart is what issues one.
-    if (!this.token) await this.load();
-    return toCart(await this.send("POST", `cart/${action}`, body));
+  /** Sets the delivery address and applies the cheapest shipping WooCommerce offers for it. */
+  async quote(address: Partial<CheckoutDetails>): Promise<Cart> {
+    const { email, ...rest } = address;
+    const shipping = { ...rest, country: "IN" };
+    let raw = await this.changeRaw("update-customer", {
+      shipping_address: shipping,
+      billing_address: email ? { ...shipping, email } : shipping,
+    });
+    for (const pack of raw.shipping_rates ?? []) {
+      const cost = (r: { price: string; taxes: string }) => Number(r.price) + Number(r.taxes);
+      const cheapest = [...pack.shipping_rates].sort((a, b) => cost(a) - cost(b))[0];
+      if (cheapest && !cheapest.selected) {
+        raw = await this.changeRaw("select-shipping-rate", {
+          package_id: pack.package_id,
+          rate_id: cheapest.rate_id,
+        });
+      }
+    }
+    return toCart(raw);
   }
 
-  private async send(method: "GET" | "POST", path: string, body?: object): Promise<WooCart> {
+  async placeCodOrder(
+    cart: Cart,
+    details: CheckoutDetails,
+    note: string
+  ): Promise<{ cart: Cart; order: PlacedOrder }> {
+    const { email, ...address } = details;
+    const shipping = { ...address, country: "IN" };
+    const placed = (number: string | null) => ({
+      cart: EMPTY_CART,
+      order: { number, cart, details },
+    });
+    try {
+      const order = await this.send<WooOrder>(
+        "POST",
+        "checkout",
+        {
+          billing_address: { ...shipping, email },
+          shipping_address: shipping,
+          customer_note: note,
+          payment_method: "cod",
+        },
+        ORDER_TIMEOUT_MS
+      );
+      if (order.payment_result?.payment_status !== "success") {
+        console.error("[woo] Order not accepted:", order.order_id, order.payment_result);
+        throw new StoreError("Your order did not go through. Please try again.", 409);
+      }
+      return placed(order.order_number ?? String(order.order_id));
+    } catch (error) {
+      if (!(error instanceof StoreError) || error.status < 500) throw error;
+      // The reply was lost. WooCommerce empties the cart once it accepts an order, so ask it.
+      const after = await this.load().catch(() => null);
+      if (after?.items.length === 0) return placed(null);
+      throw new StoreError(
+        "We couldn't confirm your order. Please check your email for a confirmation before trying again.",
+        504
+      );
+    }
+  }
+
+  private async change(action: string, body: object): Promise<Cart> {
+    return toCart(await this.changeRaw(action, body));
+  }
+
+  private async changeRaw(action: string, body: object): Promise<WooCart> {
+    // Changes are only accepted with a token, and loading the cart is what issues one.
+    if (!this.token) await this.load();
+    return this.send("POST", `cart/${action}`, body);
+  }
+
+  private async send<T = WooCart>(
+    method: "GET" | "POST",
+    path: string,
+    body?: object,
+    timeout = TIMEOUT_MS
+  ): Promise<T> {
     const base = apiBase();
     if (!base) throw new StoreError("Online ordering opens soon.", 503);
 
@@ -163,7 +264,7 @@ export class CartSession {
       return fetch(`${base}/${path}?nocache=${crypto.randomUUID()}`, {
         method,
         cache: "no-store",
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(timeout),
         headers: {
           ...(body ? { "Content-Type": "application/json" } : {}),
           ...(this.token ? { "Cart-Token": this.token } : {}),
@@ -189,7 +290,7 @@ export class CartSession {
 
     this.token = res.headers.get("cart-token") ?? this.token;
     const data = await res.json().catch(() => null);
-    if (res.ok && data) return data as WooCart;
+    if (res.ok && data) return data as T;
 
     console.error(`[woo] ${path} returned ${res.status}:`, data?.code);
     if (res.status >= 400 && res.status < 500 && typeof data?.message === "string") {

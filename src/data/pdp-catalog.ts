@@ -17,7 +17,7 @@ export const UNCONFIRMED_CONSTANTS = {
   GSTIN: "07AAFCO3727L1Z6", // Verified Form GST REG-06
   CIN: "U10799DC2026PTC475054", // Verified MCA Certificate of Incorporation
   SHELF_LIFE_TEXT: "5 months from date of manufacture",
-  WHATSAPP_NUMBER: "919999999999",
+  WHATSAPP_NUMBER: "919958878351",
   MANUFACTURER_ADDRESS:
     "OPA A.H FOOD & BEVERAGE PRIVATE LIMITED, Ground Floor, P No. 7/3, Kh. No. 804, Plot No. 3, Karkari Road Front, Near Ram Mandir, Gali No. 1, Vishwas Nagar, Shahdara, East Delhi — 110032, India",
 } as const;
@@ -269,7 +269,7 @@ const ALL_SHARED_FAQS: PdpFaqItem[] = [
     id: "delivery-cod",
     question: "Do you offer Cash on Delivery (COD) and pan-India shipping?",
     answer:
-      "We are launching first across East Delhi and expanding quickly. Use the pincode checker above to see estimated delivery timelines and COD eligibility for your area.",
+      "Yes. Enter your address at checkout to see the delivery charge and whether Cash on Delivery is available before you order.",
   },
 ];
 
