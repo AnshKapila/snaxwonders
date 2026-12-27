@@ -70,11 +70,11 @@ export function FoundersBento() {
 
               <div className="relative w-full aspect-[4/3] rounded-[22px] overflow-hidden shadow-xl">
                 <Image
-                  src="/images/editorial/people-sharing.jpg"
-                  alt="Shiva Pawar and Shama Pawar — Founders of Opa A.H. Food & Beverage"
+                  src="/images/editorial/founders-couple.jpg"
+                  alt="Shiva Pawar and Shama Pawar — Founders of Opa A.H. Food & Beverage Pvt Ltd (Snaxwonders)"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-top hover:scale-105 transition-transform duration-700"
                 />
               </div>
             </div>
