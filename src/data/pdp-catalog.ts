@@ -280,19 +280,22 @@ const SHARED_FAQS = ALL_SHARED_FAQS.filter(
 function buildGallerySlots(
   slug: string,
   name: string,
-  heroCutoutSrc?: string,
-  bowlMacroSrc?: string
+  heroSrc?: string,
+  bowlMacroSrc?: string,
+  ingredientsSrc?: string,
+  lifestyleSrc?: string,
+  isTransparentCutout = false
 ): PdpMediaItem[] {
   return [
     {
       id: `${slug}-hero`,
       type: "image",
-      src: heroCutoutSrc,
+      src: heroSrc,
       alt: `${name} — front pack hero`,
       label: "Pack Hero",
       aspectRatio: "4/4.3",
-      isTransparentCutout: Boolean(heroCutoutSrc),
-      slotHint: "Front pack cutout (4:4.3 transparent PNG)",
+      isTransparentCutout,
+      slotHint: "Front pack shot (4:5)",
     },
     {
       id: `${slug}-texture`,
@@ -306,10 +309,20 @@ function buildGallerySlots(
     {
       id: `${slug}-ingredients`,
       type: "image",
-      alt: `${name} — key ingredients callout`,
+      src: ingredientsSrc,
+      alt: `${name} — key ingredients flat-lay`,
       label: "Ingredients",
       aspectRatio: "4/4.3",
       slotHint: "Ingredient flat-lay & callout graphic",
+    },
+    {
+      id: `${slug}-lifestyle`,
+      type: "image",
+      src: lifestyleSrc,
+      alt: `${name} — snack occasion lifestyle`,
+      label: "Lifestyle",
+      aspectRatio: "4/4.3",
+      slotHint: "Snack occasion lifestyle photo",
     },
     {
       id: `${slug}-back-pack`,
@@ -318,15 +331,6 @@ function buildGallerySlots(
       label: "Back of Pack",
       aspectRatio: "4/4.3",
       slotHint: "Back-of-pack label photo (nutrition & FSSAI)",
-    },
-    {
-      id: `${slug}-video`,
-      type: "video",
-      alt: `${name} — 10-second pour and crunch video`,
-      label: "10s Video",
-      aspectRatio: "4/4.3",
-      slotHint: "10-second muted loop video (.mp4 / .webm)",
-      durationIso: "PT10S",
     },
   ];
 }
@@ -431,8 +435,11 @@ export const PDP_CATALOG: PdpProduct[] = [
     media: buildGallerySlots(
       "cream-onion",
       "Cream & Onion Jowar Puffs",
-      "/images/products/cream-onion.png",
-      "/images/products/cream-and-onion-bowl-macro.png"
+      "/images/products/cream-and-onion-hero.png",
+      "/images/products/cream-and-onion-bowl-macro.png",
+      "/images/products/cream-and-onion-ingredients.png",
+      "/images/products/cream-and-onion-lifestyle.png",
+      false
     ),
   },
   {
@@ -528,8 +535,11 @@ export const PDP_CATALOG: PdpProduct[] = [
     media: buildGallerySlots(
       "tomato-oregano",
       "Tomato & Oregano Jowar Puffs",
-      "/images/products/tomato-oregano.png",
-      "/images/products/tomato-and-oregano-bowl-macro.png"
+      "/images/products/tomato-and-oregano-hero.png",
+      "/images/products/tomato-and-oregano-bowl-macro.png",
+      "/images/products/tomato-and-oregano-ingredients.png",
+      "/images/products/tomato-and-oregano-lifestyle.png",
+      false
     ),
   },
   {
@@ -625,8 +635,11 @@ export const PDP_CATALOG: PdpProduct[] = [
     media: buildGallerySlots(
       "cheese-herbs",
       "Cheese & Herbs Jowar Puffs",
-      "/images/products/cheese-herbs.png",
-      "/images/products/cheese-and-herbs-bowl-macro.png"
+      "/images/products/cheese-and-herbs-hero.png",
+      "/images/products/cheese-and-herbs-bowl-macro.png",
+      "/images/products/cheese-and-herbs-ingredients.png",
+      "/images/products/cheese-and-herbs-lifestyle.png",
+      false
     ),
   },
   {
@@ -812,7 +825,15 @@ export const PDP_CATALOG: PdpProduct[] = [
     faqs: SHARED_FAQS,
     questions: SHARED_FAQS,
     reviews: [],
-    media: buildGallerySlots("combo-pack", "The Complete 3-Flavour Tasting Pack", "/images/products/cream-onion.png"),
+    media: buildGallerySlots(
+      "combo-pack",
+      "The Complete 3-Flavour Tasting Pack",
+      "/images/products/cream-onion.png",
+      undefined,
+      undefined,
+      undefined,
+      true
+    ),
   },
 ];
 
