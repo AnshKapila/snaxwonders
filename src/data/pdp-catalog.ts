@@ -280,7 +280,8 @@ const SHARED_FAQS = ALL_SHARED_FAQS.filter(
 function buildGallerySlots(
   slug: string,
   name: string,
-  heroCutoutSrc?: string
+  heroCutoutSrc?: string,
+  bowlMacroSrc?: string
 ): PdpMediaItem[] {
   return [
     {
@@ -296,6 +297,7 @@ function buildGallerySlots(
     {
       id: `${slug}-texture`,
       type: "image",
+      src: bowlMacroSrc,
       alt: `${name} — close-up puff crunch and seasoning texture`,
       label: "Crunch & Texture",
       aspectRatio: "4/4.3",
@@ -426,7 +428,12 @@ export const PDP_CATALOG: PdpProduct[] = [
     faqs: SHARED_FAQS,
     questions: SHARED_FAQS,
     reviews: [],
-    media: buildGallerySlots("cream-onion", "Cream & Onion Jowar Puffs", "/images/products/cream-onion.png"),
+    media: buildGallerySlots(
+      "cream-onion",
+      "Cream & Onion Jowar Puffs",
+      "/images/products/cream-onion.png",
+      "/images/products/cream-and-onion-bowl-macro.png"
+    ),
   },
   {
     id: "tomato-oregano",
@@ -518,7 +525,12 @@ export const PDP_CATALOG: PdpProduct[] = [
     faqs: SHARED_FAQS,
     questions: SHARED_FAQS,
     reviews: [],
-    media: buildGallerySlots("tomato-oregano", "Tomato & Oregano Jowar Puffs", "/images/products/tomato-oregano.png"),
+    media: buildGallerySlots(
+      "tomato-oregano",
+      "Tomato & Oregano Jowar Puffs",
+      "/images/products/tomato-oregano.png",
+      "/images/products/tomato-and-oregano-bowl-macro.png"
+    ),
   },
   {
     id: "cheese-herbs",
@@ -610,7 +622,12 @@ export const PDP_CATALOG: PdpProduct[] = [
     faqs: SHARED_FAQS,
     questions: SHARED_FAQS,
     reviews: [],
-    media: buildGallerySlots("cheese-herbs", "Cheese & Herbs Jowar Puffs", "/images/products/cheese-herbs.png"),
+    media: buildGallerySlots(
+      "cheese-herbs",
+      "Cheese & Herbs Jowar Puffs",
+      "/images/products/cheese-herbs.png",
+      "/images/products/cheese-and-herbs-bowl-macro.png"
+    ),
   },
   {
     id: "chocolate-strawberry",
