@@ -284,6 +284,7 @@ function buildGallerySlots(
   bowlMacroSrc?: string,
   ingredientsSrc?: string,
   lifestyleSrc?: string,
+  backPackSrc?: string,
   isTransparentCutout = false
 ): PdpMediaItem[] {
   return [
@@ -327,6 +328,7 @@ function buildGallerySlots(
     {
       id: `${slug}-back-pack`,
       type: "image",
+      src: backPackSrc,
       alt: `${name} — back of pack nutrition & FSSAI label`,
       label: "Back of Pack",
       aspectRatio: "4/4.3",
@@ -439,6 +441,7 @@ export const PDP_CATALOG: PdpProduct[] = [
       "/images/products/cream-and-onion-bowl-macro.png",
       "/images/products/cream-and-onion-ingredients.png",
       "/images/products/cream-and-onion-lifestyle.png",
+      "/images/products/cream-and-onion-back.png",
       false
     ),
   },
@@ -539,6 +542,7 @@ export const PDP_CATALOG: PdpProduct[] = [
       "/images/products/tomato-and-oregano-bowl-macro.png",
       "/images/products/tomato-and-oregano-ingredients.png",
       "/images/products/tomato-and-oregano-lifestyle.png",
+      "/images/products/tomato-and-oregano-back.png",
       false
     ),
   },
@@ -639,6 +643,7 @@ export const PDP_CATALOG: PdpProduct[] = [
       "/images/products/cheese-and-herbs-bowl-macro.png",
       "/images/products/cheese-and-herbs-ingredients.png",
       "/images/products/cheese-and-herbs-lifestyle.png",
+      "/images/products/cheese-and-herbs-back.png",
       false
     ),
   },
@@ -829,6 +834,7 @@ export const PDP_CATALOG: PdpProduct[] = [
       "combo-pack",
       "The Complete 3-Flavour Tasting Pack",
       "/images/products/cream-onion.png",
+      undefined,
       undefined,
       undefined,
       undefined,
