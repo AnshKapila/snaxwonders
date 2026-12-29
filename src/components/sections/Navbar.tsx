@@ -9,7 +9,6 @@ import { useCart } from "@/components/CartContext";
 
 const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
-  { label: "Why Jowar", href: "/why-jowar" },
   { label: "Our Story", href: "/our-story" },
   { label: "Partner With Us", href: "/wholesale" },
   { label: "Find Us", href: "/find-us" },
