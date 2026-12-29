@@ -1,7 +1,7 @@
 import React from "react";
 
 const CLAIMS = [
-  "OVEN-BAKED",
+  "BAKED",
   "LIGHT PUFF",
   "BIG CRUNCH",
   "BOLD FLAVOUR",

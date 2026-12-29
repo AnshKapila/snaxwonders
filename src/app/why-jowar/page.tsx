@@ -11,7 +11,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 export const metadata: Metadata = {
   title: "Why Jowar Puffs? | Snaxwonders",
   description:
-    "Explore how Snaxwonders reimagines a familiar Indian grain in a crisp, airy oven-baked snack format.",
+    "Explore how Snaxwonders reimagines a familiar Indian grain in a crisp, airy baked snack format.",
 };
 
 const BENEFIT_ICONS = [Wheat, Flame, Sparkles];
@@ -39,7 +39,7 @@ export default function WhyJowarPage() {
                   A grain you know, in a bite you&apos;ll discover.
                 </h1>
                 <p className="font-body text-base sm:text-lg text-[#5C4B44] max-w-2xl leading-relaxed">
-                  Jowar, also known as sorghum, has long been used in Indian cooking. At Snaxwonders, we transform it into an airy oven-baked puff that carries our three distinctive seasonings.
+                  Jowar, also known as sorghum, has long been used in Indian cooking. At Snaxwonders, we transform it into an airy baked puff that carries our three distinctive seasonings.
                 </p>
               </div>
               <div className="lg:col-span-6">

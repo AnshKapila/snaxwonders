@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Snaxwonders Jowar Puffs | Desi Grain. Global Taste.",
     description:
-      "Wonder in every crunch. Oven-baked Jowar Puffs in Cream & Onion, Cheese & Herbs, and Tomato & Oregano.",
+      "Wonder in every crunch. Baked Jowar Puffs in Cream & Onion, Cheese & Herbs, and Tomato & Oregano.",
     type: "website",
   },
 };

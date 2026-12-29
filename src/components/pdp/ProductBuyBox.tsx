@@ -57,30 +57,6 @@ export function ProductBuyBox({
       ref={buyBoxRef}
       className="rounded-[30px] bg-white/95 shadow-[0_24px_56px_-18px_rgba(90,48,29,0.14)] p-6 sm:p-8 space-y-6"
     >
-      {/* Price Header */}
-      <div className="flex flex-wrap items-baseline gap-3">
-        <span className="font-display font-extrabold text-4xl text-[#1E1210]">
-          ₹{finalUnitPrice}
-        </span>
-        {isSubscribe && (
-          <>
-            <span className="font-body text-base text-[#5C4B44] line-through">
-              ₹{basePrice}
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#147A3B] text-[#FFF8F2] font-body font-semibold text-xs">
-              Save {discountPct}%
-            </span>
-          </>
-        )}
-        <span className="font-body text-xs text-[#5C4B44]">
-          {unit === "pouch"
-            ? `${formatConfirmable(product.netQuantity)} pack`
-            : `Single-flavour box (${formatConfirmable(product.boxSizeN)} × ${formatConfirmable(
-                product.netQuantity
-              )})`}
-        </span>
-      </div>
-
       {/* Pouch / Box Toggle */}
       <div className="space-y-2.5">
         <p className="font-body font-semibold text-xs uppercase tracking-[0.12em] text-[#5C4B44]">
@@ -99,7 +75,7 @@ export function ProductBuyBox({
             }`}
           >
             <div className="font-display font-bold text-base text-[#1E1210]">
-              {product.line === "combo" ? "3-Pack Tasting Set" : "Single Pouch"}
+              {product.line === "combo" ? "3-Pack Tasting Set" : "Select Your Pouch"}
             </div>
             <div className="font-body text-xs text-[#5C4B44] mt-0.5">
               ₹{formatConfirmable(product.pouchPrice)} · {formatConfirmable(product.netQuantity)}
@@ -126,6 +102,30 @@ export function ProductBuyBox({
             </div>
           </button>
         </div>
+      </div>
+
+      {/* Price Header (Placed Below Select Pack Format) */}
+      <div className="flex flex-wrap items-baseline gap-3">
+        <span className="font-display font-extrabold text-4xl text-[#1E1210]">
+          ₹{finalUnitPrice}
+        </span>
+        {isSubscribe && (
+          <>
+            <span className="font-body text-base text-[#5C4B44] line-through">
+              ₹{basePrice}
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#147A3B] text-[#FFF8F2] font-body font-semibold text-xs">
+              Save {discountPct}%
+            </span>
+          </>
+        )}
+        <span className="font-body text-xs text-[#5C4B44]">
+          {unit === "pouch"
+            ? `${formatConfirmable(product.netQuantity)} pack`
+            : `Single-flavour box (${formatConfirmable(product.boxSizeN)} × ${formatConfirmable(
+                product.netQuantity
+              )})`}
+        </span>
       </div>
 
       {/* Reusable Purchase Type Selector (Defaults to One-time purchase) */}

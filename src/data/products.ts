@@ -84,7 +84,7 @@ export const PRODUCTS: ProductSku[] = [
       overlayBg: "rgba(130, 217, 67, 0.78)",
     },
     nutrition: {
-      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15"],
+      pillars: ["Made with Jowar", "Baked", "Airy & Crispy", "20 g · ₹15"],
       packNote:
         "For verified ingredients, allergen information, nutrition values, storage instructions and best-before details, please refer to the approved label on your chosen pack.",
       ingredientsNote:
@@ -132,7 +132,7 @@ export const PRODUCTS: ProductSku[] = [
       overlayBg: "rgba(255, 122, 33, 0.78)",
     },
     nutrition: {
-      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15"],
+      pillars: ["Made with Jowar", "Baked", "Airy & Crispy", "20 g · ₹15"],
       packNote:
         "For verified ingredients, allergen information, nutrition values, storage instructions and best-before details, please refer to the approved label on your chosen pack.",
       ingredientsNote:
@@ -180,7 +180,7 @@ export const PRODUCTS: ProductSku[] = [
       overlayBg: "rgba(217, 30, 42, 0.78)",
     },
     nutrition: {
-      pillars: ["Made with Jowar", "Oven-Baked", "Airy & Crispy", "20 g · ₹15"],
+      pillars: ["Made with Jowar", "Baked", "Airy & Crispy", "20 g · ₹15"],
       packNote:
         "For verified ingredients, allergen information, nutrition values, storage instructions and best-before details, please refer to the approved label on your chosen pack.",
       ingredientsNote:
@@ -292,8 +292,8 @@ export const CRAFT_STEPS = [
   {
     num: "02",
     title: "Gently baked for a light puff & big crunch.",
-    desc: "Every batch is oven-baked until airy, crisp and light—delivering a satisfying snack break without feeling heavy.",
-    tag: "Oven-Baked",
+    desc: "Every batch is baked until airy, crisp and light—delivering a satisfying snack break without feeling heavy.",
+    tag: "Baked",
     accent: "#F7E2AD",
     image: "/images/editorial/craft-roast.jpg",
   },
@@ -336,7 +336,7 @@ export const FOUNDER_REASONS = [
 export const HOME_FAQS = [
   {
     q: "What are Snaxwonders Jowar Puffs?",
-    a: "Airy, crispy oven-baked savoury puffs made with jowar, available in three distinctive flavour combinations.",
+    a: "Airy, crispy baked savoury puffs made with jowar, available in three distinctive flavour combinations.",
   },
   {
     q: "What is jowar?",

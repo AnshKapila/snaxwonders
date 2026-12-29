@@ -251,7 +251,7 @@ const ALL_SHARED_FAQS: PdpFaqItem[] = [
     id: "baked-or-fried",
     question: "Are Snaxwonders Jowar Puffs baked or fried?",
     answer:
-      "They are oven-baked to an airy, crispy crunch—never deep-fried—so they feel noticeably lighter than traditional fried snacks.",
+      "They are baked to an airy, crispy crunch—never deep-fried—so they feel noticeably lighter than traditional fried snacks.",
   },
   {
     id: "pouch-vs-box",
@@ -345,9 +345,9 @@ export const PDP_CATALOG: PdpProduct[] = [
     name: "Cream & Onion",
     line: "jowar",
     lineLabel: "Jowar Puffs",
-    tagline: "Smooth, savoury cream & onion seasoning on airy oven-baked jowar puffs.",
+    tagline: "Smooth, savoury cream & onion seasoning on airy baked jowar puffs.",
     seoDescription:
-      "Shop Snaxwonders Cream & Onion Jowar Puffs—airy, oven-baked whole jowar puffs coated in smooth, herby cream & onion seasoning. 20 g launch pack at ₹15.",
+      "Shop Snaxwonders Cream & Onion Jowar Puffs—airy, baked whole jowar puffs coated in smooth, herby cream & onion seasoning. 20 g launch pack at ₹15.",
     flavourColour: {
       bg: "#82D943",
       deep: "#2E7D20",
@@ -388,7 +388,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     },
     pillarChips: [
       { value: "Made with Jowar", confirmed: true },
-      { value: "Oven-Baked", confirmed: true },
+      { value: "Baked", confirmed: true },
       { value: "Airy & Crispy", confirmed: true },
     ],
     nutritionHighlights: [
@@ -401,7 +401,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     ],
     whyYoullLoveIt: [
       "Creamy, herby onion seasoning that feels instantly familiar—with just 2.14% fat and under 1% sugar.",
-      "Oven-baked whole jowar puffs delivering 10.96 g protein and 5.94 g fiber per 100 g.",
+      "Baked whole jowar puffs delivering 10.96 g protein and 5.94 g fiber per 100 g.",
       "Compact 20 g portion at ₹15 (only 77.8 kcal per pack)—zero detectable trans fat or cholesterol.",
     ],
     nutrition: CREAM_ONION_NUTRITION,
@@ -454,7 +454,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     lineLabel: "Jowar Puffs",
     tagline: "Bright, tangy tomato with fragrant oregano on light, crispy baked jowar puffs.",
     seoDescription:
-      "Shop Snaxwonders Tomato & Oregano Jowar Puffs—zesty tomato and aromatic oregano seasoning on oven-baked jowar puffs. 20 g launch pack at ₹15.",
+      "Shop Snaxwonders Tomato & Oregano Jowar Puffs—zesty tomato and aromatic oregano seasoning on baked jowar puffs. 20 g launch pack at ₹15.",
     flavourColour: {
       bg: "#D91E2A",
       deep: "#960E18",
@@ -495,7 +495,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     },
     pillarChips: [
       { value: "Made with Jowar", confirmed: true },
-      { value: "Oven-Baked", confirmed: true },
+      { value: "Baked", confirmed: true },
       { value: "Airy & Crispy", confirmed: true },
     ],
     nutritionHighlights: [
@@ -508,7 +508,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     ],
     whyYoullLoveIt: [
       "Lively, sun-ripened tomato tang and aromatic oregano—with under 1% sugar and only 2.95% fat.",
-      "Oven-baked whole jowar puffs packing 11.44 g protein and 5.65 g dietary fiber per 100 g.",
+      "Baked whole jowar puffs packing 11.44 g protein and 5.65 g dietary fiber per 100 g.",
       "Zero deep-frying and zero detectable trans fat—just 80.4 kcal per 20 g launch pack.",
     ],
     nutrition: TOMATO_OREGANO_NUTRITION,
@@ -555,7 +555,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     lineLabel: "Jowar Puffs",
     tagline: "Rich, mellow cheese lifted by aromatic garden herbs on airy baked jowar puffs.",
     seoDescription:
-      "Shop Snaxwonders Cheese & Herbs Jowar Puffs—comforting cheesy flavour balanced with savoury herbs on oven-baked whole jowar puffs. 20 g launch pack at ₹15.",
+      "Shop Snaxwonders Cheese & Herbs Jowar Puffs—comforting cheesy flavour balanced with savoury herbs on baked whole jowar puffs. 20 g launch pack at ₹15.",
     flavourColour: {
       bg: "#FF7A21",
       deep: "#B44700",
@@ -596,7 +596,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     },
     pillarChips: [
       { value: "Made with Jowar", confirmed: true },
-      { value: "Oven-Baked", confirmed: true },
+      { value: "Baked", confirmed: true },
       { value: "Airy & Crispy", confirmed: true },
     ],
     nutritionHighlights: [
@@ -609,7 +609,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     ],
     whyYoullLoveIt: [
       "Mellow, rounded cheese flavour with a fresh herb lift—only 2.60% fat and under 1% sugar.",
-      "Oven-baked jowar puffs delivering 11.33 g protein, 6.14 g fiber, and 317.5 mg calcium per 100 g.",
+      "Baked jowar puffs delivering 11.33 g protein, 6.14 g fiber, and 317.5 mg calcium per 100 g.",
       "Just 78.9 kcal per 20 g pack with zero detectable trans fat or cholesterol.",
     ],
     nutrition: CHEESE_HERBS_NUTRITION,
@@ -656,7 +656,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     lineLabel: "Oats Puffs",
     tagline: "Cocoa-dusted baked oats puffs with a playful hint of strawberry—coming soon.",
     seoDescription:
-      "Preview Snaxwonders Chocolate & Strawberry Oats Puffs—oven-baked whole oats puffs with cocoa and berry notes. Join the back-in-stock list for launch alerts.",
+      "Preview Snaxwonders Chocolate & Strawberry Oats Puffs—baked whole oats puffs with cocoa and berry notes. Join the back-in-stock list for launch alerts.",
     flavourColour: {
       bg: "#7E2257",
       deep: "#4E1135",
@@ -700,18 +700,18 @@ export const PDP_CATALOG: PdpProduct[] = [
     },
     pillarChips: [
       { value: "Whole Grain Oats", confirmed: false },
-      { value: "Oven-Baked", confirmed: true },
+      { value: "Baked", confirmed: true },
       { value: "Light Sweet Crunch", confirmed: false },
     ],
     nutritionHighlights: [
       { label: "Total Sugar", value: "TBD", sub: "lab test pending" },
-      { label: "Total Fat", value: "TBD", sub: "oven-baked" },
+      { label: "Total Fat", value: "TBD", sub: "baked" },
       { label: "Protein", value: "TBD", sub: "whole oats" },
       { label: "Calories", value: "TBD", sub: "per 20 g pack" },
     ],
     whyYoullLoveIt: [
       "Satisfies sweet cravings with real cocoa and bright strawberry notes.",
-      "Oven-baked whole oats puffs that stay light, crisp, and never cloying.",
+      "Baked whole oats puffs that stay light, crisp, and never cloying.",
       "Versatile enough for straight-from-the-pack snacking or yogurt-bowl topping.",
     ],
     nutrition: SHARED_NUTRITION_PLACEHOLDER,
@@ -791,7 +791,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     pillarChips: [
       { value: "All 3 Flavours", confirmed: true },
       { value: "Made with Jowar", confirmed: true },
-      { value: "Oven-Baked", confirmed: true },
+      { value: "Baked", confirmed: true },
     ],
     nutritionHighlights: [
       { label: "Total Sugar", value: "<1%", sub: "<0.2 g / pack" },
@@ -803,7 +803,7 @@ export const PDP_CATALOG: PdpProduct[] = [
     ],
     whyYoullLoveIt: [
       "The easiest first order: taste Cream & Onion, Tomato & Oregano, and Cheese & Herbs together.",
-      "Every flavour is oven-baked with under 1% sugar, under 3% fat, and ~11 g protein per 100 g.",
+      "Every flavour is baked with under 1% sugar, under 3% fat, and ~11 g protein per 100 g.",
       "Upgrade to the 3-Box Family Bundle (30 packs total) to stock the whole pantry.",
     ],
     nutrition: CREAM_ONION_NUTRITION,
@@ -824,7 +824,7 @@ export const PDP_CATALOG: PdpProduct[] = [
         id: "cb-gift",
         occasion: "Share & Gift",
         title: "Easy pantry starter",
-        description: "A simple, approachable introduction to oven-baked whole jowar puffs.",
+        description: "A simple, approachable introduction to baked whole jowar puffs.",
       },
     ],
     faqs: SHARED_FAQS,

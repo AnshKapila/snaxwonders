@@ -96,7 +96,7 @@ export function NutritionOverviewBand() {
               &lt; 1% sugar. &lt; 3% fat. Over 11% protein.
             </h2>
             <p className="font-body text-sm sm:text-base text-[#5C4B44] leading-relaxed max-w-xl">
-              Because our jowar puffs are oven-baked—not deep-fried—every 20 g pack packs dietary fiber and protein with &lt; 1% sugar (BLQ 1.0), &lt; 3% fat, and under 81 kcal.
+              Because our jowar puffs are baked—not deep-fried—every 20 g pack packs dietary fiber and protein with &lt; 1% sugar (BLQ 1.0), &lt; 3% fat, and under 81 kcal.
             </p>
           </div>
 

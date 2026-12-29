@@ -9,7 +9,7 @@ import { FOUNDER_REASONS } from "@/data/products";
 const GRAIN_PILLS = [
   "देसी Grain",
   "Global Taste",
-  "Oven-Baked",
+  "Baked",
   "Light Puff",
   "Big Crunch",
   "Bold Flavour",

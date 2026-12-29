@@ -27,7 +27,7 @@ export function WhyJowarBand() {
           </div>
           <div className="max-w-md space-y-3">
             <p className="font-body text-sm sm:text-base text-[#5C4B44] leading-relaxed">
-              Jowar, also known as sorghum, has long been part of Indian kitchens. We bring it to your snack break in a light, airy oven-baked puff with an exciting flavour in every bite.
+              Jowar, also known as sorghum, has long been part of Indian kitchens. We bring it to your snack break in a light, airy baked puff with an exciting flavour in every bite.
             </p>
             <Link
               href="/why-jowar"

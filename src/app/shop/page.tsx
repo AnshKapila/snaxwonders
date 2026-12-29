@@ -63,7 +63,7 @@ export default function ShopPage() {
               The Snack Shop.
             </h1>
             <p className="font-body text-sm sm:text-base text-[#FFF8F2]/85 mt-2 max-w-xl">
-              Oven-baked Jowar Puffs and whole-box bundles—light puff, big crunch, bold flavour.
+              Baked Jowar Puffs and whole-box bundles—light puff, big crunch, bold flavour.
             </p>
           </div>
         </section>
@@ -344,7 +344,7 @@ export default function ShopPage() {
                   <div>
                     <h3 className="font-display font-extrabold text-3xl">Subscribe &amp; Save 15%</h3>
                     <p className="font-body text-sm text-[#FFF8F2]/85 mt-1.5 leading-relaxed">
-                      Put your favourite oven-baked puffs on monthly autopilot. Pause or cancel anytime.
+                      Put your favourite baked puffs on monthly autopilot. Pause or cancel anytime.
                     </p>
                   </div>
                   <Link

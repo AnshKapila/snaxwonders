@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Star, Wheat, Flame, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -151,16 +150,8 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
         }}
       >
         <div className="max-w-[1312px] mx-auto space-y-12 lg:space-y-16">
-          {/* 1. Breadcrumb, H1 (real text), one-line descriptor, star summary (real reviews only), Founder's Pick */}
+          {/* 1. H1 (real text), one-line descriptor, star summary (real reviews only), Founder's Pick */}
           <header className="space-y-4">
-            <nav aria-label="Breadcrumb" className="text-xs font-body text-[#5C4B44] flex flex-wrap items-center gap-2">
-              <Link href="/" className="hover:text-[#1E1210]">Home</Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/shop" className="hover:text-[#1E1210]">Shop</Link>
-              <span aria-hidden="true">/</span>
-              <span className="font-semibold text-[#1E1210]">{product.name}</span>
-            </nav>
-
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
                 {product.lineLabel}
@@ -258,7 +249,7 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
                   </span>
                   <span className="inline-flex items-center gap-1 font-medium">
                     <Flame className="w-3.5 h-3.5 text-[#C84D09]" />
-                    Oven-Baked
+                    Baked
                   </span>
                   <span className="inline-flex items-center gap-1 font-medium">
                     <Sparkles className="w-3.5 h-3.5 text-[#C84D09]" />

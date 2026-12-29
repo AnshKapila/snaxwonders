@@ -68,7 +68,7 @@ export function CraftBento() {
           </h2>
         </div>
         <p className="font-body text-xs sm:text-sm text-[#FFF8F2]/75 max-w-md leading-relaxed">
-          Inspired by international countryside farm traditions—scroll to see how whole jowar is gently oven-baked into a light puff with bold flavour.
+          Inspired by international countryside farm traditions—scroll to see how whole jowar is gently baked into a light puff with bold flavour.
         </p>
       </div>
 
