@@ -79,8 +79,8 @@ export default function WholesalePage() {
             <div className="lg:col-span-6">
               <div className="relative h-[340px] sm:h-[420px] rounded-[32px] overflow-hidden shadow-[0_28px_60px_-20px_rgba(30,18,16,0.3)]">
                 <Image
-                  src="/images/editorial/wholesale-cafe.jpg"
-                  alt="Snaxwonders retail and distribution partner display"
+                  src="/images/editorial/east-delhi-kirana.jpg"
+                  alt="Snaxwonders Jowar Puffs hanging strip display at an East Delhi retail shop"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 48vw"

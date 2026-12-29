@@ -66,8 +66,8 @@ export function WholesaleBand() {
         <div className="lg:col-span-6">
           <div className="group relative w-full h-[360px] sm:h-[440px] rounded-[32px] overflow-hidden shadow-[0_32px_68px_-20px_rgba(30,18,16,0.3)]">
             <Image
-              src="/images/editorial/wholesale-cafe.jpg"
-              alt="Snaxwonders retail and trade partner display"
+              src="/images/editorial/east-delhi-kirana.jpg"
+              alt="Snaxwonders Jowar Puffs hanging strip display at an East Delhi retail shop"
               fill
               sizes="(max-width: 1024px) 100vw, 48vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"

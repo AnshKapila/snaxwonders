@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { COMPANY_DETAILS, PRODUCTS } from "@/data/products";
 import { Navbar } from "@/components/sections/Navbar";
@@ -24,26 +25,36 @@ export default function FindUsPage() {
     <div className="min-h-screen flex flex-col bg-[#FFF4EA] text-[#1E1210]">
       <Navbar />
       <main className="flex-1">
-        {/* Hero */}
-        <section
-          className="w-full py-16 lg:py-22 px-4 sm:px-8 lg:px-16"
-          style={{
-            background:
-              "radial-gradient(circle at 80% 20%, rgba(255, 196, 140, 0.42), transparent 48%), linear-gradient(180deg, #FFF8F2 0%, #FFE8D4 100%)",
-          }}
-        >
-          <div className="max-w-[1312px] mx-auto space-y-4">
-            <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#C84D09]">
+        {/* Hero with East Delhi Kirana Background Image */}
+        <section className="relative w-full py-20 lg:py-28 px-4 sm:px-8 lg:px-16 overflow-hidden bg-[#1E1210] text-[#FFF8F2]">
+          <Image
+            src="/images/editorial/east-delhi-kirana.jpg"
+            alt="Snaxwonders Jowar Puffs available at an East Delhi neighbourhood store"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(95deg, rgba(22,12,10,0.88) 0%, rgba(22,12,10,0.72) 52%, rgba(22,12,10,0.38) 100%)",
+            }}
+          />
+          <div className="relative z-10 max-w-[1312px] mx-auto space-y-4">
+            <p className="font-body font-semibold text-xs uppercase tracking-[0.14em] text-[#FFB86C]">
               {mode === "customer"
                 ? "Customer Contact · Find Snaxwonders"
                 : "B2B Contact · Wholesale & Partnerships"}
             </p>
-            <h1 className="font-display font-extrabold text-[42px] sm:text-[54px] xl:text-[64px] leading-[0.96] tracking-[-0.04em] max-w-3xl">
+            <h1 className="font-display font-extrabold text-[42px] sm:text-[54px] xl:text-[64px] leading-[0.96] tracking-[-0.04em] max-w-3xl text-[#FFF8F2]">
               {mode === "customer"
                 ? "Looking for Snaxwonders near you?"
                 : "Stock Snaxwonders on your shelves."}
             </h1>
-            <p className="font-body text-base sm:text-lg text-[#5C4B44] max-w-2xl leading-relaxed">
+            <p className="font-body text-base sm:text-lg text-[#FFF8F2]/88 max-w-2xl leading-relaxed">
               {mode === "customer"
                 ? "Our launch journey starts in East Delhi. Reach out below for product availability, orders, feedback, or any question."
                 : "For retailers, wholesalers, distributors, cafes, and corporate or event enquiries across Delhi NCR and beyond."}
